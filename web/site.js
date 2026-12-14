@@ -1,0 +1,62 @@
+// 소개 페이지: 토큰 견본을 실제 CSS 변수에서 그리고, 제어 앱 QR을 만든다
+import QRCode from "https://esm.sh/qrcode@1.5.4";
+
+const REPO_URL = "https://github.com/mhyen225/gibyeol";
+
+const css = getComputedStyle(document.documentElement);
+const val = (t) => css.getPropertyValue(`--${t}`).trim();
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// 색 견본: 변수 값을 그대로 칠함
+function hexOf(color) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.fillStyle = color;
+  return c.fillStyle.toUpperCase();
+}
+document.querySelectorAll(".swatches").forEach((box) => {
+  // data-tokens="토큰:이름 토큰:이름" (이름에 띄어쓰기가 있을 수 있어 토큰 기준으로 나눔)
+  const parts = box.dataset.tokens.match(/[a-z0-9-]+:[^:]+?(?=\s+[a-z0-9-]+:|$)/g) || [];
+  for (const part of parts) {
+    const [t, role] = part.split(":");
+    const item = el("div");
+    const chip = el("div", "sw-chip");
+    chip.style.background = `var(--${t})`;
+    const probe = document.createElement("span");
+    probe.style.color = `var(--${t})`;
+    document.body.append(probe);
+    const hex = hexOf(getComputedStyle(probe).color);
+    probe.remove();
+    item.append(chip, el("p", "sw-hex", hex), el("p", "sw-role", role.trim()));
+    box.append(item);
+  }
+});
+
+// 간격
+document.querySelectorAll(".spaces").forEach((box) => {
+  for (const t of box.dataset.tokens.split(" ")) {
+    const row = el("div", "sp-row");
+    const bar = el("div", "sp-bar");
+    bar.style.width = `var(--${t})`;
+    row.append(el("span", null, val(t)), bar);
+    box.append(row);
+  }
+});
+
+// 모서리
+document.querySelectorAll(".radii").forEach((box) => {
+  for (const t of box.dataset.tokens.split(" ")) {
+    const item = el("div", "rd");
+    const b = el("div", "rd-box");
+    b.style.borderRadius = `var(--${t})`;
+    item.append(b, el("span", null, val(t)));
+    box.append(item);
+  }
+});
+
+// QR: 지금 페이지 주소 기준으로 제어 앱 주소를 만듦 (배포하면 자동으로 맞음)
+const appUrl = new URL("app.html", location.href).href;
+document.getElementById("app-url").textContent = appUrl;
+QRCode.toString(appUrl, { type: "svg", margin: 0, color: { dark: val("color-ink") || "#2A1C13", light: "#0000" } })
+  .then((svg) => { document.getElementById("qr").innerHTML = svg; });
+
+document.getElementById("repo-link").href = REPO_URL;

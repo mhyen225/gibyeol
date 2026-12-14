@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EDE2">
+  <title>기별, 빛으로 서로의 지금을 전하는 룸메이트 조명</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site">
+  <header class="top">
+    <div class="top-id">
+      <a class="brand" href="index.html">
+        <span>기별</span>
+      </a>
+      <nav class="tabs" aria-label="페이지">
+        <a href="index.html" aria-current="page">소개</a>
+        <a href="app.html">제어</a>
+      </nav>
+    </div>
+    <nav class="jump" aria-label="이 페이지">
+      <a href="#keywords">키워드</a>
+      <a href="#how">작동 방식</a>
+      <a href="#hardware">하드웨어</a>
+      <a href="#software">소프트웨어</a>
+      <a href="#system">디자인 시스템</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 컨셉 -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="hero-title"><span class="hero-concept">빛으로 서로의 지금을 전하는,</span><span class="hero-name">기별</span></h1>
+        <p class="hero-body">같은 방을 쓰는 두 사람이 각자 칸에 나갈 때 챙길 물건을 둡니다. 물건이 있고 문이 닫혀 있으면 그 칸에 빛이 켜집니다. 빛의 색으로 상대가 쉬는지, 집중하는지, 자는지 말을 걸지 않아도 알 수 있습니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="app.html">제어 앱 열기</a>
+          <a class="btn btn--ghost" id="repo-link" href="#" target="_blank" rel="noopener">GitHub 저장소</a>
+        </div>
+      </div>
+      <figure class="photo photo--hero photo--img photo--dark" data-photo="hero"><img src="img/hero.jpg" alt="어두운 방에서 두 칸에 빛이 켜진 기별" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+    </section>
+
+    <!-- 키워드 -->
+    <section class="block" id="keywords">
+      <h2 class="block-title">세 가지 기별</h2>
+      <ol class="keywords">
+        <li class="kw">
+          <p class="kw-num">1</p>
+          <h3>나의 상태를<br>상대에게 ‘기별’</h3>
+          <p class="kw-desc">칸마다 따로 켜지는 빛의 색으로 내가 쉬는지, 집중하는지, 자는지를 룸메이트에게 알립니다. 같은 색이 룸메이트 앱의 내 상태 카드에도 바로 나타나고, 말을 걸기 애매할 때는 앱에서 기별을 보내 상대 칸의 빛을 연두색으로 두 번 깜빡일 수 있습니다.</p>
+        </li>
+        <li class="kw">
+          <p class="kw-num">2</p>
+          <h3>꼭 챙길 물건을<br>나에게 ‘기별’</h3>
+          <p class="kw-desc">매일 들고 나가는 물건을 칸에 두면 빛이 켜집니다. 나갈 때 문을 열면 빛이 서서히 꺼지며 칸에 남은 물건을 한 번 더 보게 하고, 물건을 들고 나가면 앱에 외출 중으로 표시됩니다.</p>
+        </li>
+        <li class="kw">
+          <p class="kw-num">3</p>
+          <h3>지금 우리에게 필요한<br>빛을 ‘기별’</h3>
+          <p class="kw-desc">앱에서 평상시, 집중, 취침 중 하나를 고르면 조명 색이 바로 바뀝니다. 집에 오는 길에는 곧 도착을 켜서 비어 있는 내 칸에 은은한 빛을 미리 켜 둘 수 있습니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 작동 방식 -->
+    <section class="block" id="how">
+      <h2 class="block-title">조명이 재실 상태를 알려줍니다</h2>
+      <p class="block-lead">매일 들고 다니는 물건이 칸에 있는지를 재실 상태와 연결했습니다. 물건이 칸에 있고 문이 닫혀 있을 때만 빛이 켜지며, 이는 집에 있다는 뜻입니다. 칸마다 바닥 센서가 물건을, 레일 센서가 미닫이문을 보고, 두 값이 0.8초 동안 그대로면 빛이 0.8초에 걸쳐 바뀝니다.</p>
+      <div class="quad" role="table" aria-label="물건과 문에 따른 빛">
+        <div class="quad-row quad-head" role="row"><span role="columnheader"></span><span role="columnheader">문 닫힘</span><span role="columnheader">문 열림</span></div>
+        <div class="quad-row" role="row">
+          <span class="quad-side" role="rowheader">물건 있음</span>
+          <div class="quad-cell" data-lit="NORMAL" role="cell"><i class="orb"></i><b>빛 켜짐</b><span>재실</span></div>
+          <div class="quad-cell" role="cell"><i class="orb"></i><b>서서히 꺼짐</b><span>나갈 준비 중</span></div>
+        </div>
+        <div class="quad-row" role="row">
+          <span class="quad-side" role="rowheader">물건 없음</span>
+          <div class="quad-cell" data-lit="REMOTE" role="cell"><i class="orb"></i><b>꺼짐, 앱으로 켤 수 있음</b><span>외출 중, 곧 도착</span></div>
+          <div class="quad-cell" role="cell"><i class="orb"></i><b>꺼짐</b><span>자리 비움</span></div>
+        </div>
+      </div>
+      <p class="note">이 규칙은 평상시 빛에 적용됩니다. 집중과 취침은 물건이나 문과 관계없이 해제할 때까지 켜져 있고, 곧 도착으로 켠 빛은 문을 열면 꺼집니다.</p>
+
+      <ol class="scenes">
+        <li>
+          <h3>집중할 때</h3>
+          <p>내 빛을 집중으로 바꾸면 룸메이트 화면의 내 카드도 같은 색이 됩니다. 집중 빛은 물건이나 문과 관계없이 해제할 때까지 유지됩니다.</p>
+          <figure class="photo photo--img" data-photo="use1"><img src="img/use1.jpg" alt="칸 A에 집중 모드의 파란 빛이 켜진 격자문 확대" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+        </li>
+        <li>
+          <h3>나갈 때</h3>
+          <p>문을 열면 빛이 서서히 꺼지며 칸에 남은 물건을 한 번 더 확인하게 합니다. 물건을 들고 나가면 룸메이트 앱에 외출 중으로 표시됩니다.</p>
+          <figure class="photo photo--img" data-photo="use2"><img src="img/use2.jpg" alt="미닫이문을 열고 칸에 물건을 넣는 손" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 하드웨어 -->
+    <section class="block" id="hardware">
+      <h2 class="block-title">하드웨어</h2>
+      <div class="split">
+        <div>
+          <h3 class="sub-title">중간고사에서 달라진 점</h3>
+          <ol class="list">
+            <li>조명 하나에서 <b>두 사람의 두 칸</b>으로 나눴습니다.</li>
+            <li>물건 센서에 <b>문 센서</b>를 더해 칸마다 네 가지 상태를 구분합니다.</li>
+            <li>물건을 가리는 <b>격자 미닫이문</b>과 빛을 퍼뜨리는 확산판을 넣었습니다.</li>
+            <li>빛이 0.8초에 걸쳐 켜지고 꺼지며, 앱으로 모드를 바꿀 수 있습니다.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="sub-title">사양</h3>
+          <dl class="spec">
+            <dt>크기</dt><dd>228.6 × 127.6 × 165.3 mm</dd>
+            <dt>보드</dt><dd>Arduino Uno</dd>
+            <dt>빛</dt><dd>NeoPixel 8구 스틱 2개</dd>
+            <dt>센서</dt><dd>TCRT5000 적외선 센서 4개</dd>
+            <dt>통신</dt><dd>USB 시리얼, Python 브리지, Supabase 실시간 DB</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="photos">
+        <figure class="photo photo--img" data-photo="detail1"><img src="img/detail1.jpg" alt="빛이 새어 나오는 X자 격자 미닫이문 확대" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+        <figure class="photo photo--img" data-photo="detail2"><img src="img/detail2.jpg" alt="정면에서 본 기별, 칸 A 평상시 주황 빛과 칸 B 집중 파란 빛" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+        <figure class="photo photo--img" data-photo="detail3"><img src="img/detail3.jpg" alt="미닫이문을 연 칸 내부와 천장 조명 확대" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 소프트웨어 -->
+    <section class="block" id="software">
+      <h2 class="block-title">소프트웨어</h2>
+      <div class="split split--app">
+        <div class="mock">
+          <div class="device">
+            <span class="device-btn device-btn--l1"></span><span class="device-btn device-btn--l2"></span><span class="device-btn device-btn--r"></span>
+            <div class="device-screen">
+              <div class="device-status"><span>9:41</span><i class="island"></i><span class="device-icons"><i></i><i></i><i></i></span></div>
+              <iframe src="app.html?embed" title="기별 제어 앱 미리보기" loading="lazy"></iframe>
+            </div>
+          </div>
+          <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
+        </div>
+        <ol class="kw-features">
+          <li>
+            <h3>나의 상태를 상대에게 ‘기별’</h3>
+            <dl>
+              <dt>룸메이트 상태 카드</dt><dd>룸메이트 칸의 빛이 바뀌면 1초 안에 카드 색과 문장이 같이 바뀝니다.</dd>
+              <dt>기별 보내기</dt><dd>상대 칸의 빛이 바로 연두색으로 두 번 깜빡입니다. 물건이나 문 상태와 관계없이 전해집니다.</dd>
+            </dl>
+          </li>
+          <li>
+            <h3>꼭 챙길 물건을 나에게 ‘기별’</h3>
+            <dl>
+              <dt>나갈 준비 중</dt><dd>물건이 칸에 있는데 문이 열리면 카드가 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</dd>
+              <dt>외출 중</dt><dd>물건을 들고 나가면 몇 시에 나갔는지 카드에 남습니다.</dd>
+            </dl>
+          </li>
+          <li>
+            <h3>지금 우리에게 필요한 빛을 ‘기별’</h3>
+            <dl>
+              <dt>내 빛 바꾸기</dt><dd>평상시, 집중, 취침을 고르면 조명 색이 바로 바뀝니다. 집중과 취침은 한 번 더 누르면 해제됩니다.</dd>
+              <dt>곧 도착</dt><dd>외출 중일 때 내 칸 빛을 미리 켜 둡니다. 돌아와 문을 열면 꺼집니다.</dd>
+            </dl>
+          </li>
+        </ol>
+      </div>
+      <div class="qr-row">
+        <div class="qr" id="qr" aria-label="제어 앱 QR 코드"></div>
+        <p>폰 카메라로 찍으면 제어 앱이 열립니다.<br><span id="app-url"></span></p>
+      </div>
+      <p class="note">사용한 도구: GitHub (저장소, 배포), Supabase (실시간 DB), Python (아두이노 브리지)</p>
+    </section>
+
+    <!-- 디자인 시스템 -->
+    <section class="block" id="system">
+      <h2 class="block-title">디자인 시스템</h2>
+      <p class="block-lead">크림 벽, 티크 원목, 노란빛 램프에서 가져온 웜 미드센추리 무드입니다. 조명과 앱이 같은 색과 글자, 간격을 씁니다.</p>
+
+      <h3 class="sub-title">색</h3>
+      <div class="ds-group"><p class="ds-label">기본</p><div class="swatches" data-tokens="color-bg:배경 color-surface:카드 color-line:선 color-text:글자 color-text-muted:보조 글자 color-ink:진한 배경"></div></div>
+      <div class="ds-group"><p class="ds-label">램프</p><div class="swatches" data-tokens="color-lamp:램프 color-lamp-pressed:눌림 color-glow:빛 번짐"></div></div>
+      <div class="ds-group"><p class="ds-label">모드 (조명 색과 같음)</p><div class="swatches" data-tokens="color-mode-normal:평상시 color-mode-focus:집중 color-mode-sleep:취침 color-mode-away:외출 color-knock:기별"></div></div>
+      <div class="ds-group"><p class="ds-label">칸</p><div class="swatches" data-tokens="color-slot-a:칸 A color-slot-b:칸 B"></div></div>
+
+      <h3 class="sub-title">타이포그래피</h3>
+      <div class="type-list">
+        <div class="type-row"><p class="ds-name">제목</p><p class="ds-label">HS산토끼체 2.0, 28px</p><p class="t-heading">빛으로 서로의 지금을 전합니다</p></div>
+        <div class="type-row"><p class="ds-name">숫자 큰</p><p class="ds-label">Bricolage Grotesque Bold, 72px</p><p class="t-num-xl">21:30</p></div>
+        <div class="type-row"><p class="ds-name">숫자</p><p class="ds-label">Bricolage Grotesque SemiBold, 40px</p><p class="t-num-l">1 / 2</p></div>
+        <div class="type-row"><p class="ds-name">헤드라인</p><p class="ds-label">Noto Sans KR Bold, 28px</p><p class="t-headline">룸메이트는 지금 집중하고 있습니다</p></div>
+        <div class="type-row"><p class="ds-name">타이틀</p><p class="ds-label">Noto Sans KR Bold, 20px</p><p class="t-title">내 빛</p></div>
+        <div class="type-row"><p class="ds-name">본문</p><p class="ds-label">Noto Sans KR Regular, 16px</p><p class="t-body">문을 열면 빛이 서서히 꺼집니다.</p></div>
+        <div class="type-row"><p class="ds-name">라벨</p><p class="ds-label">Noto Sans KR Medium, 14px</p><p class="t-label">재실</p></div>
+        <div class="type-row"><p class="ds-name">캡션</p><p class="ds-label">Noto Sans KR Regular, 12px</p><p class="t-caption">마지막 감지 21:30, 칸 A</p></div>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3 class="sub-title">간격</h3>
+          <div class="spaces" data-tokens="space-1 space-2 space-3 space-4 space-5 space-6 space-8 space-10 space-14"></div>
+        </div>
+        <div>
+          <h3 class="sub-title">모서리</h3>
+          <div class="radii" data-tokens="radius-sm radius-md radius-lg"></div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">컴포넌트</h3>
+      <div class="ds-comp">
+        <p class="ds-name">버튼</p><p class="ds-label">높이 52px</p>
+        <div class="row"><button class="btn btn--primary" type="button">기별 보내기</button><button class="btn btn--ghost" type="button">GitHub 저장소</button></div>
+      </div>
+      <div class="ds-comp">
+        <p class="ds-name">상태</p>
+        <div class="row">
+          <span class="chip" data-state="home"><i></i><span>재실</span></span>
+          <span class="chip" data-state="away"><i></i><span>외출 중</span></span>
+          <span class="chip" data-state="leaving"><i></i><span>나갈 준비 중</span></span>
+        </div>
+      </div>
+      <div class="ds-comp">
+        <p class="ds-name">상태 카드</p>
+        <div class="ds-cards">
+          <article class="card" data-slot="A" data-lit="NORMAL"><div class="card-top"><div><h4 class="card-name">평상시</h4><p class="card-slot">칸 A</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">21:30</span><span class="card-since">부터 집에</span></div></article>
+          <article class="card" data-slot="A" data-lit="FOCUS"><div class="card-top"><div><h4 class="card-name">집중</h4><p class="card-slot">칸 A</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">22:10</span><span class="card-since">부터 집중</span></div></article>
+          <article class="card" data-slot="B" data-lit="SLEEP"><div class="card-top"><div><h4 class="card-name">취침</h4><p class="card-slot">칸 B</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">00:40</span><span class="card-since">부터 취침</span></div></article>
+          <article class="card" data-slot="B"><div class="card-top"><div><h4 class="card-name">외출</h4><p class="card-slot">칸 B</p></div><span class="chip" data-state="away"><i></i><span>외출 중</span></span></div><div class="card-bottom"><span class="card-time">13:10</span><span class="card-since">에 나감</span></div></article>
+        </div>
+      </div>
+      <div class="split">
+        <div class="ds-comp">
+          <p class="ds-name">모드 선택</p>
+          <div class="seg" role="radiogroup" aria-label="예시"><button type="button" role="radio" data-mode="NORMAL" aria-checked="true">평상시</button><button type="button" role="radio" data-mode="FOCUS" aria-checked="false">집중</button><button type="button" role="radio" data-mode="SLEEP" aria-checked="false">취침</button></div>
+        </div>
+        <div class="ds-comp">
+          <p class="ds-name">스위치</p>
+          <button type="button" class="switch" role="switch" aria-checked="true"><span class="switch-label">곧 도착</span><span class="switch-knob"></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>기별, 디자인 프로토타이핑 기말 프로젝트 Track B</p>
+  </footer>
+
+  <script type="module" src="site.js"></script>
+</body>
+</html>
