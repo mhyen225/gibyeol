@@ -48,7 +48,7 @@ int itemRaw[2], doorRaw[2];
 
 // ---------------- 튜닝 값 ----------------
 const uint8_t MAX_BRIGHT = 120;               // 0~255. USB 전류 때문에 120 이하 권장
-const unsigned long DEBOUNCE_MS = 800;
+const unsigned long DEBOUNCE_MS = 300;        // 센서 값이 이만큼 그대로면 상태로 인정
 const unsigned long FADE_ON_MS  = 800;        // 켜질 때
 const unsigned long FADE_OFF_MS = 800;        // 꺼질 때
 const unsigned long OVERRIDE_MS = 30UL * 60UL * 1000UL;
