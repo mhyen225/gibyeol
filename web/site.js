@@ -53,8 +53,8 @@ document.querySelectorAll(".radii").forEach((box) => {
   }
 });
 
-// QR: 지금 페이지 주소 기준으로 제어 앱 주소를 만듦 (배포하면 자동으로 맞음)
-const appUrl = new URL("app.html", location.href).href;
+// QR: 어디서 열든 항상 배포된 제어 앱 주소 (내 컴퓨터 주소는 폰에서 안 열림)
+const appUrl = "https://mhyen225.github.io/gibyeol/app.html";
 document.getElementById("app-url").textContent = appUrl;
 QRCode.toString(appUrl, { type: "svg", margin: 0, color: { dark: val("color-ink") || "#2A1C13", light: "#0000" } })
   .then((svg) => { document.getElementById("qr").innerHTML = svg; });
