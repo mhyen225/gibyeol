@@ -191,15 +191,29 @@ body { min-height: 100dvh; }
   .send { grid-template-columns: auto 1fr; align-items: center; gap: var(--space-4); }
 }
 
-/* ---------- 랩탑: 왼쪽 조명, 오른쪽 기록 ---------- */
+/* ---------- 랩탑: 한 화면 안에 조명, 조작, 기록을 모두 ---------- */
 @media (min-width: 1024px) {
-  .top { padding-left: var(--space-14); padding-right: var(--space-14); }
+  .top, .home { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: var(--space-10); padding-right: var(--space-10); }
+  .top { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+  .top-id { display: flex; align-items: center; gap: var(--space-5); }
   .home {
-    display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-14);
-    padding-left: var(--space-14); padding-right: var(--space-14); max-width: 1440px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: start;
+    padding-top: var(--space-4);
   }
-  .card, .card[data-role="mate"] { min-height: 340px; }
-  .log { display: block; padding-top: var(--space-10); }
+  .main-col { gap: var(--space-5); }
+  .card, .card[data-role="mate"] { min-height: 240px; gap: var(--space-8); }
+  .controls { gap: var(--space-4); }
+  .control { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); align-content: start; }
+  .control .seg, .control .switch { background: var(--color-bg); }
+  .send { padding-top: var(--space-1); }
+  .link { justify-self: start; }
+  .log {
+    display: block; position: sticky; top: var(--space-5);
+    padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface);
+    max-height: calc(100dvh - 140px); overflow-y: auto; scrollbar-width: thin;
+  }
+  .log li { grid-template-columns: 44px 1fr; }
+  .log li:last-child { border-bottom: 0; padding-bottom: 0; }
 }
 
 /* 패드 이상: 실제 조명과 같은 자리 (A 왼쪽, B 오른쪽) */
