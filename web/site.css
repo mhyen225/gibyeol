@@ -164,3 +164,6 @@
   .block-title { font-size: var(--fs-section-lg); }
   .ds-cards { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */
+html { scroll-padding-top: calc(var(--top-h, 104px) + var(--space-4)); }
