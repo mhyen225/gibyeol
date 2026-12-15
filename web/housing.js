@@ -37,7 +37,7 @@ const DEFS = `<defs>
 function inside(n, s) {
   const x = n === "A" ? 49 : 407, cx = x + 178, l = x + 30, r = x + 327, R = x + 357;
   return `<g class="bay" data-n="${n}" data-lit="${s.lit}" data-item="${s.item}">
-    <rect class="f-dark" x="${x}" y="106" width="357" height="252"/>
+    <rect class="f-dark" x="${x}" y="106" width="${n === "A" ? 359 : 357}" height="252"/>
     <g class="lit"><rect class="glow" x="${x}" y="106" width="357" height="252" style="fill:${COLOR[s.mode || "NORMAL"]}"/></g>
     <rect class="knock" x="${x}" y="106" width="357" height="252"/>
     <path d="M${x},106H${R}L${r},128H${l}Z" opacity=".5"/><path d="M${x},106L${l},128V326L${x},358Z" opacity=".28"/><path d="M${R},106L${r},128V326L${R},358Z" opacity=".36"/>
