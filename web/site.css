@@ -178,7 +178,7 @@
   .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gutter); }
   .states figure { justify-items: start; gap: var(--space-3); }
   .states .keys { width: 100%; grid-template-columns: minmax(0, 1fr); }
-  .states .toggle { margin: var(--space-3) 0; }
+  .states .toggle { margin: var(--space-6) 0; }
   .swatches > :last-child:nth-child(odd), .states figure:only-child, .states--mats figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .part { gap: var(--space-8); }
   .mock-hint { width: 100%; }
