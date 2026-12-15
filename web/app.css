@@ -160,9 +160,10 @@ body { min-height: 100dvh; }
   background: var(--color-ink); color: var(--color-text-inverse);
   font-size: var(--fs-label); line-height: var(--lh-label);
   width: max-content; text-align: center; white-space: nowrap; word-break: keep-all;
-  transition: transform var(--dur-base) var(--ease-out);
+  z-index: 10; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
 
 /* ---------- 폰: 1단, 기별 보내기 버튼은 화면 아래에 고정 ---------- */
 @media (max-width: 599px) {
@@ -173,7 +174,7 @@ body { min-height: 100dvh; }
     margin: 0 calc(var(--page-x) * -1); padding: var(--space-3) var(--page-x) max(var(--space-3), env(safe-area-inset-bottom));
     background: var(--color-bg);
   }
-  .toast { bottom: 96px; }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- 패드: 두 칸을 실제 조명처럼 나란히 ---------- */
