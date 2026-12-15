@@ -146,8 +146,9 @@
   .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .split > :first-child { grid-column: 1 / 7; }
   .split > :last-child { grid-column: 7 / 13; }
-  .split--app > :first-child { grid-column: 1 / 5; justify-items: start; }
-  .split--app > :last-child { grid-column: 6 / 13; }
+  .split--app > :first-child { grid-column: 8 / 13; grid-row: 1; justify-items: end; }  /* 앱 체험은 오른쪽 끝, 글은 제목과 같은 왼쪽 선 */
+  .split--app > :last-child { grid-column: 1 / 8; grid-row: 1; }
+  .device { height: 768px; }  /* 옆 글과 아랫선을 맞춤 */
   .type-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .type-row > .ds-name, .type-row > .ds-label { grid-column: 1 / 4; }
   .type-row > :last-child { grid-column: 4 / 13; grid-row: 1 / 3; align-self: center; }
