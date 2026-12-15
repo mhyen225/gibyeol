@@ -22,5 +22,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+      # 올린 묶음이 목록에 늦게 떠서 배포가 실패하는 일을 막음
+      - run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
