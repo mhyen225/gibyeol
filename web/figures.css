@@ -56,13 +56,12 @@
 
 /* 켜짐과 꺼짐 */
 .state .grid12 { margin-top: var(--space-20); align-items: stretch; }
-/* 한 틀 안에 상태 문장, 조명, 키. 조명은 키가 놓인 판 위에 서 있음 */
+/* 한 틀 안에 상태 문장, 조명, 키. 키는 틀 아래쪽을 꽉 채우고 조명은 그 위에 서 있음 */
 .try { grid-column: 1 / 7; display: grid; grid-template-rows: 1fr auto; }
-.stage { display: grid; grid-template-rows: auto 1fr; gap: var(--space-8); padding: var(--space-8) var(--space-6) 0; }
+.stage { display: grid; grid-template-rows: auto 1fr; gap: var(--space-8); padding: var(--space-6) var(--space-6) 0; }
 .stage #try { align-self: end; }
-.sec .stage svg { width: auto; max-width: 100%; height: 248px; margin: 0 auto; }
+.sec .stage svg { width: auto; max-width: 100%; height: 264px; margin: 0 auto; }
 .now { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
-.console { padding: var(--space-5) var(--space-6); background: linear-gradient(var(--color-surface-light), var(--color-surface)); }
 .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* 네 가지 상태: 랩탑은 네 줄, 폰은 두 열 */
 .shelf { grid-column: 7 / 13; display: grid; grid-auto-rows: 1fr; padding: var(--space-5); gap: var(--space-3); border-radius: calc(var(--radius-lg) + 12px * var(--fillet)); }
@@ -87,8 +86,7 @@
   .sec .steps p { padding: var(--space-5) var(--space-4) 0 0; }
   .sec .axis { margin-top: var(--space-10); }
   .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-14); }
-  .stage { gap: var(--space-6); padding: var(--space-6) var(--space-5) 0; } .sec .stage svg { height: auto; width: 84%; max-width: 360px; }
-  .console { padding: var(--space-4) var(--space-5); }
+  .stage { gap: var(--space-6); padding: var(--space-5) var(--space-5) 0; } .sec .stage svg { height: auto; width: 84%; max-width: 360px; }
   .shelf { margin-top: var(--space-8); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; padding: var(--space-3); gap: var(--space-3); }
   .shelf button { display: block; padding: 0 0 var(--space-5); }
   .shelf b { display: block; margin: var(--space-4) var(--space-3) var(--space-1); } .shelf span { display: block; margin: 0 var(--space-3); }
