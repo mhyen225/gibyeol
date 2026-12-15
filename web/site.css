@@ -17,15 +17,16 @@ body.site { background: var(--color-bg); }
 .hero-body { margin-top: var(--space-10); max-width: 34em; }
 
 /* 사진: 판에 파인 창 안에 있음 (턱은 parts.css) */
-.photo { position: relative; margin: 0; aspect-ratio: 4 / 3; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: calc(var(--radius-lg) - 5px); }
+/* 사진은 틀 안에 띄워 넣음. 흐름에 두면 사파리가 원본 크기만큼 칸을 늘림 */
+.photo { position: relative; margin: 0; min-width: 0; aspect-ratio: 4 / 3; }
+.photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: calc(var(--radius-lg) - 5px); }
 .photo-tag { position: absolute; left: var(--space-5); top: var(--space-4); color: var(--color-text); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-medium); }
 .photo--dark .photo-tag { color: var(--color-text-inverse); }
 .photo--hero { aspect-ratio: 4 / 5; margin: var(--space-3); }
 /* 첫 사진은 민트 판에 끼워 둠 */
 .hero { isolation: isolate; }
 .photo--hero::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--rim-w) * -1 - var(--space-3)); background: linear-gradient(var(--color-point-light), var(--color-point)); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28); }
-.photos { display: grid; gap: var(--space-6); margin-top: var(--space-14); }
+.photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-14); }
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */
 .block { padding: var(--space-20) 0; }
@@ -39,8 +40,8 @@ body.site { background: var(--color-bg); }
 .note { margin-top: var(--space-4); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
 /* 사용 장면: 글 아래 사진 */
-.scenes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-14); }
-.scenes li { display: grid; gap: var(--space-4); align-content: start; }
+.scenes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-14); }
+.scenes li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
 .scenes h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
 .scenes p { color: var(--color-text-muted); }
 .scenes .photo { margin-top: var(--space-6); }
@@ -160,3 +161,11 @@ body.site { background: var(--color-bg); }
 html { scroll-padding-top: var(--top-h, 104px); }
 .note a { text-decoration: underline; text-underline-offset: 2px; }
 .kw-no { margin-right: 0.4em; font-family: var(--font-display); font-weight: var(--fw-bold); }
+
+/* 폰: 화면의 절반을 넘는 그림과 부품은 양옆 마진까지 채움 */
+@media (max-width: 599px) {
+  .mock { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .device { width: 100%; }
+  .grids svg[data-cols="4"] { height: 200px; }
+  .mock-hint { max-width: none; }
+}
