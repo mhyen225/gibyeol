@@ -92,7 +92,7 @@
 /* 그리드 견본: 실제 비율 (폰 375, 데스크탑 1280) */
 .grids { display: grid; gap: var(--space-10); }
 .grids svg { display: block; width: 100%; height: auto; background: var(--color-surface-light); }
-.grids rect { fill: var(--mint-500); }
+.grids rect { fill: var(--color-glow); }
 .grids svg[data-cols="4"] { max-width: 188px; }
 .ds-bays svg { display: block; width: 100%; height: auto; }
 .ds-bays .f-wood { fill: #FBF7EC; }
