@@ -8,16 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1216n">
-  <link rel="stylesheet" href="parts.css?v=1216n">
-  <link rel="stylesheet" href="app.css?v=1216n">
-  <link rel="stylesheet" href="site.css?v=1216n">
-  <link rel="stylesheet" href="figures.css?v=1216n">
+  <link rel="stylesheet" href="tokens.css?v=1216s">
+  <link rel="stylesheet" href="parts.css?v=1216s">
+  <link rel="stylesheet" href="app.css?v=1216s">
+  <link rel="stylesheet" href="site.css?v=1216s">
+  <link rel="stylesheet" href="figures.css?v=1216s">
 </head>
 <body class="site metal">
   <header class="top">
     <div class="top-id">
-      <a class="brand plate" href="index.html">기별</a>
+      <a class="brand" href="index.html">기별</a>
       <nav class="tabs" aria-label="페이지">
         <a href="index.html" aria-current="page">소개</a>
         <a href="app.html">제어</a>
@@ -138,7 +138,7 @@
       <h2 class="block-title">소프트웨어</h2>
       <div class="split split--app">
         <div class="mock">
-          <div class="device window"><iframe src="app.html?embed&amp;v=1216n" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
+          <div class="device window"><iframe src="app.html?embed&amp;v=1216s" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
           <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
         </div>
         <ol class="kw-features">
@@ -175,10 +175,10 @@
     <!-- 디자인 시스템 -->
     <section class="block block--cream" id="system">
       <h2 class="block-title">디자인 시스템</h2>
-      <p class="block-lead">1960~70년대 탁상 계산기와 라디오에서 가져왔습니다. 민트색으로 칠한 금속판에 키, 스위치, 눈금창을 박아 넣은 모습입니다.</p>
+      <p class="block-lead">1960~70년대 탁상 계산기와 라디오에서 가져왔습니다. 매끈한 민트색 판에 키, 스위치, 눈금창이 파묻힌 모습입니다.</p>
 
       <h3 class="sub-title">색</h3>
-      <div class="ds-group"><p class="ds-label">판과 바탕</p><div class="swatches" data-tokens="color-bg:민트, 금속판 color-bg-light:판의 밝은 모서리 color-deep:진녹색, 벽 color-surface:크림, 키와 명판 color-ink:검정, 홈과 눈금창 color-wood:원목, 바닥과 선반"></div></div>
+      <div class="ds-group"><p class="ds-label">판과 바탕</p><div class="swatches" data-tokens="color-bg:민트, 바탕 판 color-bg-light:판의 밝은 쪽 color-deep:진녹색, 벽 color-surface:크림, 키와 크림판 color-ink:검정, 홈과 눈금창 color-wood:원목, 바닥과 선반"></div></div>
       <div class="ds-group"><p class="ds-label">강조</p><div class="swatches" data-tokens="color-push:빨강, 기별 보내기와 전원 color-push-side:빨간 버튼의 옆면 color-accent:노랑, 넓은 면"></div></div>
       <div class="ds-group"><p class="ds-label">빛, 실제 조명과 같은 색</p><div class="swatches" data-tokens="color-mode-normal:평상시 color-mode-focus:집중 color-mode-sleep:취침 color-glow:곧 도착 color-knock:기별"></div></div>
 
@@ -204,10 +204,10 @@
         </div>
         <div>
           <h3 class="sub-title">모서리</h3>
-          <p class="ds-label">지금은 필렛 없이 씁니다. 넣을 때는 안쪽 R에 여백을 더해 바깥 R을 정합니다.</p>
+          <p class="ds-label">안쪽 R에 여백을 더해 바깥 R을 정합니다.</p>
           <div class="corners">
             <div class="no-fillet"><p class="ds-label">R 0</p><div class="faceplate"><div class="keys well"><button type="button" class="key" aria-checked="true" data-mode="NORMAL" role="radio">평상시</button><button type="button" class="key" role="radio" aria-checked="false">집중</button><button type="button" class="key" role="radio" aria-checked="false">취침</button></div></div></div>
-            <div class="fillet"><p class="ds-label">키 R 4, 홈 R 12, 판 R 24</p><div class="faceplate"><div class="keys well"><button type="button" class="key" aria-checked="true" data-mode="NORMAL" role="radio">평상시</button><button type="button" class="key" role="radio" aria-checked="false">집중</button><button type="button" class="key" role="radio" aria-checked="false">취침</button></div></div></div>
+            <div class="fillet"><p class="ds-label">키 R 8, 홈 R 11, 턱 R 16</p><div class="faceplate"><div class="keys well"><button type="button" class="key" aria-checked="true" data-mode="NORMAL" role="radio">평상시</button><button type="button" class="key" role="radio" aria-checked="false">집중</button><button type="button" class="key" role="radio" aria-checked="false">취침</button></div></div></div>
           </div>
         </div>
       </div>
@@ -216,14 +216,14 @@
       <div class="part">
         <div><p class="ds-name">면</p><p class="ds-label">모든 화면은 이 네 가지 면으로만 만듭니다. 떠 있는 흰 카드는 쓰지 않습니다.</p></div>
         <div class="states">
-          <figure><div class="mat metal"></div><figcaption>금속판, 바탕</figcaption></figure>
-          <figure><div class="mat faceplate"></div><figcaption>조작판, 나사 고정</figcaption></figure>
+          <figure><div class="mat metal"></div><figcaption>민트 판, 바탕</figcaption></figure>
+          <figure><div class="mat faceplate"></div><figcaption>크림판, 사양과 알림</figcaption></figure>
           <figure><div class="mat well"></div><figcaption>홈, 키가 앉는 자리</figcaption></figure>
           <figure><div class="mat floorboard"></div><figcaption>원목, 바닥과 선반</figcaption></figure>
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">키</p><p class="ds-label">높이 60px, 판에서 6px 올라옴. 여럿 중 하나를 고를 때 씁니다. 고른 키는 들어간 채로 그 모드의 빛이 납니다.</p></div>
+        <div><p class="ds-name">키</p><p class="ds-label">높이 96px, 가운데 지름 80px가 오목합니다. 폰에서는 80px, 68px입니다. 고른 키는 오목한 곳에 그 모드의 빛이 켜집니다.</p></div>
         <div class="states">
           <figure><div class="keys well"><button type="button" class="key " >집중</button></div><figcaption>기본</figcaption></figure>
           <figure><div class="keys well"><button type="button" class="key is-down" >집중</button></div><figcaption>누르는 중</figcaption></figure>
@@ -232,7 +232,7 @@
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">누름 버튼</p><p class="ds-label">지름 128px, 5px 눌림. 화면에 하나, 기별 보내기에만 씁니다. 폰에서는 화면 아래에 높이 56px 넓은 키로 바뀝니다.</p></div>
+        <div><p class="ds-name">누름 버튼</p><p class="ds-label">지름 132px. 누르면 안쪽 원판이 들어갑니다. 화면에 하나, 기별 보내기에만 씁니다. 폰에서는 화면 아래에 높이 68px 넓은 버튼으로 바뀝니다.</p></div>
         <div class="states">
           <figure><button type="button" class="push"><span>기별<br>보내기</span></button><figcaption>기본</figcaption></figure>
           <figure><button type="button" class="push is-down"><span>기별<br>보내기</span></button><figcaption>누르는 중</figcaption></figure>
@@ -240,7 +240,7 @@
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">슬라이드 스위치</p><p class="ds-label">홈 84 × 36px, 손잡이 40px. 잠깐 켜 두는 기능에 씁니다. 0은 꺼짐, 1은 켜짐입니다.</p></div>
+        <div><p class="ds-name">슬라이드 스위치</p><p class="ds-label">홈 84 × 20px, 손잡이 26 × 36px. 잠깐 켜 두는 기능에 씁니다. 0은 꺼짐, 1은 켜짐입니다.</p></div>
         <div class="states">
           <figure><button type="button" class="slide" role="switch" aria-checked="false" aria-label="꺼짐 예시"><i></i></button><figcaption>꺼짐</figcaption></figure>
           <figure><button type="button" class="slide" role="switch" aria-checked="true" aria-label="켜짐 예시"><i></i></button><figcaption>켜짐</figcaption></figure>
@@ -248,7 +248,7 @@
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">전원과 표시등</p><p class="ds-label">전원 60 × 84px, 표시등 16px. 조명 전체를 끄고 켤 때만 씁니다. 표시등은 조명이 연결되면 켜집니다.</p></div>
+        <div><p class="ds-name">전원과 표시등</p><p class="ds-label">전원 60 × 88px, 표시등 12px. 조명 전체를 끄고 켤 때만 씁니다. 표시등은 조명이 연결되면 켜집니다.</p></div>
         <div class="states">
           <figure><button type="button" class="rocker" role="switch" aria-checked="false" aria-label="전원 꺼짐 예시"><i></i></button><figcaption>꺼짐</figcaption></figure>
           <figure><button type="button" class="rocker" role="switch" aria-checked="true" aria-label="전원 켜짐 예시"><i></i></button><figcaption>켜짐</figcaption></figure>
@@ -257,9 +257,8 @@
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">명판</p><p class="ds-label">검은 테두리 1px, 안쪽 여백 3px. 제품명, 알림, QR에 씁니다.</p></div>
+        <div><p class="ds-name">크림판</p><p class="ds-label">판 위에 얹은 조각입니다. 알림, 사양, QR에만 씁니다.</p></div>
         <div class="states">
-          <figure><span class="plate brand">기별</span><figcaption>제품명</figcaption></figure>
           <figure><span class="plate t-label">룸메이트에게 기별을 보냈습니다</span><figcaption>알림</figcaption></figure>
         </div>
       </div>
@@ -274,7 +273,7 @@
     <p>기별, Designprototyping 기말 프로젝트 Track B</p>
   </footer>
 
-  <script type="module" src="figures.js?v=1216n"></script>
-  <script type="module" src="site.js?v=1216n"></script>
+  <script type="module" src="figures.js?v=1216s"></script>
+  <script type="module" src="site.js?v=1216s"></script>
 </body>
 </html>

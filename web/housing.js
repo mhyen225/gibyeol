@@ -25,6 +25,8 @@ const DEFS = `<defs>
   <linearGradient id="g-body" x2="0" y2="1"><stop stop-color="#F4EEDF"/><stop offset="1" stop-color="#DDD3BC"/></linearGradient>
   <linearGradient id="g-item" x2="0" y2="1"><stop stop-color="#A7977F"/><stop offset="1" stop-color="#5E5140"/></linearGradient>
   <linearGradient id="g-fall" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="g-top" x2="0" y2="1"><stop stop-opacity=".16"/><stop offset="1" stop-opacity="0"/></linearGradient>
+  <linearGradient id="g-seam"><stop stop-opacity="0"/><stop offset=".5" stop-opacity=".4"/><stop offset="1" stop-opacity="0"/></linearGradient>
 </defs>`;
 // 칸 안: 안쪽 벽과 바닥, 켜졌을 때의 빛, 천장 LED, 물건
 function inside(n, s) {
@@ -40,28 +42,28 @@ function inside(n, s) {
 }
 // 문: 살 두께가 보이게 같은 모양을 어둡게 한 겹 깔고, 앞쪽 문 가장자리에 그림자
 const door = (n, open) => `<g class="door" data-door="${n}" style="transform:translateX(${open ? DOOR[n].open : 0}px)">
-  <rect x="${n === "A" ? 413 : 390}" y="106" width="10" height="252" opacity=".3"/>
+  <rect x="${n === "A" ? 413 : 390}" y="106" width="10" height="252" fill="url(#g-seam)"/>
   <path class="f-cut" fill-rule="evenodd" d="${DOOR[n].d}" transform="translate(1.5,2.5)"/><path class="f-panel" fill-rule="evenodd" d="${DOOR[n].d}"/>
   <rect class="f-cut" x="${DOOR[n].handle}" y="212" width="15" height="54"/><rect x="${DOOR[n].handle}" y="212" width="15" height="7" opacity=".4"/><rect class="f-edge" x="${DOOR[n].handle + 3}" y="219" width="12" height="47"/></g>`;
 
 const corner = (x, y, sx, sy) => `<path class="f-edge" transform="translate(${x},${y}) scale(${sx},${sy})" d="M0,0H18C18,4 15,6 12,6C12,10 10,12 6,12C6,15 4,18 0,18Z"/>`;
 // 안으로 파인 판: 위와 왼쪽이 어둡고 아래가 밝음
-const recess = (x, y, w, hh) => `<rect class="f-cut" x="${x}" y="${y}" width="${w}" height="${hh}"/><rect class="f-face" x="${x + 3}" y="${y + 4}" width="${w - 3}" height="${hh - 4}"/><rect class="f-panel" x="${x}" y="${y + hh}" width="${w}" height="2"/>`;
+const recess = (x, y, w, hh) => `<rect class="f-cut" x="${x}" y="${y}" width="${w}" height="${hh}"/><rect class="f-face" x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${hh - 1}"/><rect x="${x}" y="${y}" width="${w}" height="14" fill="url(#g-top)"/><rect class="f-panel" x="${x}" y="${y + hh}" width="${w}" height="2"/>`;
 export function front(A, B, label) {
   return `<svg viewBox="0 0 809 585" role="img" aria-label="${label}">${DEFS}
     <path fill="url(#g-body)" d="M29,18H781V503H777V585H728V560L743,541L728,522H700L688,543L632,522L440,549L405,514L370,549L178,522L123,543L110,522H82L67,541L82,560V585H33V503H29Z"/>
-    <rect class="f-panel" width="809" height="14"/><rect class="f-cut" y="14" width="809" height="5"/><rect x="29" y="19" width="752" height="7" opacity=".22"/>
+    <rect class="f-panel" width="809" height="14"/><rect class="f-cut" y="14" width="809" height="5"/><rect x="29" y="19" width="752" height="18" fill="url(#g-top)"/>
     ${recess(47, 30, 717, 62)}${recess(47, 366, 717, 116)}
     ${[[52,35,1,1],[759,35,-1,1],[52,88,1,-1],[759,88,-1,-1],[52,371,1,1],[759,371,-1,1],[51,478,1,-1],[760,478,-1,-1]].map((c) => corner(...c)).join("")}
     <rect class="f-cut" x="29" y="489" width="752" height="3"/><rect class="f-panel" x="29" y="492" width="752" height="2"/>
     ${inside("A", A)}${inside("B", B)}
-    <svg x="49" y="106" width="715" height="252" viewBox="49 106 715 252" overflow="hidden">${door("B", B.open)}${door("A", A.open)}<rect x="49" y="106" width="715" height="8" opacity=".35"/></svg>
+    <svg x="49" y="106" width="715" height="252" viewBox="49 106 715 252" overflow="hidden">${door("B", B.open)}${door("A", A.open)}<rect x="49" y="106" width="715" height="20" fill="url(#g-top)"/></svg>
   </svg>`;
 }
 // 칸 A만 잘라서 보기
 export const bay = (s, label) => `<svg viewBox="29 92 384 280" role="img" aria-label="${label}">${DEFS}
   <rect class="f-wood" x="29" y="92" width="384" height="280"/>${inside("A", s)}
-  <svg x="49" y="106" width="364" height="252" viewBox="49 106 364 252" overflow="hidden">${door("A", s.open)}<rect x="49" y="106" width="364" height="8" opacity=".35"/></svg></svg>`;
+  <svg x="49" y="106" width="364" height="252" viewBox="49 106 364 252" overflow="hidden">${door("A", s.open)}<rect x="49" y="106" width="364" height="20" fill="url(#g-top)"/></svg></svg>`;
 
 // 격자 조각: lv 만큼 아래에서부터 빛이 참
 export const grid = (cols, rows, color, lv, label) => {

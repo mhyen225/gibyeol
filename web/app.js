@@ -1,6 +1,6 @@
 // 기별 제어 앱: Supabase 실시간 구독 + 명령 보내기
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { COLOR, front, setBay } from "./housing.js?v=1216n";
+import { COLOR, front, setBay } from "./housing.js?v=1216s";
 
 const SUPABASE_URL = "https://zlmpprnnggwvwbgxskbh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_v5ULWZvW6TFYFSeL6nrBYA_bzCTcBKT"; // 공개용 키
@@ -8,7 +8,7 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
 
 if (new URLSearchParams(location.search).has("grid")) document.documentElement.classList.add("grid-view");
-if (new URLSearchParams(location.search).has("fillet")) document.documentElement.classList.add("fillet");
+if (new URLSearchParams(location.search).has("nofillet")) document.documentElement.classList.add("no-fillet");
 const $ = (s) => document.querySelector(s);
 const MODE_WORD = { NORMAL: "평상시", FOCUS: "집중", SLEEP: "취침" };
 const ALIVE_MS = 10000;          // 브리지 신호가 이보다 오래되면 연결 끊김

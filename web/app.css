@@ -15,15 +15,17 @@ body { min-height: 100dvh; }
 .top-id { display: flex; align-items: center; gap: var(--space-5); }
 .brand { font-family: var(--font-heading); font-weight: var(--fw-heading); letter-spacing: var(--ls-heading); font-size: var(--fs-title); line-height: var(--lh-title); }
 .tabs { display: flex; gap: var(--space-5); }
-.tabs a { padding: var(--space-2) 0; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); color: var(--color-text-muted); border-bottom: 3px solid transparent; }
-.tabs a[aria-current="page"] { color: var(--color-text); font-weight: var(--fw-bold); border-color: var(--color-push); }
+.tabs a { position: relative; padding: var(--space-2) 0; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); color: var(--color-text-muted); }
+.tabs a[aria-current="page"] { color: var(--color-text); font-weight: var(--fw-bold); }
+/* 지금 페이지는 이름 위의 빨간 점으로 표시 */
+.tabs a[aria-current="page"]::before { content: ""; position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--color-push); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.25), 0 1px 1px rgb(255 255 255 / 0.7); }
 
 /* ---------- 칸 고르기 ---------- */
 .pick { padding: var(--space-10) var(--grid-margin); display: grid; gap: var(--space-4); max-width: calc(520px + var(--grid-margin) * 2); }
 .pick h1 { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .pick p { color: var(--color-text-muted); }
 .pick-row { grid-template-columns: 1fr 1fr; margin-top: var(--space-6); }
-.pick-row .key { min-height: 132px; align-content: center; gap: var(--space-1); }
+.pick-row .key { --dish: 136px; min-height: 160px; align-content: center; gap: var(--space-1); }
 .pick-row b { font-size: var(--fs-title); line-height: var(--lh-title); }
 .pick-row span { font-weight: var(--fw-regular); }
 
@@ -31,7 +33,7 @@ body { min-height: 100dvh; }
 .home { display: grid; gap: var(--space-5); padding: 0 var(--grid-margin) var(--space-14); }
 .headline { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); text-wrap: balance; }
 .date { font-size: var(--fs-label); line-height: var(--lh-label); margin-bottom: var(--space-1); }
-.room { display: grid; grid-template-rows: auto auto auto 1fr; }
+.room { display: grid; grid-template-rows: auto auto 1fr auto; }
 .room > :not(.floorboard) { margin-left: var(--space-4); margin-right: var(--space-4); }
 .room > header { padding-top: var(--space-5); }
 .who { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5) 4% var(--space-4); text-align: center; }
@@ -39,25 +41,26 @@ body { min-height: 100dvh; }
 .who h2 { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); }
 .who-time { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-num-l); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }
 .who-since { font-size: var(--fs-label); line-height: var(--lh-label); }
-#lamp { position: relative; z-index: 1; margin-bottom: calc(var(--space-4) * -1); }
+#lamp { align-self: end; position: relative; z-index: 1; margin-bottom: calc(var(--space-4) * -1); }
 #lamp svg { display: block; width: 100%; height: auto; }
+#lamp > svg, .k1-fig > svg, .try > svg { filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.28)); }
 .floorboard { min-height: var(--space-8); }
 
-.panel { display: grid; gap: var(--space-8); padding: var(--space-10) var(--space-6); align-content: space-between; }
+.panel { display: grid; gap: var(--space-10); padding: var(--space-4) 0; align-content: space-between; }
 .control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }
 .control .keys { margin: var(--space-3) 0 var(--space-3); }
 .control--row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
 .hint { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 .control--row .hint { margin-top: var(--space-1); }
-.conn { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 0 4px; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
+.conn { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 .send { display: flex; align-items: center; gap: var(--space-6); }
 .link { justify-self: start; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 3px; padding: var(--space-2) 0; }
 
 @media (max-width: 359px) { .who { padding-left: 0; padding-right: 0; } .who-time { font-size: var(--fs-title); line-height: var(--lh-title); } }
 
 /* 그림 부품 */
-.f-wood { fill: var(--cream-100); } .f-panel { fill: var(--cream-50); } .f-face { fill: #EEE7D5; } .f-edge { fill: var(--cream-300); } .f-cut { fill: #A89C80; }
-.f-dark { fill: #4A4135; } .f-led { fill: #FFF1D6; }
+.f-wood { fill: var(--cream-100); } .f-panel { fill: #FBF7EC; } .f-face { fill: #F0E9D9; } .f-edge { fill: #DCD3BD; } .f-cut { fill: #BDB298; }
+.f-dark { fill: #453D33; } .f-led { fill: #FFF1D6; }
 .lit { opacity: 0; transition: opacity var(--dur-slow) var(--ease-lamp); }
 .bay[data-lit="1"] .lit { opacity: 1; } .bay[data-lit="half"] .lit { opacity: 0.4; }
 .door { transition: transform var(--dur-slow) var(--ease-lamp); }
@@ -89,14 +92,14 @@ body { min-height: 100dvh; }
 /* ---------- 폰: 기별 보내기는 화면 아래 홈에 넓은 키로 ---------- */
 @media (max-width: 599px) {
   .home { padding-bottom: 112px; }
-  .window { padding: var(--space-2); }
-  .panel { padding: var(--space-8) var(--space-5); }
-  .send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding: var(--space-3) var(--grid-margin) calc(max(var(--space-3), env(safe-area-inset-bottom)) + var(--raise)); background: var(--color-ink); box-shadow: 0 -2px 0 var(--color-bg-shade), 0 -8px 12px rgb(0 0 0 / 0.25); }
+  .panel { gap: var(--space-8); }
+  .who { padding-top: var(--space-4); padding-bottom: var(--space-3); }
+  .room > header { padding-top: var(--space-4); }
+  .send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; padding: var(--space-3) var(--grid-margin) max(var(--space-4), env(safe-area-inset-bottom)); background: linear-gradient(var(--color-bg-light), var(--color-bg)); box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5), 0 -14px 24px rgb(0 0 0 / 0.16); }
   .send .hint { display: none; }
-  .send .push { width: 100%; height: 56px; border-radius: var(--radius-sm); background: none; box-shadow: none; }
-  .send .push span { width: 100%; height: 100%; border-radius: inherit; transform: none; box-shadow: inset 0 3px 0 #E5604A, inset 0 -3px 0 #B32B17, 0 var(--raise) 0 var(--color-push-side); }
-  .send .push:active:not(:disabled) span { transform: translateY(5px); box-shadow: inset 0 3px 0 #B32B17, 0 1px 0 var(--color-push-side); }
-  .push br { display: none; }
+  .send .push { width: 100%; height: 68px; border-radius: 22px; box-shadow: inset 0 0 3px 1px rgb(80 15 0 / 0.55), 0 10px 12px -8px rgb(0 0 0 / 0.35); }
+  .send .push span { width: calc(100% - 12px); height: calc(100% - 10px); border-radius: 13px; transform: translateY(2px); }
+  .send .push br { display: none; }
   .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
 
@@ -106,7 +109,8 @@ body { min-height: 100dvh; }
   .window { grid-column: 1 / 8; display: grid; }
   .room > :not(.floorboard) { margin-left: var(--space-8); margin-right: var(--space-8); }
   #lamp { margin-bottom: calc(var(--space-6) * -1) !important; }
-  .panel { grid-column: 8 / 13; padding: var(--space-10); }
+  .floorboard { min-height: var(--space-20); }
+  .panel { grid-column: 9 / 13; padding: var(--space-5) 0 var(--space-4); }
   .log { grid-column: 1 / -1; padding-top: var(--space-20); }
   .readout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; }
   .readout > :nth-child(1) { grid-column: 1 / 4; } .readout > :nth-child(2) { grid-column: 4 / 8; } .readout > :nth-child(3) { grid-column: 8 / 13; }

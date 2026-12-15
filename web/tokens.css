@@ -3,9 +3,9 @@
    무드: 1960~70년대 탁상 기기. 민트 도장 금속판에 실제 부품을 박은 모습
    - 메인은 민트. 크림, 검정, 진녹색이 받치고 빨강은 "기별 보내기"와 전원에만 쓴다
    - 모드 색(--color-mode-*)은 실제 조명 색(펌웨어 MODE_COLOR)과 같은 계열. 빛에만 쓴다
-   - 화면에 떠 있는 흰 카드를 쓰지 않는다. 면은 금속판, 검은 홈, 크림 명판 셋 중 하나
+   - 부품은 민트 판에 바로 박는다. 경계는 선이 아니라 파인 턱과 번지는 그림자로 만든다
    - 빛은 항상 위에서 온다. 튀어나온 것은 아래가 어둡고, 들어간 것은 위가 어둡다
-   - 반사광(하얀 광)은 넣지 않는다
+   - 면은 매끈한 무광이다. 입자, 나사, 날카로운 반사광은 넣지 않는다
    ============================================================ */
 
 /* 폰트: Google Fonts (index.html <head>에 넣기)
@@ -24,7 +24,7 @@
 
 :root {
   /* ---------- Primitives (직접 쓰지 말고 아래 semantic을 쓸 것) ---------- */
-  --mint-200:  #C4ECDD;
+  --mint-200:  #B4E3D2;
   --mint-400:  #93D6BF;   /* Victor 계산기 몸체 */
   --mint-500:  #78BBA5;
   --mint-700:  #3F7A68;
@@ -35,8 +35,8 @@
   --cream-500: #A2977D;
   --black-900: #15130F;
   --black-700: #2E2A23;
-  --red-500:   #D63A22;   /* 누름 버튼, 눈금 바늘 */
-  --red-700:   #8F2012;
+  --red-500:   #E2441C;   /* 누름 버튼, 눈금 바늘 */
+  --red-700:   #A82A08;
   --yellow-400: #F2B134;  /* Victor 사진 배경, Univac 노란 키 */
   --walnut-600: #8C4A2A;  /* 원목 가구 */
   --orange-200: #FFD7A0;
@@ -74,10 +74,9 @@
   --color-knock:         var(--lime-400);
 
   /* ---------- 재질 ---------- */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 -.03'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .04 0 0 0 0 .01 0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='600' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8.8' r='7' fill='%23000' opacity='.35'/%3E%3Ccircle cx='8' cy='8' r='6.6' fill='%23b9bcb5' stroke='%2362655f' stroke-width='.8'/%3E%3Cpath d='M3.6 10.6L12.4 5.4' stroke='%233a3c38' stroke-width='1.8'/%3E%3C/svg%3E");
-  --raise: 6px;           /* 키가 판에서 올라온 높이 */
+  /* 파인 턱: 위는 그늘, 아래는 빛 받는 면. 어떤 색 판 위에서도 씀 */
+  --rim: linear-gradient(rgb(30 25 10 / 0.34), rgb(30 25 10 / 0.1) 50%, rgb(255 255 255 / 0.58));
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .04 0 0 0 0 .01 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='600' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* ---------- Typography ---------- */
   --font-display: "Bricolage Grotesque", "Noto Sans KR", system-ui, sans-serif; /* 숫자, 영문 */
@@ -122,9 +121,8 @@
   --grid-cols: 4;
 
   /* ---------- Radius ---------- */
-  /* 지금은 필렛 없음. --fillet 을 1로 바꾸면 전부 살아난다 (주소 뒤 ?fillet 로 미리 보기)
-     라이노 Offset과 같은 규칙: 바깥 R = 안쪽 R + 여백 */
-  --fillet: 0;
+  /* 라이노 Offset과 같은 규칙: 바깥 R = 안쪽 R + 여백. 주소 뒤 ?nofillet 로 각진 버전과 비교 */
+  --fillet: 1;
   --radius-round: 50%;    /* 원래 둥근 부품만: 누름 버튼, 표시등 */
 
   /* ---------- Motion ---------- */
@@ -151,9 +149,9 @@ body {
 }
 
 :root, .fillet, .no-fillet {
-  --radius-sm: calc(var(--fillet) * 4px);                          /* 키 */
-  --radius-md: calc(var(--radius-sm) + var(--fillet) * 8px);       /* 키가 앉은 홈, 여백 8 */
-  --radius-lg: calc(var(--radius-md) + var(--fillet) * 12px);      /* 바깥 틀, 여백 12 */
+  --radius-sm: calc(var(--fillet) * 8px);                          /* 키 */
+  --radius-md: calc(var(--radius-sm) + var(--fillet) * 3px);       /* 키가 앉은 홈, 여백 3 */
+  --radius-lg: calc(var(--radius-md) + var(--fillet) * 5px);       /* 홈 바깥 턱, 폭 5 */
 }
 .fillet { --fillet: 1; }
 .no-fillet { --fillet: 0; }
