@@ -55,8 +55,7 @@ const corner = (x, y, sx, sy) => `<path class="f-edge" transform="translate(${x}
 // 안으로 파인 판: 위와 왼쪽이 어둡고 아래가 밝음
 const recess = (x, y, w, hh) => `<rect class="f-cut" x="${x}" y="${y}" width="${w}" height="${hh}"/><rect class="f-face" x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${hh - 1}"/><rect x="${x}" y="${y}" width="${w}" height="14" fill="url(#g-top)"/><rect class="f-panel" x="${x}" y="${y + hh}" width="${w}" height="2"/>`;
 export function front(A, B, label) {
-  return `<svg viewBox="0 0 809 597" role="img" aria-label="${label}">${DEFS}
-    <ellipse cx="405" cy="586" rx="392" ry="10" opacity=".4"/>
+  return `<svg viewBox="0 0 809 585" role="img" aria-label="${label}">${DEFS}
     <path fill="url(#g-body)" d="M29,18H781V503H777V585H728V560L743,541L728,522H700L688,543L632,522L440,549L405,514L370,549L178,522L123,543L110,522H82L67,541L82,560V585H33V503H29Z"/>
     <rect class="f-panel" width="809" height="14"/><rect class="f-cut" y="14" width="809" height="5"/><rect x="29" y="19" width="752" height="18" fill="url(#g-top)"/>
     ${recess(47, 30, 717, 62)}${recess(47, 366, 717, 116)}
