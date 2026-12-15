@@ -66,8 +66,8 @@ export function front(A, B, label) {
   </svg>`;
 }
 // 칸 A만 잘라서 보기
-export const bay = (s, label) => `<svg viewBox="29 92 384 280" role="img" aria-label="${label}">${DEFS}
-  <rect class="f-wood" x="29" y="92" width="384" height="280"/>${inside("A", s)}
+export const bay = (s, label) => `<svg viewBox="29 92 404 280" role="img" aria-label="${label}">${DEFS}
+  <rect class="f-wood" x="29" y="92" width="404" height="280"/>${inside("A", s)}
   <svg x="49" y="106" width="364" height="252" viewBox="49 106 364 252" overflow="hidden">${door("A", s.open).replace(`${DOOR.A.open}px`, "300px")}<rect x="49" y="106" width="364" height="20" fill="url(#g-top)"/></svg></svg>`;
 
 // 격자 조각: lv 만큼 아래에서부터 빛이 참

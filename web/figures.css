@@ -33,15 +33,12 @@
 
 /* 키워드 2: 나가는 순서 */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
-/* 네 칸이 한 줄로 이어져 보이게 거터를 같은 색으로 채움 */
-.steps li { --join: calc(var(--grid-gutter) + 1px); }
-.steps li:not(:last-child) > svg, .steps li:not(:last-child) .bright { width: calc(100% + var(--join)); padding-right: var(--join); }
-.steps li > svg { background: #FBF7EC; }
-.steps li:first-child .bright { background: var(--color-mode-normal); }
-.steps li:nth-child(2) .bright { background: linear-gradient(to right, var(--color-mode-normal) 2px, var(--color-ink) 2px); }
+/* 단계마다 떨어진 한 칸: 위는 칸, 아래는 그때의 밝기 */
+.steps li > svg, .steps .bright { box-shadow: 0 18px 26px -12px rgb(0 0 0 / 0.3); }
+.steps li > svg { position: relative; z-index: 1; box-shadow: none; }
 .sec .steps { margin-top: var(--space-20); }
 .steps .f-wood { fill: #FBF7EC; }
-.sec .steps p { padding: var(--space-8) var(--space-8) 0 0; }
+.sec .steps p { padding: var(--space-8) var(--space-4) 0 0; }
 .steps b { display: block; margin-bottom: var(--space-2); font-size: var(--fs-title); line-height: var(--lh-title); }
 .bright { background: var(--color-ink); }
 .sec .bright svg { height: 64px; }
@@ -81,7 +78,6 @@
   .k1-key { order: -1; } .sec .k1-key { padding-bottom: var(--space-14); } .k1-key li + li { margin-top: var(--space-6); }
   .say { margin-bottom: var(--space-6); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-14); }
-  .steps li:nth-child(2) { --join: 0px; }
   .sec .steps p { padding: var(--space-5) var(--space-4) 0 0; }
   .sec .axis { margin-top: var(--space-10); }
   .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-14); }
@@ -105,6 +101,5 @@
 /* 그림과 격자 견본의 바깥 모서리 */
 .levels svg, .ds-bays svg { border-radius: var(--radius-lg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 18px 26px -12px rgb(0 0 0 / 0.35); }
 .k1-key svg { border-radius: var(--radius-sm); }
-.steps li:first-child > svg { border-radius: var(--radius-lg) 0 0 0; } .steps li:last-child > svg { border-radius: 0 var(--radius-lg) 0 0; }
-.steps li:first-child .bright { border-radius: 0 0 0 var(--radius-lg); } .steps li:last-child .bright { border-radius: 0 0 var(--radius-lg) 0; }
+.steps li > svg { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } .steps .bright { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .bright { overflow: hidden; }
