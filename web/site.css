@@ -67,9 +67,9 @@ body.site { background: var(--color-bg); }
 
 /* 폰 목업 */
 .mock { display: grid; justify-items: center; gap: var(--space-5); align-content: start; }
-.device { width: 320px; max-width: 100%; height: 660px; }
+.device { grid-column: auto; width: 320px; max-width: 100%; height: 660px; }  /* 앱의 랩탑 컬럼 규칙(.window)이 걸리지 않게 */
 .device iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: calc(var(--radius-lg) - 5px); }
-.mock-hint { max-width: 320px; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
+.mock-hint { width: 320px; max-width: 100%; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
 .qr-row { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-20) 0 var(--space-10); }
 .qr { width: 148px; height: 148px; flex: none; padding: var(--space-4); }
@@ -184,5 +184,5 @@ body.site { background: var(--color-bg); }
   .states .toggle { margin: var(--space-3) 0; }
   .swatches > :last-child:nth-child(odd), .states figure:only-child, .states--mats figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .part { gap: var(--space-8); }
-  .mock-hint { max-width: none; }
+  .mock-hint { width: 100%; }
 }
