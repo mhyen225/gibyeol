@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F4EDE2">
+  <meta name="theme-color" content="#93D6BF">
   <title>기별 제어</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1216i">
-  <link rel="stylesheet" href="app.css?v=1216i">
+  <link rel="stylesheet" href="tokens.css?v=1216n">
+  <link rel="stylesheet" href="parts.css?v=1216n">
+  <link rel="stylesheet" href="app.css?v=1216n">
 </head>
-<body>
+<body class="metal">
   <header class="top">
     <div class="top-id">
-      <a class="brand" href="index.html">
-        <span>기별</span>
-      </a>
+      <a class="brand plate" href="index.html">기별</a>
       <nav class="tabs" aria-label="페이지">
         <a href="index.html">소개</a>
         <a href="app.html" aria-current="page">제어</a>
@@ -28,62 +27,66 @@
   <section class="pick" id="pick" hidden>
     <h1>어느 칸을 사용합니까?</h1>
     <p>내 칸을 고르면 룸메이트의 상태를 문장으로 알려 줍니다. 나중에 아래에서 바꿀 수 있습니다.</p>
-    <div class="pick-row">
-      <button type="button" class="pick-btn" data-pick="A"><b>칸 A</b><span>왼쪽 칸</span></button>
-      <button type="button" class="pick-btn" data-pick="B"><b>칸 B</b><span>오른쪽 칸</span></button>
+    <div class="keys well pick-row">
+      <button type="button" class="key" data-pick="A"><b>칸 A</b><span>왼쪽 칸</span></button>
+      <button type="button" class="key key--dark" data-pick="B"><b>칸 B</b><span>오른쪽 칸</span></button>
     </div>
   </section>
 
   <main class="home" id="home" hidden>
-    <section class="wall" aria-label="지금 조명">
-      <p class="date" id="date"></p>
-      <h1 class="headline" id="headline">룸메이트 상태를 불러오고 있습니다</h1>
-      <div class="who">
-        <div class="who-slot" id="who-mate"><h2>룸메이트</h2><span class="who-time"></span><span class="who-since"></span></div>
-        <div class="who-slot" id="who-me"><h2>나</h2><span class="who-time"></span><span class="who-since"></span></div>
+    <section class="window" aria-label="지금 조명">
+      <div class="room">
+        <header>
+          <p class="date" id="date"></p>
+          <h1 class="headline" id="headline">룸메이트 상태를 불러오고 있습니다</h1>
+        </header>
+        <div class="who">
+          <div class="who-slot" id="who-mate"><h2>룸메이트</h2><span class="who-time"></span><span class="who-since"></span></div>
+          <div class="who-slot" id="who-me"><h2>나</h2><span class="who-time"></span><span class="who-since"></span></div>
+        </div>
+        <div id="lamp"></div>
+        <div class="floorboard"></div>
       </div>
-      <div id="lamp"></div>
     </section>
 
-    <section class="panel" aria-label="내 조명">
+    <section class="panel faceplate" aria-label="내 조명">
       <div class="control">
         <h3>내 빛</h3>
-        <div class="seg" id="mode" role="radiogroup" aria-label="내 빛 모드">
-          <button type="button" role="radio" data-mode="NORMAL">평상시</button>
-          <button type="button" role="radio" data-mode="FOCUS">집중</button>
-          <button type="button" role="radio" data-mode="SLEEP">취침</button>
+        <div class="keys well" id="mode" role="radiogroup" aria-label="내 빛 모드">
+          <button type="button" class="key" role="radio" data-mode="NORMAL">평상시</button>
+          <button type="button" class="key" role="radio" data-mode="FOCUS">집중</button>
+          <button type="button" class="key" role="radio" data-mode="SLEEP">취침</button>
         </div>
         <p class="hint" id="mode-hint"></p>
       </div>
-      <div class="control">
-        <h3>곧 도착</h3>
-        <button type="button" class="switch" id="arrive" role="switch" aria-checked="false">
-          <span class="switch-label">외출 중에 내 칸 미리 켜기</span><span class="switch-knob"></span>
-        </button>
-        <p class="hint" id="arrive-hint"></p>
+      <div class="control control--row">
+        <div><h3 id="arrive-label">곧 도착</h3><p class="hint" id="arrive-hint"></p></div>
+        <button type="button" class="slide" id="arrive" role="switch" aria-checked="false" aria-labelledby="arrive-label"><i></i></button>
       </div>
       <div class="send">
-        <button type="button" class="btn btn--primary" id="knock">룸메이트에게 기별 보내기</button>
+        <button type="button" class="push" id="knock"><span>기별<br> 보내기</span></button>
+        <p class="hint">룸메이트 칸이 연두색으로 두 번 깜빡입니다</p>
       </div>
-      <div class="control">
-        <h3>조명 전체</h3>
-        <button type="button" class="switch" id="power" role="switch" aria-checked="true">
-          <span class="switch-label">두 칸의 전원</span><span class="switch-knob"></span>
-        </button>
-        <p class="conn" id="conn" data-on="false"><i></i><span>연결 확인 중</span></p>
+      <div class="control control--row">
+        <div>
+          <h3 id="power-label">조명 전원</h3>
+          <p class="conn" id="conn" data-on="false"><i class="pilot"></i><span>연결 확인 중</span></p>
+        </div>
+        <button type="button" class="rocker" id="power" role="switch" aria-checked="true" aria-labelledby="power-label"><i></i></button>
       </div>
       <button type="button" class="link" id="switch-slot">내 칸 바꾸기</button>
     </section>
 
     <section class="log" aria-label="오늘의 기록">
       <h2>오늘의 기록</h2>
-      <div class="day" id="day"></div>
-      <div class="log-sum" id="log-sum"></div>
+      <p class="hint">빨간 바늘을 움직이면 그때의 상태를 볼 수 있습니다</p>
+      <div class="window dial"><div class="glass"><div class="track" id="day"></div></div></div>
+      <div class="readout" id="readout" aria-live="polite"></div>
     </section>
   </main>
 
-  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <p class="toast plate" id="toast" role="status" aria-live="polite"></p>
 
-  <script type="module" src="app.js?v=1216i"></script>
+  <script type="module" src="app.js?v=1216n"></script>
 </body>
 </html>

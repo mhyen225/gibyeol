@@ -8,6 +8,7 @@ const val = (t) => css.getPropertyValue(`--${t}`).trim();
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 if (new URLSearchParams(location.search).has("grid")) document.documentElement.classList.add("grid-view");
+if (new URLSearchParams(location.search).has("fillet")) document.documentElement.classList.add("fillet");
 // 색 견본: 변수 값을 그대로 칠함
 function hexOf(color) {
   const c = document.createElement("canvas").getContext("2d");
@@ -55,3 +56,10 @@ const repo = document.getElementById("repo-link"); if (repo) repo.href = REPO_UR
 const topBar = document.querySelector("header");
 const setTopH = () => document.documentElement.style.setProperty("--top-h", topBar.offsetHeight + "px");
 setTopH(); addEventListener("resize", setTopH);
+
+// 디자인 시스템의 스위치와 키는 직접 눌러 볼 수 있음
+document.querySelectorAll("#system [role=switch]").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true")));
+document.querySelectorAll("#system .corners .keys").forEach((g) => g.addEventListener("click", (e) => {
+  const k = e.target.closest(".key"); if (!k) return;
+  g.querySelectorAll(".key").forEach((x, i) => { x.dataset.mode = ["NORMAL", "FOCUS", "SLEEP"][i]; x.setAttribute("aria-checked", x === k); });
+}));

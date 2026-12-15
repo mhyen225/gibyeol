@@ -1,6 +1,6 @@
 // 기별 제어 앱: Supabase 실시간 구독 + 명령 보내기
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { COLOR, front, setBay } from "./housing.js?v=1216i";
+import { COLOR, front, setBay } from "./housing.js?v=1216n";
 
 const SUPABASE_URL = "https://zlmpprnnggwvwbgxskbh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_v5ULWZvW6TFYFSeL6nrBYA_bzCTcBKT"; // 공개용 키
@@ -8,6 +8,7 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
 
 if (new URLSearchParams(location.search).has("grid")) document.documentElement.classList.add("grid-view");
+if (new URLSearchParams(location.search).has("fillet")) document.documentElement.classList.add("fillet");
 const $ = (s) => document.querySelector(s);
 const MODE_WORD = { NORMAL: "평상시", FOCUS: "집중", SLEEP: "취침" };
 const ALIVE_MS = 10000;          // 브리지 신호가 이보다 오래되면 연결 끊김
@@ -88,7 +89,7 @@ function render() {
   const arrive = $("#arrive");
   arrive.disabled = !canArrive;
   arrive.setAttribute("aria-checked", String(me?.q === 3 && me?.ovr === 1));
-  $("#arrive-hint").textContent = me?.q === 3 ? "돌아와 문을 열면 꺼집니다" : "물건을 들고 나가 문이 닫혀 있을 때 쓸 수 있습니다";
+  $("#arrive-hint").textContent = me?.q === 3 ? "돌아와 문을 열면 꺼집니다" : "외출 중에 내 칸을 미리 켜 둡니다";
 
   // 기별
   $("#knock").disabled = !alive;
@@ -110,7 +111,7 @@ function pulse(slot) {
 }
 
 // ---------- 기록 ----------
-const DAY = 24 * 60, H = 56;
+const DAY = 24 * 60;
 const inWords = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return [h && `${h}시간`, (m || !h) && `${m}분`].filter(Boolean).join(" "); };
 
 async function loadLog() {
@@ -122,25 +123,51 @@ async function loadLog() {
   ]);
   const events = (data || []).reverse();
   const now = (Date.now() - start) / 60000;
-  const total = {};
-  const lane = (slot, who) => {
+  const build = (slot) => {
     // 자정 전 마지막 상태에서 이어서 시작
     const before = (slot === "A" ? a : b).data?.[0];
     const list = [...(before ? [{ ...before, min: 0 }] : []), ...events.filter((e) => e.slot === slot).map((e) => ({ ...e, min: (new Date(e.at) - start) / 60000 }))];
-    let bars = ""; total[slot] = 0;
-    list.forEach((e, i) => {
-      const end = list[i + 1]?.min ?? now;
-      const lit = e.mode !== "NORMAL" ? e.mode : e.q === 1 ? "NORMAL" : null;
-      if (lit) total[slot] += end - e.min;
-      bars += `<rect x="${e.min}" width="${Math.max(end - e.min, 0)}" height="${H}" ${lit ? `style="fill:${COLOR[lit]}"` : 'class="dark"'}/>`;
-    });
-    return `<div class="lane"><h3>${who}</h3><svg viewBox="0 0 ${DAY} ${H}" preserveAspectRatio="none" role="img" aria-label="${who}의 칸에 빛이 켜진 시간, 모두 ${inWords(total[slot])}">${bars}</svg></div>`;
+    return list.map((e, i) => ({
+      from: e.min, to: Math.max(list[i + 1]?.min ?? now, e.min),
+      lit: e.mode !== "NORMAL" ? e.mode : e.q === 1 ? "NORMAL" : null,
+      say: describe({ q: e.q, mode: e.mode, ovr: 0 }).say,
+    }));
   };
-  const lanes = { A: () => lane("A", st.me === "A" ? "나" : "룸메이트"), B: () => lane("B", st.me === "B" ? "나" : "룸메이트") };
-  $("#day").innerHTML = lanes.A() + lanes.B() + '<div class="ticks" aria-hidden="true"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>';
-  const line = (slot, who) => `<p>${total[slot] < 1 ? `${who} 빛은 오늘 켜진 적이 없습니다.` : `${who} 빛은 오늘 ${inWords(total[slot])} 켜져 있었습니다.`}</p>`;
-  $("#log-sum").innerHTML = line(mate(), "룸메이트") + line(st.me, "내") + "<p>띠의 색은 그때 켜진 빛이고, 어두운 부분은 꺼진 시간입니다.</p>";
+  day.segs = { A: build("A"), B: build("B") };
+  day.now = now;
+  const lane = (slot) => `<div class="lane"><h3>${who(slot)}</h3><svg viewBox="0 0 ${DAY} 28" preserveAspectRatio="none" aria-hidden="true">${
+    day.segs[slot].map((g) => `<rect x="${g.from}" width="${g.to - g.from}" height="28" ${g.lit ? `style="fill:${COLOR[g.lit]}"` : 'class="dark"'}/>`).join("")}</svg></div>`;
+  // 눈금: 30분마다 짧게, 1시간마다 길게, 3시간마다 숫자
+  let ticks = "";
+  for (let m = 0; m <= DAY; m += 30) ticks += `M${m},30V${m % 180 === 0 ? 0 : m % 60 === 0 ? 12 : 20}`;
+  const nums = Array.from({ length: 9 }, (_, i) => `<span class="${i % 2 ? "odd" : ""}" style="left:${i * 12.5}%">${i * 3}</span>`).join("");
+  if ($("#tune")?.matches(":active")) return;   // 바늘을 끄는 중에는 다시 그리지 않음
+  $("#day").innerHTML = `${lane("A")}<div class="scale"><div class="nums" aria-hidden="true">${nums}</div><svg viewBox="0 0 ${DAY} 30" preserveAspectRatio="none" aria-hidden="true"><path d="${ticks}"/></svg></div>${lane("B")}
+    <input type="range" id="tune" min="0" max="${DAY}" step="5" aria-label="기록을 볼 시각"><i class="needle"></i>`;
+  tune();
 }
+const who = (slot) => (slot === st.me ? "나" : "룸메이트");
+const day = { segs: { A: [], B: [] }, now: 0, at: null };   // at: 바늘을 옮긴 시각, null이면 지금을 따라감
+function tune() {
+  const min = Math.min(day.at ?? day.now, day.now);
+  const input = $("#tune");
+  if (!input) return;
+  input.value = min;
+  $("#day .needle").style.left = `${(min / DAY) * 100}%`;
+  const clock = `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(Math.floor(min % 60)).padStart(2, "0")}`;
+  input.setAttribute("aria-valuetext", clock);
+  const at = (slot) => day.segs[slot].findLast((g) => g.from <= min)?.say ?? "기록이 없습니다";
+  const sum = (slot) => day.segs[slot].reduce((t, g) => t + (g.lit ? g.to - g.from : 0), 0);
+  const total = (slot) => (sum(slot) < 1 ? "오늘 켜진 적이 없습니다" : `오늘 ${inWords(sum(slot))} 켜져 있었습니다`);
+  $("#readout").innerHTML = `<time>${clock}</time>
+    <div><p>룸메이트, ${at(mate())}</p><p>나, ${at(st.me)}</p></div>
+    <div><p>룸메이트 빛은 ${total(mate())}</p><p>내 빛은 ${total(st.me)}</p></div>`;
+}
+$("#day").addEventListener("input", (e) => {
+  const v = +e.target.value;
+  day.at = v >= day.now ? null : v;
+  tune();
+});
 let logTimer;
 const loadLogSoon = () => { clearTimeout(logTimer); logTimer = setTimeout(loadLog, 400); };
 
