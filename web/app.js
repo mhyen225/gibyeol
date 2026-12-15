@@ -1,6 +1,6 @@
 // 기별 제어 앱: Supabase 실시간 구독 + 명령 보내기
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { COLOR, front, setBay } from "./housing.js?v=1216y";
+import { COLOR, front, setBay } from "./housing.js?v=1217b";
 
 const SUPABASE_URL = "https://zlmpprnnggwvwbgxskbh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_v5ULWZvW6TFYFSeL6nrBYA_bzCTcBKT"; // 공개용 키
@@ -37,7 +37,7 @@ function base(s, on) {
       const say = { NORMAL: "집에 있습니다", FOCUS: "집중하고 있습니다", SLEEP: "자고 있습니다" }[s.mode];
       return { chip: "재실", state: "home", lit: on ? s.mode : null, say, since: `부터 ${s.mode === "NORMAL" ? "집에" : MODE_WORD[s.mode]}` };
     }
-    case 2: return { chip: "나갈 준비 중", state: "leaving", say: "나갈 준비를 하고 있습니다", since: "부터 준비 중" };
+    case 2: return { chip: "나갈 준비 중", state: "leaving", say: "나갈 준비 중입니다", since: "부터 준비 중" };
     case 3:
       if (s.ovr === 1) return { chip: "곧 도착", state: "home", lit: on ? "REMOTE" : null, say: "곧 도착합니다", since: "에 나감" };
       return { chip: "외출 중", state: "away", say: "외출 중입니다", since: "에 나감" };

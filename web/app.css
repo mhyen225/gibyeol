@@ -22,7 +22,7 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 
 /* ---------- 칸 고르기 ---------- */
 .pick { padding: var(--space-10) var(--grid-margin); display: grid; gap: var(--space-4); max-width: calc(520px + var(--grid-margin) * 2); }
-.pick h1 { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
+.pick h1 { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
 .pick p { color: var(--color-text-muted); }
 .pick-row { grid-template-columns: 1fr 1fr; margin-top: var(--space-6); }
 .pick-row .key { min-height: 160px; align-content: center; gap: var(--space-1); }
@@ -31,8 +31,8 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 
 /* ---------- 홈: 표시창 / 조작판 / 눈금창 ---------- */
 .home { display: grid; gap: var(--space-5); padding: 0 var(--grid-margin) var(--space-14); }
-.headline { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); text-wrap: balance; }
-.date { font-size: var(--fs-label); line-height: var(--lh-label); margin-bottom: var(--space-1); }
+.headline { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); text-wrap: balance; }
+.date { font-size: var(--fs-label); line-height: var(--lh-label); margin-bottom: var(--space-2); }
 .room { display: grid; grid-template-rows: auto auto 1fr auto; }
 .room > :not(.floorboard) { margin-left: var(--space-4); margin-right: var(--space-4); }
 .room > header { padding-top: var(--space-5); }
@@ -74,7 +74,7 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 
 /* ---------- 기록 ---------- */
 .log { padding-top: var(--space-14); }
-.log h2 { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
+.log h2 { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
 .log > .hint { margin: var(--space-2) 0 var(--space-6); }
 .readout { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
 .readout time { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-num-l); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }

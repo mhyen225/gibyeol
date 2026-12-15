@@ -59,7 +59,7 @@
 .state .grid12 { margin-top: var(--space-20); align-items: start; }
 .try { grid-column: 1 / 7; }
 .try-bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); margin-top: var(--space-10); }
-.now { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
+.now { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
 .acts { grid-template-columns: repeat(2, 112px); flex: none; }
 .shelf { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5); gap: var(--space-5); color: var(--color-text-inverse); border: 5px solid transparent; border-radius: calc(var(--radius-lg) + 12px * var(--fillet)); background: linear-gradient(rgb(0 0 0 / 0.35), transparent 60px) padding-box, var(--wood-grain) padding-box, linear-gradient(var(--color-wood), var(--color-wood)) padding-box, var(--rim) border-box; }
 .shelf button { border-radius: var(--radius-md); overflow: hidden; }

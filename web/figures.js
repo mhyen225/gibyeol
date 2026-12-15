@@ -1,5 +1,5 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1216y";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1217b";
 
 const $ = (s) => document.querySelector(s);
 
@@ -26,7 +26,7 @@ $("#levels").innerHTML = [
 // 켜짐과 꺼짐: 문과 물건을 직접 움직여 봄
 const st = { item: 1, open: 0 };
 const CASES = [
-  { item: 1, open: 0, t: "켜짐", p: "집에 있습니다" }, { item: 1, open: 1, t: "꺼짐", p: "나갈 준비를 하고 있습니다" },
+  { item: 1, open: 0, t: "켜짐", p: "집에 있습니다" }, { item: 1, open: 1, t: "꺼짐", p: "나갈 준비 중입니다" },
   { item: 0, open: 0, t: "꺼짐", p: "외출 중입니다" }, { item: 0, open: 1, t: "꺼짐", p: "자리를 비웠습니다" },
 ];
 $("#try").innerHTML = front({ lit: 1, item: 1, open: 0 }, { lit: 0, item: 0, open: 0 }, "문과 물건을 움직여 볼 수 있는 기별 정면");
