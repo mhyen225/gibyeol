@@ -47,7 +47,7 @@ int DOOR_TH[2] = {500, 500};   // 문 A, B 기준값
 int itemRaw[2], doorRaw[2];
 
 // ---------------- 튜닝 값 ----------------
-const uint8_t MAX_BRIGHT = 120;               // 0~255. USB 전류 때문에 120 이하 권장
+const uint8_t MAX_BRIGHT = 150;               // 0~255. USB 전류 때문에 160 이하 권장
 const unsigned long DEBOUNCE_MS = 300;        // 센서 값이 이만큼 그대로면 상태로 인정
 const unsigned long FADE_ON_MS  = 800;        // 켜질 때
 const unsigned long FADE_OFF_MS = 800;        // 꺼질 때
@@ -61,9 +61,9 @@ struct RGB { float r, g, b; };
 //                          평상시(따뜻한 주황)  집중(밝은 웜화이트)  취침(어두운 호박색)
 const RGB   MODE_COLOR[3] = {{255, 140, 30}, {90, 140, 255}, {255, 95, 15}};   // 평상시 주황, 집중 파랑, 취침 진한 주황
 const RGB   KNOCK_COLOR = {120, 230, 30};   // 기별: 연두 (--color-knock)
-const float MODE_LEVEL[3] = {1.0, 1.0, 0.45};   // 평상시, 집중, 취침 밝기
+const float MODE_LEVEL[3] = {1.0, 1.0, 0.55};   // 평상시, 집중, 취침 밝기
 const RGB   REMOTE_COLOR  = {255, 140, 60};   // ③에서 앱으로 켰을 때 (귀가 예고)
-const float REMOTE_LEVEL  = 0.4;
+const float REMOTE_LEVEL  = 0.5;
 
 struct Slot {
   char name;
