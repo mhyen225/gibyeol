@@ -46,6 +46,8 @@
   --blue-400:   #7B9BCB;
   --olive-400:  #A3AE62;
   --lime-400:   #9BD14B;
+  --teak-600:   #8B4A2B;   /* 무드 사진의 티크 원목 가구 */
+  --olive-700:  #525B36;   /* 무드 사진의 올리브 러그 */
 
   /* ---------- Color (semantic) ---------- */
   --color-bg:            var(--cream-100);  /* 페이지 배경 */
@@ -59,6 +61,9 @@
   --color-lamp-pressed:  var(--orange-600);
   --color-lamp-on:       var(--brown-900);  /* 램프 색 위 텍스트 */
   --color-glow:          var(--orange-300); /* 빛 번짐 */
+
+  --color-wood:          var(--teak-600);   /* 티크 원목: 넓은 면, 조명 바깥 틀 */
+  --color-rug:           var(--olive-700);  /* 올리브 러그: 넓은 면 */
 
   /* 모드 색 = 실제 조명 색 */
   --color-mode-normal:   var(--orange-500); /* 평상시 */
@@ -82,6 +87,7 @@
   /* 크기 / 행간 / 자간 — Figma 텍스트 스타일과 같은 이름 */
   --fs-hero:    88px;  --fs-hero-lg: 136px; --lh-hero: 1;   --ls-heading: -0.04em;       /* 소개 페이지 제품명 (HS산토끼체) */
   --fs-section: 40px;  --fs-section-lg: 48px; --lh-section: 1.15;                  /* 소개 페이지 섹션 제목 (HS산토끼체) */
+  --fs-keyword: 64px;                                                              /* 첫 번째 키워드 제목 */
   --fs-num-xl: 72px;  --lh-num-xl: 1;     --ls-num-xl: -0.04em;  /* Num/XL  Bricolage Bold     — 08:00 */
   --fs-num-l:  40px;  --lh-num-l:  1.05;  --ls-num-l:  -0.03em;  /* Num/L   Bricolage SemiBold — 2/3 */
   --fs-headline: 28px; --lh-headline: 1.25; --ls-headline: -0.03em; /* Headline/KO Bold */
@@ -105,13 +111,14 @@
   --space-8: 32px;
   --space-10: 40px;
   --space-14: 56px;
+  --space-20: 80px;
   --page-x: 20px;        /* 모바일 좌우 여백 */
 
   /* ---------- Radius ---------- */
-  /* 하우징처럼 각진 모서리. 둥근 필렛은 쓰지 않음 */
-  --radius-sm: 2px;      /* 색 견본, 작은 요소 */
-  --radius-md: 4px;      /* 버튼, 칩, 입력 */
-  --radius-lg: 6px;      /* 상태 카드 */
+  /* 라이노 Offset과 같은 규칙: 바깥 R = 안쪽 R + 여백 */
+  --radius-sm: 4px;                                        /* 안쪽: 선택 버튼, 칩, 탭 */
+  --radius-md: calc(var(--radius-sm) + var(--space-1));    /* 8px: 선택 바, 버튼, 상태 카드 */
+  --radius-lg: calc(var(--radius-md) + var(--space-3));    /* 20px: 카드를 감싸는 틀, 판 */
   --radius-round: 999px; /* 상태 점처럼 원이어야 하는 것만 */
   --radius-device: 44px; /* 폰 목업 (실제 기기 모양)*/
 

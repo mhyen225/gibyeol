@@ -21,7 +21,7 @@ body { min-height: 100dvh; }
 .top-id { display: grid; justify-items: start; gap: var(--space-2); }
 .tabs { display: flex; gap: var(--space-1); }
 .tabs a {
-  padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
   font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); color: var(--color-text-muted);
 }
 .tabs a[aria-current="page"] { background: var(--color-ink); color: var(--color-text-inverse); }
@@ -64,7 +64,7 @@ body { min-height: 100dvh; }
 .card {
   --card-bg: var(--color-surface); --card-fg: var(--color-text); --card-sub: var(--color-text-muted);
   position: relative; display: grid; gap: var(--space-8);
-  padding: var(--space-5); border-radius: var(--radius-lg);
+  padding: var(--space-5); border-radius: var(--radius-md);
   background: var(--card-bg); color: var(--card-fg);
   transition: background-color var(--dur-slow) var(--ease-lamp), box-shadow var(--dur-slow) var(--ease-lamp), color var(--dur-slow) var(--ease-lamp);
 }
@@ -98,7 +98,7 @@ body { min-height: 100dvh; }
 
 .chip {
   display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap;
-  padding: var(--space-1) var(--space-3); border-radius: var(--radius-md);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm);
   background: var(--color-surface); color: var(--color-text);
   font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium);
 }
@@ -118,7 +118,7 @@ body { min-height: 100dvh; }
 .control h3 { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-bold); }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-md); background: var(--color-surface); }
 .seg button {
-  min-height: 44px; border-radius: var(--radius-md);
+  min-height: 44px; border-radius: var(--radius-sm);
   font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); color: var(--color-text-muted);
   transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
@@ -130,7 +130,7 @@ body { min-height: 100dvh; }
 .switch {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%;
   min-height: 52px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
-  border-radius: var(--radius-md); background: var(--color-surface); text-align: left;
+  border-radius: calc(var(--radius-md) + var(--space-2)); background: var(--color-surface); text-align: left;
 }
 .switch-label { font-size: var(--fs-label); line-height: var(--lh-label); }
 .switch-knob { flex: none; width: 52px; height: 32px; border-radius: var(--radius-md); background: var(--color-line); position: relative; transition: background var(--dur-slow) var(--ease-lamp); }
@@ -182,7 +182,7 @@ body { min-height: 100dvh; }
   .top, .home { padding-left: var(--space-10); padding-right: var(--space-10); }
   .cards {
     grid-template-columns: 1fr 1fr; gap: var(--space-3);
-    padding: var(--space-3); border-radius: calc(var(--radius-lg) + var(--space-3)); background: var(--color-ink);
+    padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-ink);
   }
   .card, .card[data-role="mate"] { gap: var(--space-14); min-height: 260px; align-content: space-between; }
   .card:not([data-lit]) { --card-bg: var(--brown-700); --card-fg: var(--color-text-inverse); --card-sub: var(--cream-200); }
@@ -205,7 +205,7 @@ body { min-height: 100dvh; }
   .main-col { gap: var(--space-5); }
   .card, .card[data-role="mate"] { min-height: 240px; gap: var(--space-8); }
   .controls { gap: var(--space-4); }
-  .control { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); align-content: start; }
+  .control { padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); align-content: start; }
   .control .seg, .control .switch { background: var(--color-bg); }
   .send { padding-top: var(--space-1); }
   .link { justify-self: start; }

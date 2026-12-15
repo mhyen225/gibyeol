@@ -42,17 +42,6 @@ document.querySelectorAll(".spaces").forEach((box) => {
   }
 });
 
-// 모서리
-document.querySelectorAll(".radii").forEach((box) => {
-  for (const t of box.dataset.tokens.split(" ")) {
-    const item = el("div", "rd");
-    const b = el("div", "rd-box");
-    b.style.borderRadius = `var(--${t})`;
-    item.append(b, el("span", null, val(t)));
-    box.append(item);
-  }
-});
-
 // QR: 어디서 열든 항상 배포된 제어 앱 주소 (내 컴퓨터 주소는 폰에서 안 열림)
 const appUrl = "https://mhyen225.github.io/gibyeol/app.html";
 document.getElementById("app-url").textContent = appUrl;
