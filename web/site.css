@@ -116,9 +116,6 @@
 .ds-comp > .ds-name { margin-bottom: var(--space-5); }
 .ds-comp > .ds-name + .ds-label { margin-top: calc(var(--space-3) * -1 + var(--space-1)); }
 .ds-comp .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.ds-cards { display: grid; gap: var(--space-5); }
-.ds-cards .card { gap: var(--space-8); min-height: 0; }
-.ds-cards .card-time { font-size: var(--fs-num-l); }
 .ds-comp .seg { max-width: 420px; }
 
 .foot { padding: var(--space-10) var(--gutter); border-top: 1px solid var(--color-line); font-size: var(--fs-caption); color: var(--color-text-muted); }
@@ -128,10 +125,6 @@
   .site { --gutter: var(--space-10); }
   .photos { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
   .scenes { grid-template-columns: repeat(2, 1fr); gap: var(--space-14); }
-  .ds-cards { grid-template-columns: 1fr 1fr; padding: 0; background: none; }
-  .ds-cards .card:not([data-lit]) { --card-bg: var(--color-surface); --card-fg: var(--color-text); --card-sub: var(--color-text-muted); }
-  .ds-cards .card:not([data-lit]) .card-time { color: var(--color-text-muted); }
-  .ds-cards .card:not([data-lit]) .chip { background: var(--color-bg); color: var(--color-text); }
 }
 
 /* 랩탑 */
@@ -145,7 +138,6 @@
   .split { grid-template-columns: 1fr 1fr; gap: var(--space-20); }
   .split--app { grid-template-columns: 340px 1fr; gap: var(--space-30); }
   .block-title { font-size: var(--fs-section-lg); }
-  .ds-cards { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */

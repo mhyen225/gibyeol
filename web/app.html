@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1216d">
-  <link rel="stylesheet" href="app.css?v=1216d">
+  <link rel="stylesheet" href="tokens.css?v=1216f">
+  <link rel="stylesheet" href="app.css?v=1216f">
 </head>
 <body>
   <header class="top">
@@ -22,18 +22,12 @@
         <a href="app.html" aria-current="page">제어</a>
       </nav>
     </div>
-    <div class="top-right">
-      <span class="conn" id="conn" data-on="false"><i></i><span>연결 확인 중</span></span>
-      <button class="power" id="power" type="button" aria-pressed="true" aria-label="조명 전원">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
-      </button>
-    </div>
   </header>
 
   <!-- 처음 한 번: 내 칸 고르기 -->
   <section class="pick" id="pick" hidden>
     <h1>어느 칸을 사용합니까?</h1>
-    <p>내 칸을 고르면 룸메이트의 상태가 위에 크게 보입니다. 나중에 아래에서 바꿀 수 있습니다.</p>
+    <p>내 칸을 고르면 룸메이트의 상태를 문장으로 알려 줍니다. 나중에 아래에서 바꿀 수 있습니다.</p>
     <div class="pick-row">
       <button type="button" class="pick-btn" data-pick="A"><b>칸 A</b><span>왼쪽 칸</span></button>
       <button type="button" class="pick-btn" data-pick="B"><b>칸 B</b><span>오른쪽 칸</span></button>
@@ -41,62 +35,55 @@
   </section>
 
   <main class="home" id="home" hidden>
-    <div class="main-col">
+    <section class="wall" aria-label="지금 조명">
       <p class="date" id="date"></p>
       <h1 class="headline" id="headline">룸메이트 상태를 불러오고 있습니다</h1>
-
-      <div class="cards">
-        <article class="card" id="card-mate" data-role="mate">
-          <div class="card-top">
-            <div><h2 class="card-name">룸메이트</h2><p class="card-slot"></p></div>
-            <span class="chip"><i></i><span class="chip-text"></span></span>
-          </div>
-          <div class="card-bottom"><span class="card-time"></span><span class="card-since"></span></div>
-        </article>
-        <article class="card" id="card-me" data-role="me">
-          <div class="card-top">
-            <div><h2 class="card-name">나</h2><p class="card-slot"></p></div>
-            <span class="chip"><i></i><span class="chip-text"></span></span>
-          </div>
-          <div class="card-bottom"><span class="card-time"></span><span class="card-since"></span></div>
-        </article>
+      <div class="who">
+        <div class="who-slot" id="who-mate"><h2>룸메이트</h2><span class="who-time"></span><span class="who-since"></span></div>
+        <div class="who-slot" id="who-me"><h2>나</h2><span class="who-time"></span><span class="who-since"></span></div>
       </div>
+      <div id="lamp"></div>
+    </section>
 
-      <section class="controls" aria-label="내 조명">
-        <div class="control">
-          <h3>내 빛</h3>
-          <div class="seg" id="mode" role="radiogroup" aria-label="내 빛 모드">
-            <button type="button" role="radio" data-mode="NORMAL">평상시</button>
-            <button type="button" role="radio" data-mode="FOCUS">집중</button>
-            <button type="button" role="radio" data-mode="SLEEP">취침</button>
-          </div>
-          <p class="hint" id="mode-hint"></p>
+    <section class="panel" aria-label="내 조명">
+      <div class="control">
+        <h3>내 빛</h3>
+        <div class="seg" id="mode" role="radiogroup" aria-label="내 빛 모드">
+          <button type="button" role="radio" data-mode="NORMAL">평상시</button>
+          <button type="button" role="radio" data-mode="FOCUS">집중</button>
+          <button type="button" role="radio" data-mode="SLEEP">취침</button>
         </div>
-        <div class="control">
-          <h3>곧 도착</h3>
-          <button type="button" class="switch" id="arrive" role="switch" aria-checked="false">
-            <span class="switch-label">외출 중일 때 내 칸 빛을 미리 켜 둡니다</span><span class="switch-knob"></span>
-          </button>
-          <p class="hint" id="arrive-hint"></p>
-        </div>
-      </section>
-
+        <p class="hint" id="mode-hint"></p>
+      </div>
+      <div class="control">
+        <h3>곧 도착</h3>
+        <button type="button" class="switch" id="arrive" role="switch" aria-checked="false">
+          <span class="switch-label">외출 중에 내 칸 미리 켜기</span><span class="switch-knob"></span>
+        </button>
+        <p class="hint" id="arrive-hint"></p>
+      </div>
       <div class="send">
         <button type="button" class="btn btn--primary" id="knock">룸메이트에게 기별 보내기</button>
-        <p class="hint" id="knock-hint"></p>
       </div>
-
+      <div class="control">
+        <h3>조명 전체</h3>
+        <button type="button" class="switch" id="power" role="switch" aria-checked="true">
+          <span class="switch-label">두 칸의 전원</span><span class="switch-knob"></span>
+        </button>
+        <p class="conn" id="conn" data-on="false"><i></i><span>연결 확인 중</span></p>
+      </div>
       <button type="button" class="link" id="switch-slot">내 칸 바꾸기</button>
-    </div>
+    </section>
 
-    <aside class="log" aria-label="오늘의 기록">
+    <section class="log" aria-label="오늘의 기록">
       <h2>오늘의 기록</h2>
-      <ol id="log"></ol>
-    </aside>
+      <div class="day" id="day"></div>
+      <div class="log-sum" id="log-sum"></div>
+    </section>
   </main>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-  <script type="module" src="app.js?v=1216d"></script>
+  <script type="module" src="app.js?v=1216f"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // 기별 제어 앱: Supabase 실시간 구독 + 명령 보내기
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { COLOR, front, setBay } from "./housing.js?v=1216f";
 
 const SUPABASE_URL = "https://zlmpprnnggwvwbgxskbh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_v5ULWZvW6TFYFSeL6nrBYA_bzCTcBKT"; // 공개용 키
@@ -44,24 +45,23 @@ function base(s, on) {
 const hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false }) : "--:--");
 
 // ---------- 화면 그리기 ----------
-function renderCard(el, slot) {
+const OFF = { lit: 0, item: 0, open: 0 };
+$("#lamp").innerHTML = front(OFF, OFF, "기별 조명의 지금 모습");
+function renderSlot(el, slot) {
   const s = st.slots[slot];
   const d = describe(s);
   el.dataset.slot = slot;
-  if (d.lit) el.dataset.lit = d.lit; else delete el.dataset.lit;
-  el.querySelector(".card-slot").textContent = `칸 ${slot}`;
-  const chip = el.querySelector(".chip");
-  chip.dataset.state = d.state;
-  chip.querySelector(".chip-text").textContent = d.chip;
-  el.querySelector(".card-time").textContent = hhmm(s?.updated_at);
-  el.querySelector(".card-since").textContent = d.since;
+  el.querySelector(".who-time").textContent = hhmm(s?.updated_at);
+  el.querySelector(".who-since").textContent = d.since;
+  // q 1, 2 = 물건 있음 / q 2, 4 = 문 열림
+  setBay($("#lamp"), slot, { item: s?.q === 1 || s?.q === 2 ? 1 : 0, open: s?.q === 2 || s?.q === 4, lit: d.lit ? 1 : 0, mode: d.lit });
 }
 
 function render() {
   if (!st.me) return;
   const m = st.slots[mate()], me = st.slots[st.me];
-  renderCard($("#card-mate"), mate());
-  renderCard($("#card-me"), st.me);
+  renderSlot($("#who-mate"), mate());
+  renderSlot($("#who-me"), st.me);
 
   const power = st.device?.power !== false;
   $("#headline").textContent = power ? `룸메이트는 지금 ${describe(m).say}` : "조명이 꺼져 있습니다";
@@ -70,7 +70,7 @@ function render() {
   const conn = $("#conn");
   conn.dataset.on = String(!!alive);
   conn.querySelector("span").textContent = alive ? "조명 연결됨" : "조명 연결 끊김";
-  $("#power").setAttribute("aria-pressed", String(power));
+  $("#power").setAttribute("aria-checked", String(power));
   $("#power").disabled = !alive;
 
   // 내 빛 모드
@@ -91,8 +91,6 @@ function render() {
 
   // 기별
   $("#knock").disabled = !alive;
-  // 보낸 결과는 잠깐 뜨는 알림으로만 보여 주고, 버튼 아래에는 남기지 않음
-  $("#knock-hint").textContent = "";
 }
 
 function toast(msg) {
@@ -104,25 +102,43 @@ function toast(msg) {
 }
 
 function pulse(slot) {
-  const el = slot === st.me ? $("#card-me") : $("#card-mate");
+  const el = $(`#lamp .bay[data-n="${slot}"]`);
   el.classList.remove("knocked");
-  void el.offsetWidth;
+  void el.getBoundingClientRect();
   el.classList.add("knocked");
 }
 
 // ---------- 기록 ----------
+const DAY = 24 * 60, H = 56;
+const inWords = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return [h && `${h}시간`, (m || !h) && `${m}분`].filter(Boolean).join(" "); };
+
 async function loadLog() {
   const start = new Date(); start.setHours(0, 0, 0, 0);
-  const { data } = await sb.from("events").select("*").gte("at", start.toISOString()).order("id", { ascending: false }).limit(20);
-  $("#log").innerHTML = "";
-  for (const e of data || []) {
-    const who = e.slot === st.me ? "나" : "룸메이트";
-    const say = describe({ q: e.q, mode: e.mode, ovr: 0 }).say;
-    const li = document.createElement("li");
-    li.innerHTML = `<time>${hhmm(e.at)}</time><span></span>`;
-    li.querySelector("span").textContent = `${who}, ${say}`;
-    $("#log").append(li);
-  }
+  const iso = start.toISOString();
+  const last = (slot) => sb.from("events").select("*").eq("slot", slot).lt("at", iso).order("id", { ascending: false }).limit(1);
+  const [{ data }, a, b] = await Promise.all([
+    sb.from("events").select("*").gte("at", iso).order("id", { ascending: false }).limit(1000), last("A"), last("B"),
+  ]);
+  const events = (data || []).reverse();
+  const now = (Date.now() - start) / 60000;
+  const total = {};
+  const lane = (slot, who) => {
+    // 자정 전 마지막 상태에서 이어서 시작
+    const before = (slot === "A" ? a : b).data?.[0];
+    const list = [...(before ? [{ ...before, min: 0 }] : []), ...events.filter((e) => e.slot === slot).map((e) => ({ ...e, min: (new Date(e.at) - start) / 60000 }))];
+    let bars = ""; total[slot] = 0;
+    list.forEach((e, i) => {
+      const end = list[i + 1]?.min ?? now;
+      const lit = e.mode !== "NORMAL" ? e.mode : e.q === 1 ? "NORMAL" : null;
+      if (lit) total[slot] += end - e.min;
+      bars += `<rect x="${e.min}" width="${Math.max(end - e.min, 0)}" height="${H}" ${lit ? `style="fill:${COLOR[lit]}"` : 'class="dark"'}/>`;
+    });
+    return `<div class="lane"><h3>${who}</h3><svg viewBox="0 0 ${DAY} ${H}" preserveAspectRatio="none" role="img" aria-label="${who}의 칸에 빛이 켜진 시간, 모두 ${inWords(total[slot])}">${bars}</svg></div>`;
+  };
+  const lanes = { A: () => lane("A", st.me === "A" ? "나" : "룸메이트"), B: () => lane("B", st.me === "B" ? "나" : "룸메이트") };
+  $("#day").innerHTML = lanes.A() + lanes.B() + '<div class="ticks" aria-hidden="true"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>';
+  const line = (slot, who) => `<p>${total[slot] < 1 ? `${who} 빛은 오늘 켜진 적이 없습니다.` : `${who} 빛은 오늘 ${inWords(total[slot])} 켜져 있었습니다.`}</p>`;
+  $("#log-sum").innerHTML = line(mate(), "룸메이트") + line(st.me, "내") + "<p>띠의 색은 그때 켜진 빛이고, 어두운 부분은 꺼진 시간입니다.</p>";
 }
 let logTimer;
 const loadLogSoon = () => { clearTimeout(logTimer); logTimer = setTimeout(loadLog, 400); };
@@ -211,5 +227,6 @@ async function init() {
     .subscribe();
 
   setInterval(render, 2000);   // 연결 상태 표시 갱신
+  setInterval(() => { if (st.me) loadLog(); }, 60000);   // 기록 띠를 지금까지 늘림
 }
 init();

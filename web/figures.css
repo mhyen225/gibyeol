@@ -10,15 +10,6 @@
 .sec .title + .lead { margin-top: var(--space-8); }
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
 
-/* 그림 부품 */
-.f-wood { fill: var(--cream-100); } .f-panel { fill: var(--cream-50); } .f-edge { fill: var(--cream-200); }
-.f-dark { fill: var(--brown-900); } .f-item { fill: var(--brown-400); } .f-led { fill: var(--orange-200); }
-.lit { opacity: 0; transition: opacity var(--dur-slow) var(--ease-lamp); }
-.bay[data-lit="1"] .lit { opacity: 1; } .bay[data-lit="half"] .lit { opacity: 0.4; }
-.door { transition: transform var(--dur-slow) var(--ease-lamp); }
-.thing { transition: opacity var(--dur-base) var(--ease-out); }
-.bay[data-item="0"] .thing { opacity: 0; }
-
 /* 키워드 1: 가장 크게 */
 .k1 { background: var(--color-wood); color: var(--color-text-inverse); padding-bottom: 0; }
 .k1 .title { font-size: var(--fs-keyword); }
@@ -93,4 +84,9 @@
   .try-bottom { display: block; } .acts { margin-top: var(--space-6); } .acts .btn { flex: 1; }
   .shelf { margin-top: var(--space-14); padding: var(--space-3); gap: var(--space-3); }
 }
-@media (prefers-reduced-motion: reduce) { .door, .lit, .thing { transition: none; } }
+
+/* 디자인 시스템의 칸 상태 */
+.ds-bays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-10) var(--space-8); }
+.ds-bays svg { display: block; width: 100%; height: auto; }
+.ds-bays .f-wood { fill: var(--color-wood); }
+.ds-bays .ds-label { margin: var(--space-3) 0 0; color: var(--color-text); }

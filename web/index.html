@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1216d">
-  <link rel="stylesheet" href="app.css?v=1216d">
-  <link rel="stylesheet" href="site.css?v=1216d">
-  <link rel="stylesheet" href="figures.css?v=1216d">
+  <link rel="stylesheet" href="tokens.css?v=1216f">
+  <link rel="stylesheet" href="app.css?v=1216f">
+  <link rel="stylesheet" href="site.css?v=1216f">
+  <link rel="stylesheet" href="figures.css?v=1216f">
 </head>
 <body class="site">
   <header class="top">
@@ -46,7 +46,7 @@
     <!-- 키워드 1, 2, 3 -->
     <section class="sec k1" id="keywords">
       <h2 class="title">나의 상태를 상대에게 ‘기별’</h2>
-      <p class="lead">칸마다 따로 켜지는 빛의 색으로 지금 내 상태를 룸메이트에게 알립니다. 룸메이트 앱의 내 카드도 같은 색으로 바뀝니다.</p>
+      <p class="lead">칸마다 따로 켜지는 빛의 색으로 지금 내 상태를 룸메이트에게 알립니다. 룸메이트 앱에 그려진 내 칸도 같은 색으로 바뀝니다.</p>
       <div class="grid12">
         <div class="k1-fig">
           <div class="say"><p><b>집중하고 있습니다</b><span>칸 A, 나</span></p><p><b>집에 있습니다</b><span>칸 B, 룸메이트</span></p></div>
@@ -92,7 +92,7 @@
       <ol class="scenes">
         <li>
           <h3>집중할 때</h3>
-          <p>내 빛을 집중으로 바꾸면 룸메이트 화면의 내 카드도 같은 색이 됩니다. 집중 빛은 물건이나 문과 관계없이 해제할 때까지 유지됩니다.</p>
+          <p>내 빛을 집중으로 바꾸면 룸메이트 화면의 내 칸도 같은 색이 됩니다. 집중 빛은 물건이나 문과 관계없이 해제할 때까지 유지됩니다.</p>
           <figure class="photo photo--img" data-photo="use1"><img src="img/use1.jpg" alt="칸 A에 집중 모드의 파란 빛이 켜진 격자문 확대" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
         </li>
         <li>
@@ -143,7 +143,7 @@
             <span class="device-btn device-btn--l1"></span><span class="device-btn device-btn--l2"></span><span class="device-btn device-btn--r"></span>
             <div class="device-screen">
               <div class="device-status"><span>9:41</span><i class="island"></i><span class="device-icons"><i></i><i></i><i></i></span></div>
-              <iframe src="app.html?embed" title="기별 제어 앱 미리보기" loading="lazy"></iframe>
+              <iframe src="app.html?embed&amp;v=1216f" title="기별 제어 앱 미리보기" loading="lazy"></iframe>
             </div>
           </div>
           <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
@@ -152,15 +152,15 @@
           <li>
             <h3>나의 상태를 상대에게 ‘기별’</h3>
             <dl>
-              <dt>룸메이트 상태 카드</dt><dd>룸메이트 칸의 빛이 바뀌면 1초 안에 카드 색과 문장이 같이 바뀝니다.</dd>
+              <dt>룸메이트의 지금</dt><dd>룸메이트 칸이 바뀌면 1초 안에 앱 속 조명의 문과 빛, 문장이 같이 바뀝니다.</dd>
               <dt>기별 보내기</dt><dd>상대 칸의 빛이 바로 연두색으로 두 번 깜빡입니다. 물건이나 문 상태와 관계없이 전해집니다.</dd>
             </dl>
           </li>
           <li>
             <h3>꼭 챙길 물건을 나에게 ‘기별’</h3>
             <dl>
-              <dt>나갈 준비 중</dt><dd>물건이 칸에 있는데 문이 열리면 카드가 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</dd>
-              <dt>외출 중</dt><dd>물건을 들고 나가면 몇 시에 나갔는지 카드에 남습니다.</dd>
+              <dt>나갈 준비 중</dt><dd>물건이 칸에 있는데 문이 열리면 앱이 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</dd>
+              <dt>외출 중</dt><dd>물건을 들고 나가면 몇 시에 나갔는지 앱에 남습니다.</dd>
             </dl>
           </li>
           <li>
@@ -185,7 +185,7 @@
       <p class="block-lead">크림 벽, 티크 원목, 노란빛 램프에서 가져온 웜 미드센추리 무드입니다. 조명과 앱이 같은 색과 글자, 간격을 씁니다.</p>
 
       <h3 class="sub-title">색</h3>
-      <div class="ds-group"><p class="ds-label">기본</p><div class="swatches" data-tokens="color-bg:배경 color-surface:카드 color-line:선 color-text:글자 color-text-muted:보조 글자 color-ink:진한 배경"></div></div>
+      <div class="ds-group"><p class="ds-label">기본</p><div class="swatches" data-tokens="color-bg:배경 color-surface:밝은 면 color-line:선 color-text:글자 color-text-muted:보조 글자 color-ink:진한 배경"></div></div>
       <div class="ds-group"><p class="ds-label">램프</p><div class="swatches" data-tokens="color-lamp:램프 color-lamp-pressed:눌림 color-glow:빛 번짐"></div></div>
       <div class="ds-group"><p class="ds-label">모드 (조명 색과 같음)</p><div class="swatches" data-tokens="color-mode-normal:평상시 color-mode-focus:집중 color-mode-sleep:취침 color-mode-away:외출 color-knock:기별"></div></div>
       <div class="ds-group"><p class="ds-label">가구</p><div class="swatches" data-tokens="color-wood:티크 원목 color-rug:올리브 러그"></div></div>
@@ -230,13 +230,9 @@
         </div>
       </div>
       <div class="ds-comp">
-        <p class="ds-name">상태 카드</p>
-        <div class="ds-cards">
-          <article class="card" data-slot="A" data-lit="NORMAL"><div class="card-top"><div><h4 class="card-name">평상시</h4><p class="card-slot">칸 A</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">21:30</span><span class="card-since">부터 집에</span></div></article>
-          <article class="card" data-slot="A" data-lit="FOCUS"><div class="card-top"><div><h4 class="card-name">집중</h4><p class="card-slot">칸 A</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">22:10</span><span class="card-since">부터 집중</span></div></article>
-          <article class="card" data-slot="B" data-lit="SLEEP"><div class="card-top"><div><h4 class="card-name">취침</h4><p class="card-slot">칸 B</p></div><span class="chip" data-state="home"><i></i><span>재실</span></span></div><div class="card-bottom"><span class="card-time">00:40</span><span class="card-since">부터 취침</span></div></article>
-          <article class="card" data-slot="B"><div class="card-top"><div><h4 class="card-name">외출</h4><p class="card-slot">칸 B</p></div><span class="chip" data-state="away"><i></i><span>외출 중</span></span></div><div class="card-bottom"><span class="card-time">13:10</span><span class="card-since">에 나감</span></div></article>
-        </div>
+        <p class="ds-name">칸</p>
+        <p class="ds-label">앱의 조명 그림은 실제 칸의 문, 물건, 빛을 그대로 따라 움직입니다.</p>
+        <div class="ds-bays" id="ds-bays"></div>
       </div>
       <div class="split">
         <div class="ds-comp">
@@ -255,7 +251,7 @@
     <p>기별, Designprototyping 기말 프로젝트 Track B</p>
   </footer>
 
-  <script type="module" src="figures.js?v=1216d"></script>
-  <script type="module" src="site.js?v=1216d"></script>
+  <script type="module" src="figures.js?v=1216f"></script>
+  <script type="module" src="site.js?v=1216f"></script>
 </body>
 </html>
