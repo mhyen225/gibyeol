@@ -1,5 +1,5 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1216f";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1216h";
 
 const $ = (s) => document.querySelector(s);
 
@@ -50,3 +50,11 @@ $("#ds-bays").innerHTML = [
   [{ lit: 1, item: 1, mode: "NORMAL" }, "평상시"], [{ lit: 1, item: 1, mode: "FOCUS" }, "집중"], [{ lit: 1, item: 1, mode: "SLEEP" }, "취침"],
   [{ lit: 0, item: 1, open: 1 }, "나갈 준비 중"], [{ lit: 0, item: 0 }, "외출 중"], [{ lit: 1, item: 0, mode: "REMOTE" }, "곧 도착"],
 ].map(([s, t]) => `<div>${bay(s, t)}<p class="ds-label">${t}</p></div>`).join("");
+
+// 디자인 시스템: 그리드
+const gridFig = (w, h, cols) => {
+  const col = (w - 40 - 20 * (cols - 1)) / cols;
+  return `<svg data-cols="${cols}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${cols}컬럼 그리드">${Array.from({ length: cols }, (_, i) => `<rect x="${20 + i * (col + 20)}" width="${col}" height="${h}"/>`).join("")}</svg>`;
+};
+$("#ds-grid").innerHTML = `<div><p class="ds-name">데스크탑 12컬럼</p><p class="ds-label">600px부터, 마진 20px, 거터 20px</p>${gridFig(1280, 360, 12)}</div>
+  <div><p class="ds-name">폰 4컬럼</p><p class="ds-label">599px까지, 마진 20px, 거터 20px</p>${gridFig(375, 480, 4)}</div>`;

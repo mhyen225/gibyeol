@@ -7,6 +7,7 @@ const css = getComputedStyle(document.documentElement);
 const val = (t) => css.getPropertyValue(`--${t}`).trim();
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
+if (new URLSearchParams(location.search).has("grid")) document.documentElement.classList.add("grid-view");
 // 색 견본: 변수 값을 그대로 칠함
 function hexOf(color) {
   const c = document.createElement("canvas").getContext("2d");

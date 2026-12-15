@@ -1,6 +1,6 @@
 /* 하우징 정면으로 그린 인포그래픽. tokens.css 변수만 쓴다 */
 
-.sec { padding: var(--space-40) var(--gutter); }
+.sec { padding: var(--space-40) var(--grid-margin); }
 .sec h2, .sec p, .sec ol, .sec ul { margin: 0; padding: 0; }
 .sec ol, .sec ul { list-style: none; }
 .sec svg { display: block; width: 100%; height: auto; }
@@ -8,7 +8,7 @@
 .title { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-section); letter-spacing: var(--ls-heading); line-height: var(--lh-section); text-wrap: balance; }
 .lead { font-size: var(--fs-body); line-height: var(--lh-body); max-width: 36em; }
 .sec .title + .lead { margin-top: var(--space-8); }
-.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
 
 /* 키워드 1: 가장 크게 */
 .k1 { background: var(--color-wood); color: var(--color-text-inverse); padding-bottom: 0; }
@@ -27,7 +27,11 @@
 .k1 { overflow-x: clip; }
 
 /* 키워드 2: 나가는 순서 */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+/* 네 칸이 한 줄로 이어져 보이게 거터를 같은 색으로 채움 */
+.steps li:not(:last-child) > svg { box-shadow: var(--grid-gutter) 0 0 var(--color-wood); }
+.steps li:not(:last-child) .bright { box-shadow: var(--grid-gutter) 0 0 var(--cream-200); }
+.steps li:first-child .bright { box-shadow: var(--grid-gutter) 0 0 var(--color-lamp); }
 .sec .steps { margin-top: var(--space-20); }
 .steps .f-wood { fill: var(--color-wood); }
 .sec .steps p { padding: var(--space-8) var(--space-8) 0 0; }
@@ -40,7 +44,7 @@
 /* 키워드 3: 밝기 */
 .k3 { background: var(--color-rug); color: var(--color-text-inverse); }
 .k3-text { grid-column: 1 / 9; }
-.levels { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-14); margin-top: var(--space-20); }
+.levels { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-20); }
 .levels b { display: block; margin-top: var(--space-8); font-size: var(--fs-title); line-height: var(--lh-title); }
 .levels .num { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-num-l); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }
 .sec .levels p { margin-top: var(--space-4); font-size: var(--fs-label); line-height: var(--lh-body); }
@@ -77,16 +81,24 @@
   .say { padding: 0; } .say b { font-size: var(--fs-body); }
   .k1-key { order: -1; } .sec .k1-key { padding-bottom: var(--space-20); } .k1-key li + li { margin-top: var(--space-6); }
   .say { margin-bottom: var(--space-6); }
-  .steps { grid-template-columns: 1fr 1fr; row-gap: var(--space-14); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-14); }
+  .steps li:nth-child(2) > svg, .steps li:nth-child(2) .bright { box-shadow: none; }
   .sec .steps p { padding: var(--space-5) var(--space-4) 0 0; }
   .sec .axis { margin-top: var(--space-10); }
-  .levels { grid-template-columns: 1fr 1fr; gap: var(--space-14) var(--space-6); margin-top: var(--space-14); }
+  .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-14); }
   .try-bottom { display: block; } .acts { margin-top: var(--space-6); } .acts .btn { flex: 1; }
   .shelf { margin-top: var(--space-14); padding: var(--space-3); gap: var(--space-3); }
 }
 
 /* 디자인 시스템의 칸 상태 */
-.ds-bays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-10) var(--space-8); }
+.ds-bays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10) var(--grid-gutter); }
+@media (min-width: 600px) { .ds-bays { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 그리드 견본: 실제 비율 (폰 375, 데스크탑 1280) */
+.grids { display: grid; gap: var(--space-10); }
+.grids svg { display: block; width: 100%; height: auto; background: var(--color-surface); }
+.grids rect { fill: var(--color-lamp); }
+.grids svg[data-cols="4"] { max-width: 188px; }
 .ds-bays svg { display: block; width: 100%; height: auto; }
 .ds-bays .f-wood { fill: var(--color-wood); }
 .ds-bays .ds-label { margin: var(--space-3) 0 0; color: var(--color-text); }

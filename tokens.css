@@ -114,7 +114,11 @@
   --space-20: 80px;
   --space-30: 120px;
   --space-40: 160px;     /* 랩탑에서 섹션 위아래 */
-  --page-x: 20px;        /* 모바일 좌우 여백 */
+
+  /* ---------- 그리드: 폰 4컬럼, 600px부터 12컬럼. 마진과 거터는 어디서나 20px ---------- */
+  --grid-margin: var(--space-5);
+  --grid-gutter: var(--space-5);
+  --grid-cols: 4;
 
   /* ---------- Radius ---------- */
   /* 라이노 Offset과 같은 규칙: 바깥 R = 안쪽 R + 여백 */
@@ -150,3 +154,5 @@ body {
   word-break: keep-all;       /* 한국어 단어 중간에서 줄이 끊기지 않게 */
   overflow-wrap: break-word;  /* 아주 긴 단어만 예외로 끊음 */
 }
+
+@media (min-width: 600px) { :root { --grid-cols: 12; } }
