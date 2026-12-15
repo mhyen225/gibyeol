@@ -1,6 +1,10 @@
 /* 기별의 부품. 소개 페이지와 제어 앱이 같이 쓴다.
    규칙: 선으로 테두리를 긋지 않는다. 경계는 파인 턱(--rim)과 번지는 그림자로만 만든다 */
 
+:root { --rim-w: 5px; --gap: 3px; --bevel: 5px 6px 9px; }
+/* 폰에서는 부품이 작아지는 만큼 턱, 홈, 경사도 같이 좁아짐 */
+@media (max-width: 599px) { :root { --rim-w: 3px; --gap: 2px; --bevel: 3px 3px 5px; } }
+
 /* ---------- 판 ---------- */
 /* 조작 부품이 앉는 민트 판 */
 .metal {
@@ -16,13 +20,13 @@
 
 /* 판에 파인 자리: 위쪽 턱은 그늘, 아래쪽 턱은 밝음 */
 .well, .window, .push, .slide i, .photo {
-  border: 5px solid transparent;
+  border: var(--rim-w) solid transparent;
   background: linear-gradient(var(--color-ink), var(--color-ink)) padding-box, var(--rim) border-box;
   border-radius: var(--radius-lg);
 }
 
 /* ---------- 키: 탁상 계산기처럼 받침 위에 윗면이 한 단 솟음 ---------- */
-.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: var(--gap); }
 .key {
   --face: #F1EBDD; --hi: #FFFDF7; --lo: #CDC3AC;
   position: relative; isolation: isolate; display: grid; place-items: center; min-height: 92px; padding: var(--space-2) var(--space-1) var(--space-3);
@@ -32,7 +36,7 @@
   box-shadow: inset 0 1px 1px var(--hi), inset 0 -2px 3px color-mix(in srgb, var(--lo) 75%, #000);
 }
 .key::before {
-  content: ""; position: absolute; z-index: -1; inset: 5px 6px 9px; border-radius: calc(var(--radius-sm) - 2px * var(--fillet));
+  content: ""; position: absolute; z-index: -1; inset: var(--bevel); border-radius: calc(var(--radius-sm) - 2px * var(--fillet));
   background: linear-gradient(color-mix(in srgb, var(--face) 60%, var(--hi)), var(--face));
   box-shadow: inset 0 2px 1px var(--hi), inset 0 -1px 2px var(--lo), 0 0 3px color-mix(in srgb, var(--lo) 80%, #000), 0 5px 5px rgb(40 30 10 / 0.3);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
@@ -73,9 +77,9 @@
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }
 .slide::before { content: "0"; } .slide::after { content: "1"; }
-.slide i { position: relative; width: 84px; height: 20px; border-width: 4px; border-radius: calc(7px * var(--fillet)); }
+.slide i { position: relative; width: 84px; height: 20px; border-width: calc(var(--rim-w) - 1px); border-radius: calc(7px * var(--fillet)); }
 .slide i::after {
-  content: ""; position: absolute; top: -12px; left: -1px; width: 26px; height: 36px; border-radius: calc(5px * var(--fillet));
+  content: ""; position: absolute; top: calc(50% - 18px); left: -1px; width: 26px; height: 36px; border-radius: calc(5px * var(--fillet));
   background: linear-gradient(to right, transparent 46%, rgb(80 60 20 / 0.35) 46% 54%, transparent 54%), linear-gradient(#FFFDF6, #EFE9DB 30%, #CFC6B0);
   box-shadow: inset 0 0 1px 1px rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.45), 0 12px 12px -4px rgb(0 0 0 / 0.4);
   transition: transform var(--dur-base) var(--ease-out);
@@ -143,7 +147,9 @@
 .track input:focus-visible + .needle { outline: 2px solid var(--color-point); outline-offset: 3px; }
 
 @media (max-width: 599px) {
-  .key { min-height: 80px; }
+  .key { min-height: 80px; padding-bottom: var(--space-2); }
+  .push span { width: 91%; height: 91%; transform: translateY(-1%); }
+  .slide i { width: 80px; height: 18px; }
   .nums .odd { display: none; } .glass { padding: var(--space-6) var(--space-4) var(--space-5); }
 }
 

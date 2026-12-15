@@ -24,7 +24,7 @@ body.site { background: var(--color-bg); }
 .photo--hero { aspect-ratio: 4 / 5; margin: var(--space-3); }
 /* 첫 사진은 민트 판에 끼워 둠 */
 .hero { isolation: isolate; }
-.photo--hero::before { content: ""; position: absolute; z-index: -1; inset: calc(-5px - var(--space-3)); background: linear-gradient(var(--color-point-light), var(--color-point)); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28); }
+.photo--hero::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--rim-w) * -1 - var(--space-3)); background: linear-gradient(var(--color-point-light), var(--color-point)); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28); }
 .photos { display: grid; gap: var(--space-6); margin-top: var(--space-14); }
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */

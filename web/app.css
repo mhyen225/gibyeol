@@ -97,7 +97,7 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
   .send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; padding: var(--space-3) var(--grid-margin) max(var(--space-4), env(safe-area-inset-bottom)); background: linear-gradient(var(--color-bg-light), var(--color-bg)); box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5), 0 -14px 24px rgb(0 0 0 / 0.16); }
   .send .hint { display: none; }
   .send .push { width: 100%; height: 68px; border-radius: calc(22px * var(--fillet)); box-shadow: inset 0 0 3px 1px rgb(30 55 0 / 0.55), 0 10px 12px -8px rgb(0 0 0 / 0.35); }
-  .send .push span { width: calc(100% - 12px); height: calc(100% - 10px); border-radius: calc(13px * var(--fillet)); transform: translateY(2px); }
+  .send .push span { width: calc(100% - 6px); height: calc(100% - 7px); border-radius: calc(13px * var(--fillet)); transform: translateY(-1px); }
   .send .push br { display: none; }
   .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
