@@ -104,9 +104,13 @@ body.site { background: var(--color-bg); }
 .part .ds-label { margin: var(--space-2) 0 0; }
 .states { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-10); align-items: flex-end; }
 .states figure { margin: 0; display: grid; justify-items: start; gap: var(--space-4); }
-.states figcaption { font-size: var(--fs-label); line-height: var(--lh-label); }
+.states figcaption { text-wrap: balance; font-size: var(--fs-label); line-height: var(--lh-label); }
 .states .keys { grid-template-columns: 112px; }
-.states .faceplate { margin-bottom: var(--space-2); }
+.states .faceplate:not(.mat) { margin-bottom: var(--space-2); }
+.states--mats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gutter); align-items: start; }
+.states--mats figure { justify-items: stretch; }
+.states--mats .mat { width: 100%; }
+@media (min-width: 600px) { .states--mats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .states .push { width: var(--d); height: var(--d); }
 .states .toggle { margin: var(--space-6) 0; }
 .mat { display: grid; width: 144px; height: 112px; }

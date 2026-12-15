@@ -88,18 +88,11 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
 
-/* ---------- 폰: 기별 보내기는 화면 아래 홈에 넓은 키로 ---------- */
+/* ---------- 폰 ---------- */
 @media (max-width: 599px) {
-  .home { padding-bottom: 112px; }
   .panel { gap: var(--space-8); padding: var(--space-4) var(--space-4) var(--space-5); }
   .who { padding-top: var(--space-4); padding-bottom: var(--space-3); }
   .room > header { padding-top: var(--space-4); }
-  .send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; padding: var(--space-3) var(--grid-margin) max(var(--space-4), env(safe-area-inset-bottom)); background: linear-gradient(var(--color-bg-light), var(--color-bg)); box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5), 0 -14px 24px rgb(0 0 0 / 0.16); }
-  .send .hint { display: none; }
-  .send .push { width: 100%; height: 68px; border-radius: calc(22px * var(--fillet)); box-shadow: inset 0 0 3px 1px rgb(30 55 0 / 0.55), 0 10px 12px -8px rgb(0 0 0 / 0.35); }
-  .send .push span { width: calc(100% - 6px); height: calc(100% - 7px); border-radius: calc(13px * var(--fillet)); transform: translateY(-1px); }
-  .send .push br { display: none; }
-  .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- 랩탑: 표시창 1~7컬럼, 조작판 8~12컬럼, 아래에 눈금창 ---------- */
@@ -123,3 +116,4 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
   --col: calc((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
   background: repeating-linear-gradient(to right, red 0 var(--col), transparent var(--col) calc(var(--col) + var(--grid-gutter)));
 }
+.hint { text-wrap: balance; }
