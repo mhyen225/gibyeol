@@ -59,7 +59,7 @@ document.getElementById("app-url").textContent = appUrl;
 QRCode.toString(appUrl, { type: "svg", margin: 0, color: { dark: val("color-ink") || "#2A1C13", light: "#0000" } })
   .then((svg) => { document.getElementById("qr").innerHTML = svg; });
 
-document.getElementById("repo-link").href = REPO_URL;
+const repo = document.getElementById("repo-link"); if (repo) repo.href = REPO_URL;
 
 // 고정 헤더 높이를 재서 북마크 이동 위치에 반영
 const topBar = document.querySelector("header");

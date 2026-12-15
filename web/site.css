@@ -167,3 +167,4 @@
 
 /* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */
 html { scroll-padding-top: calc(var(--top-h, 104px) + var(--space-4)); }
+.note a { text-decoration: underline; text-underline-offset: 2px; }
