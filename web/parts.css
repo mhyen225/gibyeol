@@ -1,9 +1,9 @@
 /* 기별의 부품. 소개 페이지와 제어 앱이 같이 쓴다.
    규칙: 선으로 테두리를 긋지 않는다. 경계는 파인 턱(--rim)과 번지는 그림자로만 만든다 */
 
-:root { --rim-w: 5px; --gap: 3px; --bevel: 5px 6px 9px; }
+:root { --rim-w: 5px; --gap: 3px; --bevel: 6px; }
 /* 폰에서는 부품이 작아지는 만큼 턱, 홈, 경사도 같이 좁아짐 */
-@media (max-width: 599px) { :root { --rim-w: 3px; --gap: 2px; --bevel: 3px 3px 5px; } }
+@media (max-width: 599px) { :root { --rim-w: 3px; --gap: 2px; --bevel: 4px; } }
 
 /* ---------- 판 ---------- */
 /* 조작 부품이 앉는 민트 판 */
@@ -29,7 +29,7 @@
 .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: var(--gap); }
 .key {
   --face: #F1EBDD; --hi: #FFFDF7; --lo: #CDC3AC;
-  position: relative; isolation: isolate; display: grid; place-items: center; min-height: 92px; padding: var(--space-2) var(--space-1) var(--space-3);
+  position: relative; isolation: isolate; display: grid; place-items: center; min-height: 92px; padding: var(--space-2) var(--space-1);
   border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); text-align: center;
   /* 받침: 윗면에서 바깥으로 내려가는 경사 */
   background: linear-gradient(var(--face), color-mix(in srgb, var(--face) 55%, var(--lo)) 75%, var(--lo));
@@ -43,9 +43,9 @@
 }
 .key { transition: filter var(--dur-fast) var(--ease-out); }
 .key:active:not(:disabled), .key.is-down { filter: brightness(0.93); }
-/* 눌리거나 골라 둔 키는 윗면이 받침 쪽으로 내려감 */
+/* 눌리거나 골라 둔 키는 그림자가 얕아져 윗면이 받침에 붙음. 둘레 여백은 그대로 */
 .key:active:not(:disabled)::before, .key.is-down::before, .key[aria-checked="true"]::before {
-  transform: translateY(2px); box-shadow: inset 0 1px 1px var(--hi), inset 0 -1px 2px var(--lo), 0 0 3px color-mix(in srgb, var(--lo) 80%, #000), 0 1px 2px rgb(40 30 10 / 0.3);
+  box-shadow: inset 0 1px 1px var(--hi), inset 0 -1px 2px var(--lo), 0 0 3px color-mix(in srgb, var(--lo) 80%, #000), 0 1px 2px rgb(40 30 10 / 0.3);
 }
 /* 고른 키는 키 전체에 그 모드의 빛이 켜짐 */
 .key[aria-checked="true"] {
@@ -66,13 +66,13 @@
   transition: box-shadow var(--dur-fast) var(--ease-out);
 }
 .push span {
-  display: grid; place-items: center; width: 84%; height: 84%; border-radius: inherit; transform: translateY(-2%);
+  display: grid; place-items: center; width: 84%; height: 84%; border-radius: inherit;
   background: linear-gradient(#B5E8D8, var(--color-push) 55%, #7CC3AD);
   box-shadow: inset 0 2px 2px #E6FAF3, inset 0 -2px 3px rgb(6 48 38 / 0.35), 0 0 2px rgb(6 48 38 / 0.6), 0 8px 9px rgb(6 48 38 / 0.5);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(6 48 38 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
-.push:active:not(:disabled) span, .push.is-down span { transform: translateY(1%) scale(0.985); box-shadow: inset 0 1px 2px #CDF1E5, inset 0 -1px 2px rgb(6 48 38 / 0.3), 0 0 2px rgb(6 48 38 / 0.6), 0 2px 3px rgb(6 48 38 / 0.5); }
+.push:active:not(:disabled) span, .push.is-down span { transform: scale(0.985); box-shadow: inset 0 1px 2px #CDF1E5, inset 0 -1px 2px rgb(6 48 38 / 0.3), 0 0 2px rgb(6 48 38 / 0.6), 0 2px 3px rgb(6 48 38 / 0.5); }
 
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }
@@ -140,7 +140,7 @@
 
 @media (max-width: 599px) {
   .key { min-height: 80px; padding-bottom: var(--space-2); }
-  .push span { width: 91%; height: 91%; transform: translateY(-1%); }
+  .push span { width: 90%; height: 90%; }
   .slide i { width: 80px; height: 18px; }
   .nums .odd { display: none; } .glass { padding: var(--space-6) var(--space-4) var(--space-5); }
 }

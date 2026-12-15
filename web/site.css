@@ -8,11 +8,11 @@
 .jump a { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
 .site .top { max-width: none; padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
-.site main > .hero, .site main > .block, .foot { padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
+.site main > .hero, .site main > .block { padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
 /* 컨셉 */
 .hero { display: grid; gap: var(--space-14); padding: var(--space-14) 0 var(--space-20); }
 /* 바탕은 모든 섹션이 크림색 하나. 민트와 진녹색은 판과 창에만 씀 */
-body.site { background: var(--color-bg); }
+
 .hero-title { display: grid; gap: var(--space-5); font-weight: var(--fw-heading); }
 .hero-concept { text-wrap: balance; font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .hero-name { font-family: var(--font-heading); font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: var(--ls-heading); }
@@ -123,9 +123,6 @@ body.site { background: var(--color-bg); }
 .corners .faceplate { padding: var(--space-8); }
 .corners .key { min-height: 76px; }
 
-.foot { padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
-
-.foot { padding: var(--space-10) var(--grid-margin); font-size: var(--fs-label); color: var(--color-text-muted); }
 
 /* 패드 */
 @media (min-width: 600px) {

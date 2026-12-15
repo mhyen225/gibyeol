@@ -8,7 +8,12 @@ h1, h2, h3, p, ol { margin: 0; }
 [class] { font-synthesis: none; }
 .pick h1, .headline, .log h2 { font-weight: var(--fw-heading); }
 [hidden] { display: none !important; }
-body { min-height: 100dvh; }
+/* 베이지 면은 body 안에 깔고, 화면 밖으로 이어지는 색은 html이 맡음 (page-end.js) */
+html { overscroll-behavior-y: none; }
+html.at-end { background: var(--color-deep); }
+body { min-height: 100dvh; background: none; position: relative; isolation: isolate; }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-bg); }
+.foot { padding: var(--space-10) var(--grid-margin); background: var(--color-deep); color: var(--color-text-inverse); font-size: var(--fs-label); line-height: var(--lh-label); }
 
 /* ---------- 상단 ---------- */
 .top { display: flex; align-items: center; gap: var(--space-5); padding: max(var(--space-4), env(safe-area-inset-top)) var(--grid-margin) var(--space-4); }
@@ -33,7 +38,7 @@ body { min-height: 100dvh; }
 .home { display: grid; gap: var(--space-5); padding: 0 var(--grid-margin) var(--space-14); }
 .headline { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); text-wrap: balance; }
 .date { font-size: var(--fs-label); line-height: var(--lh-label); margin-bottom: var(--space-2); }
-.room { display: grid; grid-template-rows: auto auto 1fr; }
+.room { display: grid; grid-template-rows: auto auto 1fr; padding-bottom: var(--space-6); }
 .room > * { margin-left: var(--space-4); margin-right: var(--space-4); }
 .room > header { padding-top: var(--space-5); }
 .who { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5) 4% var(--space-4); text-align: center; }
@@ -108,7 +113,7 @@ body { min-height: 100dvh; }
 }
 
 /* 소개 페이지 안에 끼운 앱 (app.html?embed): 스크롤바를 숨김 */
-.embed { scrollbar-width: none; }
+.embed { scrollbar-width: none; overscroll-behavior-y: auto; }
 .embed::-webkit-scrollbar { display: none; }
 
 /* 주소 뒤에 ?grid 를 붙이면 컬럼이 겹쳐 보임 */
