@@ -1,7 +1,9 @@
 /* 기별 소개 페이지. tokens.css 변수만 쓴다 */
 
 /* 모든 섹션이 같은 왼쪽, 오른쪽 선을 쓴다 */
-.site .top { position: sticky; top: 0; z-index: 5; background: var(--color-bg); flex-wrap: wrap; }
+.site .top { flex-wrap: wrap; }
+/* 메뉴 고정은 600px부터. 폰에서 고정된 요소가 있으면 아이폰 사파리가 도구 막대 뒤를 단색 띠로 덮음 */
+@media (min-width: 600px) { .site .top { position: sticky; top: 0; z-index: 5; background: var(--color-bg); } }
 .jump { display: none; margin-left: auto; gap: var(--space-4); }
 .jump a { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
@@ -159,7 +161,7 @@ body.site { background: var(--color-bg); }
 }
 
 /* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */
-html { scroll-padding-top: var(--top-h, 104px); }
+@media (min-width: 600px) { html { scroll-padding-top: var(--top-h, 104px); } }
 .note a { text-decoration: underline; text-underline-offset: 2px; }
 .kw-no { margin-right: 0.4em; font-family: var(--font-display); font-weight: var(--fw-bold); }
 
