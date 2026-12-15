@@ -1,9 +1,21 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1217e";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1217g";
 
 const $ = (s) => document.querySelector(s);
 
 $("#front").innerHTML = front({ lit: 1, item: 1, mode: "FOCUS" }, { lit: 1, item: 1, mode: "NORMAL" }, "칸 A는 파란 집중 빛, 칸 B는 주황 평상시 빛이 켜진 기별 정면");
+// 키워드 아이콘: 조명의 X자 격자 한 칸을 단위로 씀
+const cell = (x, y, s, f) => { const m = s / 2, a = 4, k = 2.6; return `<path fill="${f}" d="M${x + a},${y}H${x + s - a}L${x + m},${y + m - k}ZM${x + a},${y + s}H${x + s - a}L${x + m},${y + m + k}ZM${x},${y + a}V${y + s - a}L${x + m - k},${y + m}ZM${x + s},${y + a}V${y + s - a}L${x + m + k},${y + m}Z"/>`; };
+const ray = (r) => `<rect x="34" y="0" width="8" height="10" transform="rotate(${r} 38 38)"/>`;
+const ICON = {
+  // 서로 다른 빛이 켜진 말풍선 두 개
+  tell: ["0 0 132 76", `<path d="M0,0H62V46H26L12,60V46H0Z"/>${cell(8, 12, 22, COLOR.FOCUS)}${cell(32, 12, 22, COLOR.FOCUS)}<path d="M70,16H132V62H120V76L106,62H70Z"/>${cell(78, 28, 22, COLOR.NORMAL)}${cell(102, 28, 22, COLOR.NORMAL)}`],
+  // 문을 연 칸에 남은 열쇠
+  item: ["0 0 132 76", `<path fill-rule="evenodd" d="M0,0H132V76H0ZM8,8V68H76V8Z"/>${[0, 1].map((j) => cell(81, 14 + j * 25, 22, "var(--color-surface-light)") + cell(105, 14 + j * 25, 22, "var(--color-surface-light)")).join("")}<path fill="${COLOR.NORMAL}" fill-rule="evenodd" d="M16,38a13,13 0 1 0 26,0a13,13 0 1 0 -26,0ZM24,38a5,5 0 1 0 10,0a5,5 0 1 0 -10,0ZM40,34H70V50H63V42H58V47H51V42H40Z"/>`],
+  // 네 가지 빛이 켜지는 격자
+  light: ["0 0 76 76", `<rect x="20" y="20" width="36" height="36"/><path fill="${COLOR.NORMAL}" d="M28,24H48L38,34Z"/><path fill="${COLOR.FOCUS}" d="M52,28V48L42,38Z"/><path fill="${COLOR.SLEEP}" d="M28,52H48L38,42Z"/><path fill="${COLOR.REMOTE}" d="M24,28V48L34,38Z"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(ray).join("")}`],
+};
+document.querySelectorAll("[data-icon]").forEach((e) => { const [vb, d] = ICON[e.dataset.icon]; e.innerHTML = `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`; });
 $("#key").innerHTML = [
   ["NORMAL", 1, "집에 있습니다", "주황, 평상시"], ["FOCUS", 1, "집중하고 있습니다", "파랑, 집중"],
   ["SLEEP", 1, "자고 있습니다", "진한 주황, 취침"], ["NORMAL", 0, "외출 중입니다", "꺼짐"], ["KNOCK", 1, "기별을 보냈습니다", "연두, 두 번 깜빡임"],

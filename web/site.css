@@ -28,7 +28,8 @@ body.site { background: var(--color-bg); }
 .photos { display: grid; gap: var(--space-6); margin-top: var(--space-14); }
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */
-.block { padding: var(--space-14) 0; }
+.block { padding: var(--space-20) 0; }
+.block--joined { padding-top: 0; }
 .block-title { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-heading); margin-bottom: var(--space-14); }
 .block-lead { max-width: 36em; margin-bottom: var(--space-14); }
 .sub-title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); margin: var(--space-20) 0 var(--space-8); }
@@ -129,7 +130,8 @@ body.site { background: var(--color-bg); }
 @media (min-width: 1024px) {
   .jump { display: flex; }
   .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0; }
-  .block { padding-top: var(--space-20); padding-bottom: var(--space-20); }
+  .block { padding-top: var(--space-30); padding-bottom: var(--space-30); }
+  .block--joined { padding-top: 0; }
   .hero-name { font-size: var(--fs-hero-lg); }
   .hero-text { grid-column: 1 / 7; }
   .hero .photo { grid-column: 8 / 13; margin: var(--space-6); }

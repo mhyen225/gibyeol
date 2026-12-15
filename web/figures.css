@@ -1,6 +1,11 @@
 /* 하우징 정면으로 그린 인포그래픽. tokens.css 변수만 쓴다 */
 
-.sec { padding: var(--space-20) var(--grid-margin); }
+.sec { padding: var(--space-30) var(--grid-margin); }
+/* 섹션 구분: 판과 판 사이 이음새처럼 얕게 파인 홈 */
+.sec, .site .block { position: relative; }
+.sec::before, .site .block:not(.block--joined)::before { content: ""; position: absolute; top: 0; left: var(--grid-margin); right: var(--grid-margin); height: 4px; background: linear-gradient(rgb(60 48 20 / 0.42), rgb(60 48 20 / 0.12) 70%, #FFFDF6 70%); }
+.kw-icon { margin-bottom: var(--space-8); }
+.sec .kw-icon svg { width: auto; height: 76px; fill: var(--color-ink); }
 .sec h2, .sec p, .sec ol, .sec ul { margin: 0; padding: 0; }
 .sec ol, .sec ul { list-style: none; }
 .sec svg { display: block; width: 100%; height: auto; }
@@ -31,11 +36,11 @@
 /* 네 칸이 한 줄로 이어져 보이게 거터를 같은 색으로 채움 */
 .steps li { --join: calc(var(--grid-gutter) + 1px); }
 .steps li:not(:last-child) > svg, .steps li:not(:last-child) .bright { width: calc(100% + var(--join)); padding-right: var(--join); }
-.steps li > svg { background: var(--color-point); }
+.steps li > svg { background: #FBF7EC; }
 .steps li:first-child .bright { background: var(--color-mode-normal); }
 .steps li:nth-child(2) .bright { background: linear-gradient(to right, var(--color-mode-normal) 2px, var(--color-ink) 2px); }
 .sec .steps { margin-top: var(--space-20); }
-.steps .f-wood { fill: var(--color-point); }
+.steps .f-wood { fill: #FBF7EC; }
 .sec .steps p { padding: var(--space-8) var(--space-8) 0 0; }
 .steps b { display: block; margin-bottom: var(--space-2); font-size: var(--fs-title); line-height: var(--lh-title); }
 .bright { background: var(--color-ink); }
@@ -65,9 +70,10 @@
 .state .note { margin-top: var(--space-14); max-width: 44em; }
 
 @media (max-width: 820px) {
-  .sec { padding-top: var(--space-14); padding-bottom: var(--space-14); }
+  .sec { padding-top: var(--space-20); padding-bottom: var(--space-20); }
   .k1-fig .room, #try.room { padding: var(--space-6) var(--space-4) 0; }
   .sec .grid12, .sec .steps { margin-top: var(--space-14); }
+  .kw-icon { margin-bottom: var(--space-6); } .sec .kw-icon svg { height: 60px; }
   .k1 .title { font-size: var(--fs-section); }
   .title { font-size: var(--fs-headline); }
   .k1-fig, .k1-key, .k3-text, .levels, .try, .shelf { grid-column: 1 / -1; }
@@ -93,7 +99,7 @@
 .grids rect { fill: var(--mint-500); }
 .grids svg[data-cols="4"] { max-width: 188px; }
 .ds-bays svg { display: block; width: 100%; height: auto; }
-.ds-bays .f-wood { fill: var(--color-point); }
+.ds-bays .f-wood { fill: #FBF7EC; }
 .ds-bays .ds-label { margin: var(--space-3) 0 0; color: var(--color-text); }
 
 /* 그림과 격자 견본의 바깥 모서리 */
