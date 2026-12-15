@@ -2,7 +2,11 @@
    규칙: 선으로 테두리를 긋지 않는다. 경계는 파인 턱(--rim)과 번지는 그림자로만 만든다 */
 
 /* ---------- 판 ---------- */
-.metal { background: linear-gradient(var(--color-bg-light), var(--color-bg) 900px); }
+/* 조작 부품이 앉는 민트 판 */
+.metal {
+  background: linear-gradient(var(--color-point-light), var(--color-point));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28);
+}
 .faceplate, .plate {
   background: linear-gradient(var(--color-surface-light), var(--color-surface));
   border-radius: var(--radius-lg);
@@ -52,19 +56,19 @@
 /* ---------- 누름 버튼: 화면에 하나, 기별 보내기 ---------- */
 .push {
   --d: 132px; position: relative; width: var(--d); height: var(--d); flex: none; padding: 0; border-radius: var(--radius-round);
-  display: grid; place-items: center; color: #FFF8EC; font-size: var(--fs-body); line-height: var(--lh-title); font-weight: var(--fw-bold);
-  background: linear-gradient(#B52E0C, var(--color-push-side) 60%, #C43A14) padding-box, var(--rim) border-box;
-  box-shadow: inset 0 0 3px 1px rgb(80 15 0 / 0.55), 0 26px 26px -14px rgb(0 0 0 / 0.42);
+  display: grid; place-items: center; color: var(--color-text); font-size: var(--fs-body); line-height: var(--lh-title); font-weight: var(--fw-bold);
+  background: linear-gradient(#4E7A1B, var(--color-push-side) 60%, #6C9C2E) padding-box, var(--rim) border-box;
+  box-shadow: inset 0 0 3px 1px rgb(30 55 0 / 0.55), 0 26px 26px -14px rgb(0 0 0 / 0.42);
   transition: box-shadow var(--dur-fast) var(--ease-out);
 }
 .push span {
   display: grid; place-items: center; width: 84%; height: 84%; border-radius: inherit; transform: translateY(-2%);
-  background: linear-gradient(#F2623A, var(--color-push) 45%, #D23C14);
-  box-shadow: inset 0 2px 2px #F9A183, inset 0 -2px 3px rgb(120 20 0 / 0.35), 0 0 2px rgb(90 15 0 / 0.6), 0 8px 9px rgb(80 12 0 / 0.5);
+  background: linear-gradient(#B4E06C, var(--color-push) 55%, #8AC03A);
+  box-shadow: inset 0 2px 2px #DDF5B4, inset 0 -2px 3px rgb(30 55 0 / 0.35), 0 0 2px rgb(30 55 0 / 0.6), 0 8px 9px rgb(30 55 0 / 0.5);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(80 15 0 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
-.push:active:not(:disabled) span, .push.is-down span { transform: translateY(1%) scale(0.985); box-shadow: inset 0 1px 2px #F28A66, inset 0 -1px 2px rgb(120 20 0 / 0.3), 0 0 2px rgb(90 15 0 / 0.6), 0 2px 3px rgb(80 12 0 / 0.5); }
+.push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(30 55 0 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
+.push:active:not(:disabled) span, .push.is-down span { transform: translateY(1%) scale(0.985); box-shadow: inset 0 1px 2px #C9EB92, inset 0 -1px 2px rgb(30 55 0 / 0.3), 0 0 2px rgb(30 55 0 / 0.6), 0 2px 3px rgb(30 55 0 / 0.5); }
 
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }
@@ -113,10 +117,10 @@
 .scale path { stroke: var(--color-surface-shade); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
 .nums { position: relative; height: 28px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); line-height: 24px; }
 .nums span { position: absolute; transform: translateX(-50%); } .nums span:first-child { transform: none; } .nums span:last-child { transform: translateX(-100%); }
-.needle { position: absolute; top: calc(var(--space-4) * -1); bottom: calc(var(--space-2) * -1); width: 3px; margin-left: -1.5px; border-radius: calc(2px * var(--fillet)); background: linear-gradient(to right, #F58A68, var(--color-push)); box-shadow: 4px 3px 5px rgb(0 0 0 / 0.6); pointer-events: none; }
+.needle { position: absolute; top: calc(var(--space-4) * -1); bottom: calc(var(--space-2) * -1); width: 3px; margin-left: -1.5px; border-radius: calc(2px * var(--fillet)); background: linear-gradient(to right, #F58A68, var(--color-needle)); box-shadow: 4px 3px 5px rgb(0 0 0 / 0.6); pointer-events: none; }
 .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
 .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100%; }
-.track input:focus-visible + .needle { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.track input:focus-visible + .needle { outline: 2px solid var(--color-point); outline-offset: 3px; }
 
 @media (max-width: 599px) {
   .key { min-height: 80px; }
@@ -126,5 +130,5 @@
 /* 연결이 끊기면 색은 두고 글자만 흐려짐 */
 .key:disabled, .push:disabled span { color: color-mix(in srgb, currentColor 45%, transparent); }
 .slide:disabled { color: color-mix(in srgb, currentColor 45%, transparent); } .toggle:disabled { filter: brightness(0.94) contrast(0.85); }
-.key:focus-visible, .push:focus-visible, .slide:focus-visible, .toggle:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.key:focus-visible, .push:focus-visible, .slide:focus-visible, .toggle:focus-visible { outline: 3px solid var(--color-deep); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .key, .key::before, .push, .push span, .slide i::after, .toggle i { transition: none; } }

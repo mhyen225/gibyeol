@@ -1,9 +1,10 @@
 /* ============================================================
    기별 Design Tokens v2
    무드: 1960~70년대 탁상 기기. 민트 도장 금속판에 실제 부품을 박은 모습
-   - 메인은 민트. 크림, 검정, 진녹색이 받치고 빨강은 "기별 보내기"와 바늘에만 쓴다. 전원은 은색 금속
+   - 바탕은 크림. 민트는 조작판과 큰 색면에 넓게 쓰는 포인트 색이다. 검정과 진녹색이 받친다
+   - 연두는 "기별 보내기"와 기별 불빛에만, 빨강은 바늘과 지금 위치 표시에만 쓴다. 전원은 은색 금속
    - 모드 색(--color-mode-*)은 실제 조명 색(펌웨어 MODE_COLOR)과 같은 계열. 빛에만 쓴다
-   - 부품은 민트 판에 바로 박는다. 경계는 선이 아니라 파인 턱과 번지는 그림자로 만든다
+   - 조작 부품은 민트 판에 바로 박는다. 경계는 선이 아니라 파인 턱과 번지는 그림자로 만든다
    - 빛은 항상 위에서 온다. 튀어나온 것은 아래가 어둡고, 들어간 것은 위가 어둡다
    - 면은 매끈한 무광이다. 입자, 나사, 날카로운 반사광은 넣지 않는다
    ============================================================ */
@@ -35,9 +36,7 @@
   --cream-500: #A2977D;
   --black-900: #15130F;
   --black-700: #2E2A23;
-  --red-500:   #E2441C;   /* 누름 버튼, 눈금 바늘 */
-  --red-700:   #A82A08;
-  --yellow-400: #F2B134;  /* Victor 사진 배경, Univac 노란 키 */
+  --red-500:   #E2441C;   /* 눈금 바늘 */
   --walnut-600: #8C4A2A;  /* 원목 가구 */
   --orange-200: #FFD7A0;
   --orange-300: #FFC98A;
@@ -45,11 +44,13 @@
   --amber-700:  #B8611F;  /* 조명 취침 */
   --blue-400:   #7B9BCB;  /* 조명 집중 */
   --lime-400:   #9BD14B;  /* 기별 */
+  --lime-700:   #5B8A22;
 
   /* ---------- Color (semantic) ---------- */
-  --color-bg:            var(--mint-400);   /* 금속판, 페이지 바탕 */
-  --color-bg-light:      var(--mint-200);   /* 판의 밝은 모서리 */
-  --color-bg-shade:      var(--mint-500);   /* 판의 어두운 모서리 */
+  --color-bg:            var(--cream-100);  /* 페이지 바탕 */
+  --color-bg-light:      var(--cream-50);   /* 바탕의 밝은 쪽 */
+  --color-point:         var(--mint-400);   /* 민트: 조작판과 큰 색면 */
+  --color-point-light:   var(--mint-200);
   --color-surface:       var(--cream-100);  /* 크림 키, 명판, 밝은 섹션 */
   --color-surface-light: var(--cream-50);
   --color-surface-shade: var(--cream-300);
@@ -61,9 +62,9 @@
   --color-ink:           var(--black-900);  /* 검은 홈, 눈금창 */
   --color-ink-light:     var(--black-700);
   --color-deep:          var(--mint-900);   /* 조명 뒤의 벽 */
-  --color-accent:        var(--yellow-400);
-  --color-push:          var(--red-500);
-  --color-push-side:     var(--red-700);
+  --color-push:          var(--lime-400);   /* 기별 보내기. 칸이 깜빡이는 색과 같음 */
+  --color-push-side:     var(--lime-700);
+  --color-needle:        var(--red-500);    /* 눈금 바늘, 지금 페이지 표시 */
   --color-wood:          var(--walnut-600);
 
   /* 모드 색 = 실제 조명 색 */

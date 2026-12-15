@@ -9,6 +9,8 @@
 .site main > .hero, .site main > .block, .foot { padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
 /* 컨셉 */
 .hero { display: grid; gap: var(--space-14); padding: var(--space-14) 0 var(--space-20); }
+/* 사진 뒤로 민트 색면이 화면 끝까지 깔림 */
+.hero { background: linear-gradient(var(--color-point-light), var(--color-point)) bottom / 100% 300px no-repeat; }
 .hero-title { display: grid; gap: var(--space-3); font-weight: var(--fw-heading); }
 .hero-concept { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .hero-name { font-family: var(--font-heading); font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: var(--ls-heading); }
@@ -24,6 +26,7 @@
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */
 .block { padding: var(--space-20) 0; }
+.block--mint { background: linear-gradient(var(--color-point-light), var(--color-point)); }
 .block--cream { background: linear-gradient(var(--color-surface-light), var(--color-surface) 700px); }
 .block--deep { background: linear-gradient(#17302A, var(--color-deep) 700px); color: var(--color-text-inverse); --color-text-muted: var(--mint-200); }
 .block-title { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-heading); margin-bottom: var(--space-14); }
@@ -125,7 +128,7 @@
 /* 랩탑 */
 @media (min-width: 1024px) {
   .jump { display: flex; }
-  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0 var(--space-30); }
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0 var(--space-30); background-position: right; background-size: 34% 100%; }
   .block { padding-top: var(--space-40); padding-bottom: var(--space-40); }
   .hero-name { font-size: var(--fs-hero-lg); }
   .hero-concept { font-size: var(--fs-section); line-height: var(--lh-section); }
