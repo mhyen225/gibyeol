@@ -4,7 +4,11 @@
 /* 섹션 구분: 판과 판 사이 이음새처럼 얕게 파인 홈 */
 .sec, .site .block { position: relative; }
 .sec::before, .site .block:not(.block--joined)::before { content: ""; position: absolute; top: 0; left: var(--grid-margin); right: var(--grid-margin); height: 4px; background: linear-gradient(rgb(60 48 20 / 0.42), rgb(60 48 20 / 0.12) 70%, #FFFDF6 70%); }
-.kw-icon { margin-bottom: var(--space-8); }
+/* 숫자와 아이콘을 한 줄에 같은 높이로 */
+.kw-head { display: flex; align-items: center; gap: var(--space-6); margin-bottom: var(--space-8); }
+.kw-num { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-keyword-no); line-height: 0.73; letter-spacing: 0; }
+.sec .block-title { margin-bottom: var(--space-20); }
+.sec h3.title { font-size: var(--fs-keyword); font-weight: var(--fw-heading); margin: 0; }
 .sec .kw-icon svg { width: auto; height: 76px; fill: var(--color-ink); }
 .sec h2, .sec p, .sec ol, .sec ul { margin: 0; padding: 0; }
 .sec ol, .sec ul { list-style: none; }
@@ -16,7 +20,6 @@
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
 
 /* 키워드 1: 가장 크게 */
-.k1 .title { font-size: var(--fs-keyword); }
 .k1 .grid12 { margin-top: var(--space-20); align-items: center; }
 .k1-fig { grid-column: 1 / 8; }
 /* 조명 그림은 제어 화면과 같은 진녹색 창 안에 놓임 */
@@ -70,8 +73,8 @@
   .sec { padding-top: var(--space-20); padding-bottom: var(--space-20); }
   .k1-fig .room, #try.room { padding: var(--space-6) var(--space-4) 0; }
   .sec .grid12, .sec .steps { margin-top: var(--space-14); }
-  .kw-icon { margin-bottom: var(--space-6); } .sec .kw-icon svg { height: 60px; }
-  .k1 .title { font-size: var(--fs-section); }
+  .kw-head { gap: var(--space-4); margin-bottom: var(--space-6); } .kw-num { font-size: var(--fs-keyword-no-s); } .sec h3.title { font-size: var(--fs-headline); } .sec .kw-icon svg { height: 60px; }
+  .sec .block-title { margin-bottom: var(--space-14); }
   .title { font-size: var(--fs-headline); }
   .k1-fig, .k1-key, .k3-text, .levels, .try, .shelf { grid-column: 1 / -1; }
   .say { padding: 0; } .say b { font-size: var(--fs-body); }

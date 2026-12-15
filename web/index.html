@@ -7,11 +7,11 @@
   <title>기별, 빛으로 서로의 지금을 전하는 룸메이트 조명</title>
   <link rel="preload" href="fonts/NemoBandeut-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=1217n">
-  <link rel="stylesheet" href="parts.css?v=1217n">
-  <link rel="stylesheet" href="app.css?v=1217n">
-  <link rel="stylesheet" href="site.css?v=1217n">
-  <link rel="stylesheet" href="figures.css?v=1217n">
+  <link rel="stylesheet" href="tokens.css?v=1217p">
+  <link rel="stylesheet" href="parts.css?v=1217p">
+  <link rel="stylesheet" href="app.css?v=1217p">
+  <link rel="stylesheet" href="site.css?v=1217p">
+  <link rel="stylesheet" href="figures.css?v=1217p">
 </head>
 <body class="site">
   <header class="top">
@@ -43,8 +43,9 @@
 
     <!-- 키워드 1, 2, 3 -->
     <section class="sec k1" id="keywords">
-      <div class="kw-icon" data-icon="tell" aria-hidden="true"></div>
-      <h2 class="title">나의 상태를 상대에게 ‘기별’</h2>
+      <h2 class="block-title">키워드</h2>
+      <div class="kw-head" aria-hidden="true"><span class="kw-num">1</span><div class="kw-icon" data-icon="tell"></div></div>
+      <h3 class="title">나의 상태를 상대에게 ‘기별’</h3>
       <p class="lead">칸마다 따로 켜지는 빛의 색으로 지금 내 상태를 룸메이트에게 알립니다. 룸메이트 앱에 그려진 내 칸도 같은 색으로 바뀝니다.</p>
       <div class="grid12">
         <div class="k1-fig window"><div class="room">
@@ -56,16 +57,16 @@
     </section>
 
     <section class="sec k2">
-      <div class="kw-icon" data-icon="item" aria-hidden="true"></div>
-      <h2 class="title">꼭 챙길 물건을 나에게 ‘기별’</h2>
+      <div class="kw-head" aria-hidden="true"><span class="kw-num">2</span><div class="kw-icon" data-icon="item"></div></div>
+      <h3 class="title">꼭 챙길 물건을 나에게 ‘기별’</h3>
       <ol class="steps" id="steps"></ol>
       <p class="axis">검은 창의 주황 면 높이는 칸의 밝기입니다. 문을 열면 0.8초에 걸쳐 꺼집니다.</p>
     </section>
 
     <section class="sec k3 grid12">
       <div class="k3-text">
-        <div class="kw-icon" data-icon="light" aria-hidden="true"></div>
-        <h2 class="title">지금 우리에게 필요한 빛을 ‘기별’</h2>
+        <div class="kw-head" aria-hidden="true"><span class="kw-num">3</span><div class="kw-icon" data-icon="light"></div></div>
+        <h3 class="title">지금 우리에게 필요한 빛을 ‘기별’</h3>
         <p class="lead">앱에서 고른 빛이 칸에 켜집니다. 격자가 빛으로 찬 높이는 조명에 설정한 밝기입니다.</p>
       </div>
       <div class="levels" id="levels"></div>
@@ -139,26 +140,26 @@
       <h2 class="block-title">소프트웨어</h2>
       <div class="split split--app">
         <div class="mock">
-          <div class="device window"><iframe src="app.html?embed&amp;v=1217n" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
+          <div class="device window"><iframe src="app.html?embed&amp;v=1217p" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
           <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
         </div>
         <ol class="kw-features">
           <li>
-            <h3>나의 상태를 상대에게 ‘기별’</h3>
+            <h3><span class="kw-no">1</span>나의 상태를 상대에게 ‘기별’</h3>
             <dl>
               <dt>룸메이트의 지금</dt><dd>룸메이트 칸이 바뀌면 1초 안에 앱 속 조명의 문과 빛, 문장이 같이 바뀝니다.</dd>
               <dt>기별 보내기</dt><dd>상대 칸의 빛이 바로 연두색으로 두 번 깜빡입니다. 물건이나 문 상태와 관계없이 전해집니다.</dd>
             </dl>
           </li>
           <li>
-            <h3>꼭 챙길 물건을 나에게 ‘기별’</h3>
+            <h3><span class="kw-no">2</span>꼭 챙길 물건을 나에게 ‘기별’</h3>
             <dl>
               <dt>나갈 준비 중</dt><dd>물건이 칸에 있는데 문이 열리면 앱이 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</dd>
               <dt>외출 중</dt><dd>물건을 들고 나가면 몇 시에 나갔는지 앱에 남습니다.</dd>
             </dl>
           </li>
           <li>
-            <h3>지금 우리에게 필요한 빛을 ‘기별’</h3>
+            <h3><span class="kw-no">3</span>지금 우리에게 필요한 빛을 ‘기별’</h3>
             <dl>
               <dt>내 빛 바꾸기</dt><dd>평상시, 집중, 취침을 고르면 조명 색이 바로 바뀝니다. 집중과 취침은 한 번 더 누르면 해제됩니다.</dd>
               <dt>곧 도착</dt><dd>외출 중일 때 내 칸 빛을 미리 켜 둡니다. 돌아와 문을 열면 꺼집니다.</dd>
@@ -273,7 +274,7 @@
     <p>기별, Designprototyping 기말 프로젝트 Track B</p>
   </footer>
 
-  <script type="module" src="figures.js?v=1217n"></script>
-  <script type="module" src="site.js?v=1217n"></script>
+  <script type="module" src="figures.js?v=1217p"></script>
+  <script type="module" src="site.js?v=1217p"></script>
 </body>
 </html>

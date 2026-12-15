@@ -159,3 +159,4 @@ body.site { background: var(--color-bg); }
 /* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */
 html { scroll-padding-top: var(--top-h, 104px); }
 .note a { text-decoration: underline; text-underline-offset: 2px; }
+.kw-no { margin-right: 0.4em; font-family: var(--font-display); font-weight: var(--fw-bold); }
