@@ -33,18 +33,17 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 .home { display: grid; gap: var(--space-5); padding: 0 var(--grid-margin) var(--space-14); }
 .headline { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); text-wrap: balance; }
 .date { font-size: var(--fs-label); line-height: var(--lh-label); margin-bottom: var(--space-2); }
-.room { display: grid; grid-template-rows: auto auto 1fr auto; }
-.room > :not(.floorboard) { margin-left: var(--space-4); margin-right: var(--space-4); }
+.room { display: grid; grid-template-rows: auto auto 1fr; }
+.room > * { margin-left: var(--space-4); margin-right: var(--space-4); }
 .room > header { padding-top: var(--space-5); }
 .who { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5) 4% var(--space-4); text-align: center; }
 .who-slot[data-slot="A"] { order: 1; } .who-slot[data-slot="B"] { order: 2; }
 .who h2 { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); }
 .who-time { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-num-l); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }
 .who-since { font-size: var(--fs-label); line-height: var(--lh-label); }
-#lamp { align-self: end; position: relative; z-index: 1; margin-bottom: calc(var(--space-4) * -1); }
+#lamp { align-self: end; position: relative; z-index: 1; }
 #lamp svg { display: block; width: 100%; height: auto; }
 #lamp > svg, .k1-fig > svg, .try > svg { filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.28)); }
-.floorboard { min-height: var(--space-8); }
 
 .panel { display: grid; gap: var(--space-10); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
 .control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }
@@ -107,9 +106,7 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
 @media (min-width: 1024px) {
   .home { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); padding-bottom: var(--space-30); }
   .window { grid-column: 1 / 8; display: grid; }
-  .room > :not(.floorboard) { margin-left: var(--space-8); margin-right: var(--space-8); }
-  #lamp { margin-bottom: calc(var(--space-6) * -1) !important; }
-  .floorboard { min-height: var(--space-20); }
+  .room > * { margin-left: var(--space-8); margin-right: var(--space-8); }
   .panel { grid-column: 8 / 13; padding: var(--space-8); }
   .log { grid-column: 1 / -1; padding-top: var(--space-20); }
   .readout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; }

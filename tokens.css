@@ -2,7 +2,7 @@
    기별 Design Tokens v2
    무드: 1960~70년대 탁상 기기. 민트 도장 금속판에 실제 부품을 박은 모습
    - 바탕은 크림. 민트는 조작판과 큰 색면에 넓게 쓰는 포인트 색이다. 검정과 진녹색이 받친다
-   - 연두는 "기별 보내기"와 기별 불빛에만, 빨강은 바늘과 지금 위치 표시에만 쓴다. 전원은 은색 금속
+   - 기별 보내기는 조작판과 같은 민트를 쓰고, 연두는 칸이 깜빡이는 기별 불빛에만, 빨강은 바늘과 지금 위치 표시에만 쓴다. 전원은 은색 금속
    - 모드 색(--color-mode-*)은 실제 조명 색(펌웨어 MODE_COLOR)과 같은 계열. 빛에만 쓴다
    - 조작 부품은 민트 판에 바로 박는다. 경계는 선이 아니라 파인 턱과 번지는 그림자로 만든다
    - 빛은 항상 위에서 온다. 튀어나온 것은 아래가 어둡고, 들어간 것은 위가 어둡다
@@ -31,14 +31,12 @@
   --black-900: #15130F;
   --black-700: #2E2A23;
   --red-500:   #E2441C;   /* 눈금 바늘 */
-  --walnut-600: #8C4A2A;  /* 원목 가구 */
   --orange-200: #FFD7A0;
   --orange-300: #FFC98A;
   --orange-500: #F2922B;  /* 조명 평상시 (255, 140, 30)을 화면에서 보이는 톤으로 */
   --amber-700:  #B8611F;  /* 조명 취침 */
   --blue-400:   #7B9BCB;  /* 조명 집중 */
-  --lime-400:   #9BD14B;  /* 기별 */
-  --lime-700:   #5B8A22;
+  --lime-400:   #9BD14B;  /* 기별 불빛 */
 
   /* ---------- Color (semantic) ---------- */
   --color-bg:            var(--cream-100);  /* 페이지 바탕 */
@@ -56,10 +54,9 @@
   --color-ink:           var(--black-900);  /* 검은 홈, 눈금창 */
   --color-ink-light:     var(--black-700);
   --color-deep:          var(--mint-900);   /* 조명 뒤의 벽 */
-  --color-push:          var(--lime-400);   /* 기별 보내기. 칸이 깜빡이는 색과 같음 */
-  --color-push-side:     var(--lime-700);
+  --color-push:          var(--mint-400);   /* 기별 보내기 윗면 */
+  --color-push-side:     var(--mint-700);   /* 기별 보내기 옆면 */
   --color-needle:        var(--red-500);    /* 눈금 바늘, 지금 페이지 표시 */
-  --color-wood:          var(--walnut-600);
 
   /* 모드 색 = 실제 조명 색 */
   --color-mode-normal:   var(--orange-500);
@@ -71,7 +68,6 @@
   /* ---------- 재질 ---------- */
   /* 파인 턱: 위는 그늘, 아래는 빛 받는 면. 어떤 색 판 위에서도 씀 */
   --rim: linear-gradient(rgb(30 25 10 / 0.34), rgb(30 25 10 / 0.1) 50%, rgb(255 255 255 / 0.58));
-  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .04 0 0 0 0 .01 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='600' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* ---------- Typography ---------- */
   --font-body:    "Pretendard", system-ui, sans-serif;      /* 본문, 버튼, 숫자 */

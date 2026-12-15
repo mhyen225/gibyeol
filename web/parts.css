@@ -57,18 +57,18 @@
 .push {
   --d: 132px; position: relative; width: var(--d); height: var(--d); flex: none; padding: 0; border-radius: var(--radius-round);
   display: grid; place-items: center; color: var(--color-text); font-size: var(--fs-body); line-height: var(--lh-title); font-weight: var(--fw-bold);
-  background: linear-gradient(#4E7A1B, var(--color-push-side) 60%, #6C9C2E) padding-box, var(--rim) border-box;
-  box-shadow: inset 0 0 3px 1px rgb(30 55 0 / 0.55), 0 26px 26px -14px rgb(0 0 0 / 0.42);
+  background: linear-gradient(#2F6254, var(--color-push-side) 60%, #5C9A86) padding-box, var(--rim) border-box;
+  box-shadow: inset 0 0 3px 1px rgb(6 48 38 / 0.55), 0 26px 26px -14px rgb(0 0 0 / 0.42);
   transition: box-shadow var(--dur-fast) var(--ease-out);
 }
 .push span {
   display: grid; place-items: center; width: 84%; height: 84%; border-radius: inherit; transform: translateY(-2%);
-  background: linear-gradient(#B4E06C, var(--color-push) 55%, #8AC03A);
-  box-shadow: inset 0 2px 2px #DDF5B4, inset 0 -2px 3px rgb(30 55 0 / 0.35), 0 0 2px rgb(30 55 0 / 0.6), 0 8px 9px rgb(30 55 0 / 0.5);
+  background: linear-gradient(#B5E8D8, var(--color-push) 55%, #7CC3AD);
+  box-shadow: inset 0 2px 2px #E6FAF3, inset 0 -2px 3px rgb(6 48 38 / 0.35), 0 0 2px rgb(6 48 38 / 0.6), 0 8px 9px rgb(6 48 38 / 0.5);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(30 55 0 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
-.push:active:not(:disabled) span, .push.is-down span { transform: translateY(1%) scale(0.985); box-shadow: inset 0 1px 2px #C9EB92, inset 0 -1px 2px rgb(30 55 0 / 0.3), 0 0 2px rgb(30 55 0 / 0.6), 0 2px 3px rgb(30 55 0 / 0.5); }
+.push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(6 48 38 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
+.push:active:not(:disabled) span, .push.is-down span { transform: translateY(1%) scale(0.985); box-shadow: inset 0 1px 2px #CDF1E5, inset 0 -1px 2px rgb(6 48 38 / 0.3), 0 0 2px rgb(6 48 38 / 0.6), 0 2px 3px rgb(6 48 38 / 0.5); }
 
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }
@@ -124,7 +124,6 @@
 /* ---------- 표시창: 판 안쪽에 파인 방 ---------- */
 .room { position: relative; overflow: hidden; border-radius: calc(var(--radius-lg) - 5px); background: linear-gradient(#1A332B, #28483D 70%); color: var(--color-text-inverse); }
 .room::before, .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 10px 26px rgb(0 0 0 / 0.5), inset 0 0 8px rgb(0 0 0 / 0.4); pointer-events: none; z-index: 2; }
-.floorboard { background: linear-gradient(rgb(0 0 0 / 0.5), transparent 36px), var(--wood-grain), linear-gradient(var(--color-wood), #9C5A37); }
 
 /* ---------- 눈금창: 라디오 주파수판처럼 하루를 읽는다 ---------- */
 .glass { position: relative; padding: var(--space-8) var(--space-8) var(--space-6); background: linear-gradient(#171511, #26231D); border-radius: calc(var(--radius-lg) - 5px); color: var(--color-text-inverse); }
