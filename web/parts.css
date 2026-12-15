@@ -105,16 +105,17 @@
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 2px 3px rgb(0 0 0 / 0.4);
 }
 /* 손잡이: 축에서 나온 막대와 둥근 끝. 막대는 눕고 끝은 곧게 움직여서 실제로 젖히는 것처럼 보임 */
-.toggle i { position: absolute; inset: 0; z-index: 1; filter: drop-shadow(2px 6px 4px rgb(0 0 0 / 0.42)); }
+/* 사파리가 그림자를 자르지 않게 사방 24px 넓게 잡음 */
+.toggle i { position: absolute; inset: -24px; z-index: 1; pointer-events: none; filter: drop-shadow(2px 6px 4px rgb(0 0 0 / 0.42)); }
 .toggle { --rod: linear-gradient(to right, #4F5352, #868A89 12%, #E9EBEA 30%, #FBFCFB 37%, #C3C7C6 52%, #8A8E8D 74%, #565A59 92%, #7B7F7E); }
 .toggle i::before {
-  content: ""; position: absolute; left: 38px; top: 0; width: 20px; height: 48px; transform-origin: 50% 100%;
+  content: ""; position: absolute; left: 62px; top: 24px; width: 20px; height: 48px; transform-origin: 50% 100%;
   clip-path: polygon(0 0, 100% 0, 95% 66%, 78% 76%, 74% 100%, 26% 100%, 22% 76%, 5% 66%);
   background: linear-gradient(transparent 60%, rgb(0 0 0 / 0.3) 66%, transparent 70%, rgb(0 0 0 / 0.65)), var(--rod);
 }
 /* 끝: 막대와 같은 굵기로 둥글게 깎고, 앞을 보는 면만 밝게 */
 .toggle i::after {
-  content: ""; position: absolute; left: 38px; top: -9px; width: 20px; height: 18px; border-radius: 50%;
+  content: ""; position: absolute; left: 62px; top: 15px; width: 20px; height: 18px; border-radius: 50%;
   background: radial-gradient(ellipse 34% 32% at 48% 46%, #FFF 0 35%, #DADDDC 80%, transparent), radial-gradient(closest-side, transparent 62%, rgb(0 0 0 / 0.22)), var(--rod);
 }
 .toggle i::before, .toggle i::after { transition: transform 240ms ease-in-out; }

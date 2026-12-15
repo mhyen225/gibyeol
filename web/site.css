@@ -105,6 +105,7 @@ body.site { background: var(--color-bg); }
 .part .ds-label { margin: var(--space-2) 0 0; }
 .states { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-10); align-items: flex-end; }
 .states figure { margin: 0; display: grid; justify-items: start; gap: var(--space-4); }
+.ds-label { text-wrap: pretty; }
 .states figcaption { text-wrap: balance; font-size: var(--fs-label); line-height: var(--lh-label); }
 .states .keys { grid-template-columns: 112px; }
 .states .faceplate:not(.mat) { margin-bottom: var(--space-2); }
@@ -162,10 +163,24 @@ html { scroll-padding-top: var(--top-h, 104px); }
 .note a { text-decoration: underline; text-underline-offset: 2px; }
 .kw-no { margin-right: 0.4em; font-family: var(--font-display); font-weight: var(--fw-bold); }
 
+/* 랩탑: 부품 견본은 네 열. 키는 열 폭을 채움 */
+@media (min-width: 1024px) {
+  .states:not(.states--mats) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+  .states .keys { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .states figure:only-child { grid-column: 1 / -1; }
+}
+
 /* 폰: 화면의 절반을 넘는 그림과 부품은 양옆 마진까지 채움 */
 @media (max-width: 599px) {
   .mock { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
   .device { width: 100%; }
   .grids svg[data-cols="4"] { height: 200px; }
+  /* 부품 견본은 색 견본과 같은 두 열. 가로 20, 세로 32, 이름표까지 12 */
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gutter); }
+  .states figure { justify-items: start; gap: var(--space-3); }
+  .states .keys { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .states .toggle { margin: var(--space-3) 0; }
+  .swatches > :last-child:nth-child(odd), .states figure:only-child, .states--mats figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .part { gap: var(--space-8); }
   .mock-hint { max-width: none; }
 }
