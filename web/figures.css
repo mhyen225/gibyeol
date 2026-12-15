@@ -4,6 +4,8 @@
 /* 섹션 구분: 판과 판 사이 이음새처럼 얕게 파인 홈 */
 .sec, .site .block { position: relative; }
 .sec::before, .site .block:not(.block--joined)::before { content: ""; position: absolute; top: 0; left: var(--grid-margin); right: var(--grid-margin); height: 4px; background: linear-gradient(rgb(60 48 20 / 0.42), rgb(60 48 20 / 0.12) 70%, #FFFDF6 70%); }
+/* 키워드 1, 2, 3은 한 묶음이라 사이에 홈을 긋지 않음 */
+.k2::before, .k3::before { content: none; }
 /* 숫자와 아이콘을 한 줄에 같은 높이로 */
 .kw-head { display: flex; align-items: center; gap: var(--space-6); margin-bottom: var(--space-8); }
 .kw-num { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-keyword-no); line-height: 0.73; letter-spacing: 0; }
@@ -110,3 +112,6 @@
 .k1-key svg { border-radius: var(--radius-sm); }
 .steps li > svg { border-radius: var(--radius-lg) var(--radius-lg) 0 0; } .steps .bright { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .bright { overflow: hidden; }
+
+/* 홈이 없는 만큼 위 여백은 앞 키워드의 아래 여백 하나로 */
+.sec.k2, .sec.k3 { padding-top: 0; }
