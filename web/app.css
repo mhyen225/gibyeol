@@ -41,10 +41,10 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 .room { display: grid; grid-template-rows: auto auto 1fr; padding-bottom: var(--space-6); }
 .room > * { margin-left: var(--space-4); margin-right: var(--space-4); }
 .room > header { padding-top: var(--space-5); }
-.who { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5) 4% var(--space-4); text-align: center; }
+.who { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-8) 4% var(--space-8); text-align: center; }
 .who-slot[data-slot="A"] { order: 1; } .who-slot[data-slot="B"] { order: 2; }
 .who h2 { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); }
-.who-time { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-num-l); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }
+.who-time { display: block; font-family: var(--font-display); font-weight: var(--fw-bold); margin: var(--space-2) 0; font-size: var(--fs-headline); line-height: var(--lh-num-l); letter-spacing: var(--ls-num-l); }
 .who-since { font-size: var(--fs-label); line-height: var(--lh-label); }
 #lamp { align-self: end; position: relative; z-index: 1; }
 #lamp svg { display: block; width: 100%; height: auto; }
@@ -97,7 +97,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 /* ---------- 폰 ---------- */
 @media (max-width: 599px) {
   .panel { gap: var(--space-8); padding: var(--space-4) var(--space-4) var(--space-5); }
-  .who { padding-top: var(--space-4); padding-bottom: var(--space-3); }
+  .who { padding-top: var(--space-6); padding-bottom: var(--space-6); }
   .room > header { padding-top: var(--space-4); }
 }
 
