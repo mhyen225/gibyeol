@@ -31,7 +31,7 @@ body { min-height: 100dvh; }
 .conn[data-on="true"] i { background: var(--color-lamp); }
 
 /* ---------- 칸 고르기 ---------- */
-.pick { padding: var(--space-10) var(--grid-margin); display: grid; gap: var(--space-4); max-width: 560px; }
+.pick { padding: var(--space-10) var(--grid-margin); display: grid; gap: var(--space-4); max-width: calc(520px + var(--grid-margin) * 2); }
 .pick h1 { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .pick p { color: var(--color-text-muted); }
 .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-4); }
