@@ -40,7 +40,6 @@
 
   /* ---------- Color (semantic) ---------- */
   --color-bg:            var(--cream-100);  /* 페이지 바탕 */
-  --color-bg-light:      var(--cream-50);   /* 바탕의 밝은 쪽 */
   --color-point:         var(--mint-400);   /* 민트: 조작판과 큰 색면 */
   --color-point-light:   var(--mint-200);
   --color-surface:       var(--cream-100);  /* 크림 키, 명판, 밝은 섹션 */
@@ -126,7 +125,7 @@
 }
 
 /* ---------- 기본 적용 (바로 써도 되는 최소 베이스) ---------- */
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--color-bg); }
 body {
   margin: 0;
   background: var(--color-bg);

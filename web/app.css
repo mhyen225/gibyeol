@@ -8,7 +8,7 @@ h1, h2, h3, p, ol { margin: 0; }
 [class] { font-synthesis: none; }
 .pick h1, .headline, .log h2 { font-weight: var(--fw-heading); }
 [hidden] { display: none !important; }
-body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), var(--color-bg) 900px); }
+body { min-height: 100dvh; }
 
 /* ---------- 상단 ---------- */
 .top { display: flex; align-items: center; gap: var(--space-5); padding: max(var(--space-4), env(safe-area-inset-top)) var(--grid-margin) var(--space-4); }
@@ -83,10 +83,11 @@ body { min-height: 100dvh; background: linear-gradient(var(--color-bg-light), va
   transform: translate(-50%, 160%); max-width: calc(100% - var(--space-5) * 2);
   font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium);
   width: max-content; text-align: center; white-space: nowrap; word-break: keep-all;
-  z-index: 10; opacity: 0; visibility: hidden; pointer-events: none;
-  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+  z-index: 10; display: none; opacity: 0; pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), display var(--dur-base) allow-discrete;
 }
-.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+.toast.show { display: block; transform: translate(-50%, 0); opacity: 1; }
+@starting-style { .toast.show { transform: translate(-50%, 160%); opacity: 0; } }
 
 /* ---------- 폰 ---------- */
 @media (max-width: 599px) {
