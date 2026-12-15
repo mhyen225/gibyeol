@@ -25,7 +25,7 @@ body { min-height: 100dvh; }
 .pick h1 { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .pick p { color: var(--color-text-muted); }
 .pick-row { grid-template-columns: 1fr 1fr; margin-top: var(--space-6); }
-.pick-row .key { --dish: 136px; min-height: 160px; align-content: center; gap: var(--space-1); }
+.pick-row .key { min-height: 160px; align-content: center; gap: var(--space-1); }
 .pick-row b { font-size: var(--fs-title); line-height: var(--lh-title); }
 .pick-row span { font-weight: var(--fw-regular); }
 

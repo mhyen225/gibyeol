@@ -104,6 +104,7 @@
 .states .keys { grid-template-columns: 112px; }
 .states .faceplate { margin-bottom: var(--space-2); }
 .states .push { width: var(--d); height: var(--d); }
+.states .toggle { margin: var(--space-6) 0; }
 .mat { display: grid; width: 144px; height: 112px; }
 .corners { display: grid; gap: var(--space-10); }
 .corners .ds-label { margin-bottom: var(--space-3); }
