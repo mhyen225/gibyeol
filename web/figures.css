@@ -61,7 +61,7 @@
 .try-bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); margin-top: var(--space-10); }
 .now { font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .acts { grid-template-columns: repeat(2, 112px); flex: none; }
-.shelf { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5); gap: var(--space-5); color: var(--color-text-inverse); border: 5px solid transparent; border-radius: calc(var(--radius-lg) + 12px); background: linear-gradient(rgb(0 0 0 / 0.35), transparent 60px) padding-box, var(--wood-grain) padding-box, linear-gradient(var(--color-wood), var(--color-wood)) padding-box, var(--rim) border-box; }
+.shelf { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5); gap: var(--space-5); color: var(--color-text-inverse); border: 5px solid transparent; border-radius: calc(var(--radius-lg) + 12px * var(--fillet)); background: linear-gradient(rgb(0 0 0 / 0.35), transparent 60px) padding-box, var(--wood-grain) padding-box, linear-gradient(var(--color-wood), var(--color-wood)) padding-box, var(--rim) border-box; }
 .shelf button { border-radius: var(--radius-md); overflow: hidden; }
 .shelf button { text-align: left; padding-bottom: var(--space-5); }
 .shelf b { display: block; margin: var(--space-4) var(--space-3) var(--space-1); font-size: var(--fs-body); line-height: var(--lh-label); }
