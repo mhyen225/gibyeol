@@ -1,6 +1,6 @@
 /* 하우징 정면으로 그린 인포그래픽. tokens.css 변수만 쓴다 */
 
-.sec { padding: var(--space-40) var(--grid-margin); }
+.sec { padding: var(--space-20) var(--grid-margin); }
 .sec h2, .sec p, .sec ol, .sec ul { margin: 0; padding: 0; }
 .sec ol, .sec ul { list-style: none; }
 .sec svg { display: block; width: 100%; height: auto; }
@@ -11,34 +11,31 @@
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
 
 /* 키워드 1: 가장 크게 */
-.k1 { background: linear-gradient(#17302A, #2B4D41); color: var(--color-text-inverse); padding-bottom: 0; }
 .k1 .title { font-size: var(--fs-keyword); }
-.k1 .grid12 { margin-top: var(--space-30); align-items: end; }
+.k1 .grid12 { margin-top: var(--space-20); align-items: center; }
 .k1-fig { grid-column: 1 / 8; }
+/* 조명 그림은 제어 화면과 같은 진녹색 창 안에 놓임 */
+.k1-fig .room { display: block; padding: var(--space-10) var(--space-8) 0; }
+#try.room { display: block; padding: var(--space-10) var(--space-8) 0; }
+.site .k1-fig .room > *, .site #try.room > * { margin-left: 0; margin-right: 0; }
 .say { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--space-10); padding: 0 6%; text-align: center; }
 .say b { display: block; font-size: var(--fs-title); line-height: var(--lh-title); }
 .say span, .k1-key span { font-size: var(--fs-label); line-height: var(--lh-label); }
 .k1-key { grid-column: 9 / 13; }
-.sec .k1-key { padding-bottom: var(--space-20); }
 .k1-key li { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-6); align-items: center; }
 .k1-key li + li { margin-top: var(--space-8); }
 .k1-key b { display: block; font-size: var(--fs-title); line-height: var(--lh-title); }
-/* 마룻바닥: 조명 다리가 그 위에 서 있음 */
-.floor { position: relative; height: var(--space-20); margin: calc(var(--space-10) * -1) calc(50% - 50vw) 0; background: linear-gradient(rgb(0 0 0 / 0.5), transparent 44px), var(--wood-grain), linear-gradient(var(--color-wood), #9C5A37); }
-.k1 .grid12 { position: relative; z-index: 1; }
-.k1 { overflow-x: clip; }
 
 /* 키워드 2: 나가는 순서 */
-.k2 { background: linear-gradient(var(--color-surface-light), var(--color-surface)); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
 /* 네 칸이 한 줄로 이어져 보이게 거터를 같은 색으로 채움 */
 .steps li { --join: calc(var(--grid-gutter) + 1px); }
 .steps li:not(:last-child) > svg, .steps li:not(:last-child) .bright { width: calc(100% + var(--join)); padding-right: var(--join); }
-.steps li > svg { background: var(--color-wood); }
+.steps li > svg { background: var(--color-point); }
 .steps li:first-child .bright { background: var(--color-mode-normal); }
 .steps li:nth-child(2) .bright { background: linear-gradient(to right, var(--color-mode-normal) 2px, var(--color-ink) 2px); }
 .sec .steps { margin-top: var(--space-20); }
-.steps .f-wood { fill: var(--color-wood); }
+.steps .f-wood { fill: var(--color-point); }
 .sec .steps p { padding: var(--space-8) var(--space-8) 0 0; }
 .steps b { display: block; margin-bottom: var(--space-2); font-size: var(--fs-title); line-height: var(--lh-title); }
 .bright { background: var(--color-ink); }
@@ -47,7 +44,6 @@
 .sec .axis { margin-top: var(--space-14); font-size: var(--fs-label); }
 
 /* 키워드 3: 밝기 */
-.k3 { background: var(--color-surface); }
 .k3-text { grid-column: 1 / 9; }
 .levels { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-20); }
 .levels b { display: block; margin-top: var(--space-8); font-size: var(--fs-title); line-height: var(--lh-title); }
@@ -55,29 +51,28 @@
 .sec .levels p { margin-top: var(--space-4); font-size: var(--fs-label); line-height: var(--lh-body); }
 
 /* 켜짐과 꺼짐 */
-.state { background: linear-gradient(var(--color-point-light), var(--color-point)); }
 .state .grid12 { margin-top: var(--space-20); align-items: start; }
 .try { grid-column: 1 / 7; }
 .try-bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); margin-top: var(--space-10); }
 .now { font-family: var(--font-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
 .acts { grid-template-columns: repeat(2, 112px); flex: none; }
-.shelf { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5); gap: var(--space-5); color: var(--color-text-inverse); border: 5px solid transparent; border-radius: calc(var(--radius-lg) + 12px * var(--fillet)); background: linear-gradient(rgb(0 0 0 / 0.35), transparent 60px) padding-box, var(--wood-grain) padding-box, linear-gradient(var(--color-wood), var(--color-wood)) padding-box, var(--rim) border-box; }
+.shelf { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-5); gap: var(--space-5); border-radius: calc(var(--radius-lg) + 12px * var(--fillet)); }
 .shelf button { border-radius: var(--radius-md); overflow: hidden; }
 .shelf button { text-align: left; padding-bottom: var(--space-5); }
 .shelf b { display: block; margin: var(--space-4) var(--space-3) var(--space-1); font-size: var(--fs-body); line-height: var(--lh-label); }
 .shelf span { display: block; margin: 0 var(--space-3); font-size: var(--fs-label); }
-.shelf button[aria-pressed="true"] { background: linear-gradient(var(--color-surface-light), var(--color-surface)); box-shadow: 0 12px 18px -8px rgb(0 0 0 / 0.5); color: var(--color-text); }
+.shelf button[aria-pressed="true"] { background: linear-gradient(var(--color-surface-light), var(--color-surface)); box-shadow: 0 10px 16px -8px rgb(0 0 0 / 0.35); }
 .state .note { margin-top: var(--space-14); max-width: 44em; }
 
 @media (max-width: 820px) {
-  .sec { padding-top: var(--space-20); padding-bottom: var(--space-20); }
-  .k1 { padding-bottom: 0; }
+  .sec { padding-top: var(--space-14); padding-bottom: var(--space-14); }
+  .k1-fig .room, #try.room { padding: var(--space-6) var(--space-4) 0; }
   .sec .grid12, .sec .steps { margin-top: var(--space-14); }
   .k1 .title { font-size: var(--fs-section); }
   .title { font-size: var(--fs-headline); }
   .k1-fig, .k1-key, .k3-text, .levels, .try, .shelf { grid-column: 1 / -1; }
   .say { padding: 0; } .say b { font-size: var(--fs-body); }
-  .k1-key { order: -1; } .sec .k1-key { padding-bottom: var(--space-20); } .k1-key li + li { margin-top: var(--space-6); }
+  .k1-key { order: -1; } .sec .k1-key { padding-bottom: var(--space-14); } .k1-key li + li { margin-top: var(--space-6); }
   .say { margin-bottom: var(--space-6); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-14); }
   .steps li:nth-child(2) { --join: 0px; }
@@ -98,7 +93,7 @@
 .grids rect { fill: var(--mint-500); }
 .grids svg[data-cols="4"] { max-width: 188px; }
 .ds-bays svg { display: block; width: 100%; height: auto; }
-.ds-bays .f-wood { fill: var(--color-wood); }
+.ds-bays .f-wood { fill: var(--color-point); }
 .ds-bays .ds-label { margin: var(--space-3) 0 0; color: var(--color-text); }
 
 /* 그림과 격자 견본의 바깥 모서리 */

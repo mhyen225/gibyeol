@@ -7,11 +7,11 @@
   <title>기별, 빛으로 서로의 지금을 전하는 룸메이트 조명</title>
   <link rel="preload" href="fonts/NemoBandeut-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=1217b">
-  <link rel="stylesheet" href="parts.css?v=1217b">
-  <link rel="stylesheet" href="app.css?v=1217b">
-  <link rel="stylesheet" href="site.css?v=1217b">
-  <link rel="stylesheet" href="figures.css?v=1217b">
+  <link rel="stylesheet" href="tokens.css?v=1217d">
+  <link rel="stylesheet" href="parts.css?v=1217d">
+  <link rel="stylesheet" href="app.css?v=1217d">
+  <link rel="stylesheet" href="site.css?v=1217d">
+  <link rel="stylesheet" href="figures.css?v=1217d">
 </head>
 <body class="site">
   <header class="top">
@@ -46,13 +46,12 @@
       <h2 class="title">나의 상태를 상대에게 ‘기별’</h2>
       <p class="lead">칸마다 따로 켜지는 빛의 색으로 지금 내 상태를 룸메이트에게 알립니다. 룸메이트 앱에 그려진 내 칸도 같은 색으로 바뀝니다.</p>
       <div class="grid12">
-        <div class="k1-fig">
+        <div class="k1-fig window"><div class="room">
           <div class="say"><p><b>집중하고 있습니다</b><span>칸 A, 나</span></p><p><b>집에 있습니다</b><span>칸 B, 룸메이트</span></p></div>
           <div id="front"></div>
-        </div>
+        </div></div>
         <ul class="k1-key" id="key"></ul>
       </div>
-      <div class="floor"></div>
     </section>
 
     <section class="sec k2">
@@ -75,18 +74,18 @@
       <p class="lead">바닥 센서가 물건을, 레일 센서가 문을 확인합니다. 두 값이 0.3초 동안 그대로면 빛이 0.8초에 걸쳐 바뀝니다.</p>
       <div class="grid12">
         <div class="try">
-          <div id="try"></div>
+          <div class="window"><div class="room" id="try"></div></div>
           <div class="try-bottom">
             <p class="now" id="now" aria-live="polite"></p>
             <div class="acts keys well"><button class="key" id="act-door" type="button"></button><button class="key key--dark" id="act-item" type="button"></button></div>
           </div>
         </div>
-        <div class="shelf" id="shelf"></div>
+        <div class="shelf metal" id="shelf"></div>
       </div>
       <p class="note">평상시 빛의 규칙입니다. 집중과 취침은 물건이나 문과 관계없이 해제할 때까지 켜져 있습니다.</p>
     </section>
 
-    <section class="block block--cream">
+    <section class="block">
       <ol class="scenes">
         <li>
           <h3>집중할 때</h3>
@@ -102,7 +101,7 @@
     </section>
 
     <!-- 하드웨어 -->
-    <section class="block block--mint" id="hardware">
+    <section class="block" id="hardware">
       <h2 class="block-title">하드웨어</h2>
       <div class="split">
         <div>
@@ -114,7 +113,7 @@
             <li>빛이 0.8초에 걸쳐 켜지고 꺼지며, 앱으로 모드를 바꿀 수 있습니다.</li>
           </ol>
         </div>
-        <div class="rating faceplate">
+        <div class="rating metal">
           <h3 class="sub-title">사양</h3>
           <dl class="spec">
             <dt>크기</dt><dd>228.6 × 127.6 × 165.3 mm</dd>
@@ -133,11 +132,11 @@
     </section>
 
     <!-- 소프트웨어 -->
-    <section class="block block--deep" id="software">
+    <section class="block" id="software">
       <h2 class="block-title">소프트웨어</h2>
       <div class="split split--app">
         <div class="mock">
-          <div class="device window"><iframe src="app.html?embed&amp;v=1217b" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
+          <div class="device window"><iframe src="app.html?embed&amp;v=1217d" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
           <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
         </div>
         <ol class="kw-features">
@@ -172,12 +171,12 @@
     </section>
 
     <!-- 디자인 시스템 -->
-    <section class="block block--cream" id="system">
+    <section class="block" id="system">
       <h2 class="block-title">디자인 시스템</h2>
-      <p class="block-lead">1960~70년대 탁상 계산기와 라디오에서 가져왔습니다. 크림색 바탕 위에 매끈한 민트색 판을 놓고 키와 스위치를 박은 모습입니다.</p>
+      <p class="block-lead">1960~70년대 탁상 계산기와 라디오에서 가져왔습니다. 바탕은 모든 화면에서 크림색 하나입니다. 그 위에 매끈한 민트색 판을 놓고 키와 스위치를 박았습니다.</p>
 
       <h3 class="sub-title">색</h3>
-      <div class="ds-group"><p class="ds-label">판과 바탕</p><div class="swatches" data-tokens="color-bg:크림, 바탕과 키 color-point:민트, 조작판과 큰 색면 color-deep:진녹색, 벽 color-ink:검정, 홈과 눈금창 color-wood:원목, 바닥과 선반"></div></div>
+      <div class="ds-group"><p class="ds-label">판과 바탕</p><div class="swatches" data-tokens="color-bg:크림, 바탕과 키 color-point:민트, 조작판과 큰 색면 color-deep:진녹색, 벽 color-ink:검정, 홈과 눈금창 color-wood:원목, 제어 화면의 바닥"></div></div>
       <div class="ds-group"><p class="ds-label">강조</p><div class="swatches" data-tokens="color-push:연두, 기별 보내기 color-push-side:기별 버튼의 옆면 color-needle:빨강, 바늘과 지금 위치"></div></div>
       <div class="ds-group"><p class="ds-label">빛, 실제 조명과 같은 색</p><div class="swatches" data-tokens="color-mode-normal:평상시 color-mode-focus:집중 color-mode-sleep:취침 color-glow:곧 도착 color-knock:기별"></div></div>
 
@@ -215,10 +214,10 @@
       <div class="part">
         <div><p class="ds-name">면</p><p class="ds-label">모든 화면은 이 네 가지 면으로만 만듭니다. 떠 있는 흰 카드는 쓰지 않습니다.</p></div>
         <div class="states">
-          <figure><div class="mat metal"></div><figcaption>민트 판, 조작 부품 자리</figcaption></figure>
-          <figure><div class="mat faceplate"></div><figcaption>크림판, 사양과 알림</figcaption></figure>
+          <figure><div class="mat metal"></div><figcaption>민트 판, 조작 부품과 사양</figcaption></figure>
+          <figure><div class="mat faceplate"></div><figcaption>크림판, 알림과 QR</figcaption></figure>
           <figure><div class="mat well"></div><figcaption>홈, 키가 앉는 자리</figcaption></figure>
-          <figure><div class="mat floorboard"></div><figcaption>원목, 바닥과 선반</figcaption></figure>
+          <figure><div class="mat floorboard"></div><figcaption>원목, 제어 화면의 바닥</figcaption></figure>
         </div>
       </div>
       <div class="part">
@@ -256,7 +255,7 @@
         </div>
       </div>
       <div class="part">
-        <div><p class="ds-name">크림판</p><p class="ds-label">판 위에 얹은 조각입니다. 알림, 사양, QR에만 씁니다.</p></div>
+        <div><p class="ds-name">크림판</p><p class="ds-label">판 위에 얹은 조각입니다. 알림과 QR에만 씁니다.</p></div>
         <div class="states">
           <figure><span class="plate t-label">룸메이트에게 기별을 보냈습니다</span><figcaption>알림</figcaption></figure>
         </div>
@@ -272,7 +271,7 @@
     <p>기별, Designprototyping 기말 프로젝트 Track B</p>
   </footer>
 
-  <script type="module" src="figures.js?v=1217b"></script>
-  <script type="module" src="site.js?v=1217b"></script>
+  <script type="module" src="figures.js?v=1217d"></script>
+  <script type="module" src="site.js?v=1217d"></script>
 </body>
 </html>

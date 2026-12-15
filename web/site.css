@@ -1,7 +1,7 @@
 /* 기별 소개 페이지. tokens.css 변수만 쓴다 */
 
 /* 모든 섹션이 같은 왼쪽, 오른쪽 선을 쓴다 */
-.site .top { position: sticky; top: 0; z-index: 5; background: var(--color-bg-light); flex-wrap: wrap; }
+.site .top { position: sticky; top: 0; z-index: 5; background: var(--color-bg); flex-wrap: wrap; }
 .jump { display: none; margin-left: auto; gap: var(--space-4); }
 .jump a { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
@@ -9,8 +9,8 @@
 .site main > .hero, .site main > .block, .foot { padding-left: var(--grid-margin); padding-right: var(--grid-margin); }
 /* 컨셉 */
 .hero { display: grid; gap: var(--space-14); padding: var(--space-14) 0 var(--space-20); }
-/* 사진 뒤로 민트 색면이 화면 끝까지 깔림 */
-.hero { background: linear-gradient(var(--color-point-light), var(--color-point)) bottom / 100% 300px no-repeat; }
+/* 바탕은 모든 섹션이 크림색 하나. 민트와 진녹색은 판과 창에만 씀 */
+body.site { background: var(--color-bg); }
 .hero-title { display: grid; gap: var(--space-5); font-weight: var(--fw-heading); }
 .hero-concept { text-wrap: balance; font-family: var(--font-heading); font-size: var(--fs-headline); line-height: var(--lh-headline); letter-spacing: var(--ls-heading); }
 .hero-name { font-family: var(--font-heading); font-size: var(--fs-hero); line-height: var(--lh-hero); letter-spacing: var(--ls-heading); }
@@ -21,14 +21,14 @@
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: calc(var(--radius-lg) - 5px); }
 .photo-tag { position: absolute; left: var(--space-5); top: var(--space-4); color: var(--color-text); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-medium); }
 .photo--dark .photo-tag { color: var(--color-text-inverse); }
-.photo--hero { aspect-ratio: 4 / 5; }
+.photo--hero { aspect-ratio: 4 / 5; margin: var(--space-3); }
+/* 첫 사진은 민트 판에 끼워 둠 */
+.hero { isolation: isolate; }
+.photo--hero::before { content: ""; position: absolute; z-index: -1; inset: calc(-5px - var(--space-3)); background: linear-gradient(var(--color-point-light), var(--color-point)); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28); }
 .photos { display: grid; gap: var(--space-6); margin-top: var(--space-14); }
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */
-.block { padding: var(--space-20) 0; }
-.block--mint { background: linear-gradient(var(--color-point-light), var(--color-point)); }
-.block--cream { background: linear-gradient(var(--color-surface-light), var(--color-surface) 700px); }
-.block--deep { background: linear-gradient(#17302A, var(--color-deep) 700px); color: var(--color-text-inverse); --color-text-muted: var(--mint-200); }
+.block { padding: var(--space-14) 0; }
 .block-title { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-heading); margin-bottom: var(--space-14); }
 .block-lead { max-width: 36em; margin-bottom: var(--space-14); }
 .sub-title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); margin: var(--space-20) 0 var(--space-8); }
@@ -45,7 +45,7 @@
 .scenes .photo { margin-top: var(--space-6); }
 
 .list { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-5); }
-/* 사양: 기기 뒤에 붙은 명판처럼 */
+/* 사양: 민트 판에 적음 */
 .rating { padding: var(--space-10); }
 .rating .sub-title { margin-bottom: var(--space-6); }
 .spec { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-5); margin: 0; }
@@ -128,11 +128,12 @@
 /* 랩탑 */
 @media (min-width: 1024px) {
   .jump { display: flex; }
-  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0 var(--space-30); background-position: right; background-size: 34% 100%; }
-  .block { padding-top: var(--space-40); padding-bottom: var(--space-40); }
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0; }
+  .block { padding-top: var(--space-20); padding-bottom: var(--space-20); }
   .hero-name { font-size: var(--fs-hero-lg); }
   .hero-text { grid-column: 1 / 7; }
-  .hero .photo { grid-column: 8 / 13; }
+  .hero .photo { grid-column: 8 / 13; margin: var(--space-6); }
+  .photo--hero::before { inset: calc(-5px - var(--space-6)); }
   .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .split > :first-child { grid-column: 1 / 7; }
   .split > :last-child { grid-column: 7 / 13; }
