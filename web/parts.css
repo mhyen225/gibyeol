@@ -1,20 +1,39 @@
 /* 기별의 부품. 소개 페이지와 제어 앱이 같이 쓴다.
    규칙: 선으로 테두리를 긋지 않는다. 경계는 파인 턱(--rim)과 번지는 그림자로만 만든다 */
 
-:root { --rim-w: 5px; --gap: 3px; --bevel: 6px; }
+:root {
+  --rim-w: 5px; --gap: 3px; --bevel: 8px;
+  /* 도장면과 플라스틱의 고운 입자. 반투명이라 어떤 색 위에도 얹음 */
+  --grain: url("img/grain.png") 0 0 / 128px 128px;
+  /* 판을 고정한 일자 나사 (지름 --screw, 판 모서리에서 --screw-in) */
+  --screw: 16px; --screw-in: 10px;
+  --screw-a: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='a' x2='.35' y2='1'><stop stop-color='%23F4F5F3'/><stop offset='.5' stop-color='%23A9AFAC'/><stop offset='1' stop-color='%235F6663'/></linearGradient><linearGradient id='b' x2='0' y2='1'><stop stop-color='%23101a16' stop-opacity='.6'/><stop offset='1' stop-color='%23fff' stop-opacity='.75'/></linearGradient></defs><circle cx='16' cy='16' r='16' fill='url(%23b)'/><circle cx='16' cy='16' r='13.6' fill='%23333936'/><circle cx='16' cy='16' r='12.8' fill='url(%23a)'/><g transform='rotate(28 16 16)'><path d='M4.5 14.1h23v3.8h-23z' fill='%23232826'/><path d='M4.5 17.9h23v1h-23z' fill='%23fff' fill-opacity='.55'/></g></svg>");
+  --screw-b: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='a' x2='.35' y2='1'><stop stop-color='%23F4F5F3'/><stop offset='.5' stop-color='%23A9AFAC'/><stop offset='1' stop-color='%235F6663'/></linearGradient><linearGradient id='b' x2='0' y2='1'><stop stop-color='%23101a16' stop-opacity='.6'/><stop offset='1' stop-color='%23fff' stop-opacity='.75'/></linearGradient></defs><circle cx='16' cy='16' r='16' fill='url(%23b)'/><circle cx='16' cy='16' r='13.6' fill='%23333936'/><circle cx='16' cy='16' r='12.8' fill='url(%23a)'/><g transform='rotate(-52 16 16)'><path d='M4.5 14.1h23v3.8h-23z' fill='%23232826'/><path d='M4.5 17.9h23v1h-23z' fill='%23fff' fill-opacity='.55'/></g></svg>");
+  /* 둥글게 깎은 알루미늄: 결이 원을 따라 돌고, 빛이 두 방향에서 맺힘 */
+  --spun: repeating-conic-gradient(rgb(255 255 255 / 0.1) 0 0.7deg, rgb(0 0 0 / 0.05) 0.7deg 1.6deg),
+    conic-gradient(from 20deg, #F2F4F2, #9AA19E 12%, #C9CECB 22%, #7F8683 36%, #A9B0AD 47%, #EDEFED 54%, #A2A9A6 64%, #C6CBC8 74%, #7C8380 87%, #F2F4F2);
+}
 /* 폰에서는 부품이 작아지는 만큼 턱, 홈, 경사도 같이 좁아짐 */
-@media (max-width: 599px) { :root { --rim-w: 3px; --gap: 2px; --bevel: 4px; } }
+@media (max-width: 599px) { :root { --rim-w: 3px; --gap: 2px; --bevel: 6px; --screw: 12px; --screw-in: 5px; } }
 
 /* ---------- 판 ---------- */
 /* 조작 부품이 앉는 민트 판 */
 .metal {
-  background: linear-gradient(var(--color-point-light), var(--color-point));
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28);
+  --sx: var(--screw-in); --sw: var(--screw) var(--screw);
+  background:
+    var(--screw-a) left var(--sx) top var(--sx) / var(--sw) no-repeat, var(--screw-b) right var(--sx) top var(--sx) / var(--sw) no-repeat,
+    var(--screw-b) left var(--sx) bottom var(--sx) / var(--sw) no-repeat, var(--screw-a) right var(--sx) bottom var(--sx) / var(--sw) no-repeat,
+    var(--grain),
+    radial-gradient(120% 70% at 22% 0%, rgb(255 255 255 / 0.42), transparent 70%),
+    linear-gradient(168deg, var(--color-point-light), var(--color-point) 58%, var(--mint-500));
+  /* 깎인 모서리(위와 왼쪽은 빛, 아래와 오른쪽은 그늘), 판 두께 3px, 바닥에 지는 그림자 */
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.75), inset -1px -1px 0 rgb(10 60 40 / 0.28), inset 0 2px 5px rgb(255 255 255 / 0.4),
+    0 1px 0 #5F9C88, 0 2px 0 #548D7A, 0 3px 0 #487C6B, 0 5px 5px rgb(0 0 0 / 0.3), 0 22px 30px -10px rgb(0 0 0 / 0.36);
 }
 .faceplate, .plate {
-  background: linear-gradient(var(--color-surface-light), var(--color-surface));
+  background: var(--grain), linear-gradient(168deg, #FFFCF3, var(--color-surface) 60%, #E2D9C3);
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 1px 1px #fff, inset 0 -2px 3px rgb(90 70 30 / 0.12), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28);
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(90 70 30 / 0.22), 0 1px 0 #C3B89C, 0 2px 0 #B0A588, 0 4px 4px rgb(0 0 0 / 0.26), 0 18px 26px -10px rgb(0 0 0 / 0.32);
 }
 .plate { display: inline-block; padding: var(--space-3) var(--space-5); }
 
@@ -29,68 +48,81 @@
 .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: var(--gap); }
 .key {
   --face: #F1EBDD; --hi: #FFFDF7; --lo: #CDC3AC;
-  position: relative; isolation: isolate; display: grid; place-items: center; min-height: 92px; padding: var(--space-2) var(--space-1);
-  border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); text-align: center;
-  /* 받침: 윗면에서 바깥으로 내려가는 경사 */
-  background: linear-gradient(var(--face), color-mix(in srgb, var(--face) 55%, var(--lo)) 75%, var(--lo));
-  box-shadow: inset 0 1px 1px var(--hi), inset 0 -2px 3px color-mix(in srgb, var(--lo) 75%, #000);
+  position: relative; isolation: isolate; display: grid; place-items: center; min-height: 96px; padding: var(--space-1);
+  color: var(--color-text); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); text-align: center;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--hi) 70%, transparent);
+  /* 윗면에서 네 방향으로 깎여 내려가는 경사. 빛이 위 왼쪽에서 와서 면마다 밝기가 다름 */
+  border: var(--bevel) solid; border-radius: var(--radius-sm);
+  border-color: color-mix(in srgb, var(--face) 35%, var(--hi)) color-mix(in srgb, var(--face) 22%, var(--lo)) color-mix(in srgb, var(--lo) 76%, #000) color-mix(in srgb, var(--face) 78%, var(--lo));
+  background: var(--face);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lo) 60%, transparent), 0 0 0 1px rgb(0 0 0 / 0.5);
+  transition: filter var(--dur-fast) var(--ease-out);
 }
+/* 살짝 볼록한 윗면: 위 가장자리에 빛이 맺히고 아래로 어두워짐 */
 .key::before {
-  content: ""; position: absolute; z-index: -1; inset: var(--bevel); border-radius: calc(var(--radius-sm) - 2px * var(--fillet));
-  background: linear-gradient(color-mix(in srgb, var(--face) 60%, var(--hi)), var(--face));
-  box-shadow: inset 0 2px 1px var(--hi), inset 0 -1px 2px var(--lo), 0 0 3px color-mix(in srgb, var(--lo) 80%, #000), 0 5px 5px rgb(40 30 10 / 0.3);
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: calc(var(--radius-sm) - 2px * var(--fillet));
+  background: var(--grain), radial-gradient(130% 90% at 42% 8%, color-mix(in srgb, var(--hi) 85%, transparent), transparent 62%), linear-gradient(var(--face), color-mix(in srgb, var(--face) 72%, var(--lo)));
+  box-shadow: inset 1px 1.5px 0 var(--hi), inset -1px -1px 0 color-mix(in srgb, var(--lo) 78%, #000), 0 0 2px color-mix(in srgb, var(--lo) 65%, #000), 0 3px 4px rgb(30 20 5 / 0.28);
+  transition: box-shadow var(--dur-fast) var(--ease-out);
 }
-.key { transition: filter var(--dur-fast) var(--ease-out); }
-.key:active:not(:disabled), .key.is-down { filter: brightness(0.93); }
-/* 눌리거나 골라 둔 키는 그림자가 얕아져 윗면이 받침에 붙음. 둘레 여백은 그대로 */
-.key:active:not(:disabled)::before, .key.is-down::before, .key[aria-checked="true"]::before {
-  box-shadow: inset 0 1px 1px var(--hi), inset 0 -1px 2px var(--lo), 0 0 3px color-mix(in srgb, var(--lo) 80%, #000), 0 1px 2px rgb(40 30 10 / 0.3);
+.key:active:not(:disabled), .key.is-down { filter: brightness(0.92); }
+/* 눌린 키는 그림자가 사라져 윗면이 가라앉음. 둘레 여백은 그대로 */
+.key:active:not(:disabled)::before, .key.is-down::before {
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--lo) 80%, #000), inset 0 -1px 0 var(--hi), 0 0 2px color-mix(in srgb, var(--lo) 65%, #000);
 }
-/* 고른 키는 키 전체에 그 모드의 빛이 켜짐 */
+/* 고른 키는 반투명 캡 안쪽에서 그 모드의 빛이 켜지고, 옆 홈까지 번짐 */
 .key[aria-checked="true"] {
-  --face: var(--lamp); --hi: color-mix(in srgb, var(--lamp) 55%, #fff); --lo: color-mix(in srgb, var(--lamp) 72%, #000); font-weight: var(--fw-bold);
+  --face: var(--lamp); --hi: color-mix(in srgb, var(--lamp) 45%, #fff); --lo: color-mix(in srgb, var(--lamp) 70%, #000); font-weight: var(--fw-bold);
+  z-index: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lo) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--lamp) 45%, #000), 0 0 18px 1px color-mix(in srgb, var(--lamp) 60%, transparent);
+}
+.key[aria-checked="true"]::before {
+  background: var(--grain), radial-gradient(75% 75% at 50% 52%, color-mix(in srgb, var(--lamp) 62%, #fff), transparent 78%), linear-gradient(var(--lamp), color-mix(in srgb, var(--lamp) 90%, #000));
 }
 .key[data-mode="NORMAL"] { --lamp: var(--color-mode-normal); }
 .key[data-mode="FOCUS"]  { --lamp: var(--color-mode-focus); }
 .key[data-mode="SLEEP"]  { --lamp: var(--color-mode-sleep); }
 .key[data-mode="SLEEP"][aria-checked="true"] { color: var(--color-text-inverse); }
-.key--dark { --face: #2F5647; --hi: #6B9583; --lo: #15291F; color: var(--color-text-inverse); }
+.key[data-mode="SLEEP"][aria-checked="true"], .key--dark { text-shadow: 0 -1px 0 rgb(0 0 0 / 0.45); }
+.key--dark { --face: #2F5647; --hi: #5E8B78; --lo: #15291F; color: var(--color-text-inverse); }
 
 /* ---------- 누름 버튼: 화면에 하나, 기별 보내기 ---------- */
+/* 깎은 알루미늄 테 안에 볼록한 민트 캡. 테와 캡 사이 틈은 2px */
 .push {
-  --d: 132px; position: relative; width: var(--d); height: var(--d); flex: none; padding: 0; border-radius: var(--radius-round);
+  --d: 132px; --collar: 9px; position: relative; width: var(--d); height: var(--d); flex: none; padding: 0; border: 0; border-radius: var(--radius-round);
   display: grid; place-items: center; color: var(--color-text); font-size: var(--fs-body); line-height: var(--lh-title); font-weight: var(--fw-bold);
-  background: linear-gradient(#2F6254, var(--color-push-side) 60%, #5C9A86) padding-box, var(--rim) border-box;
-  box-shadow: inset 0 0 3px 1px rgb(6 48 38 / 0.55), 0 26px 26px -14px rgb(0 0 0 / 0.42);
-  transition: box-shadow var(--dur-fast) var(--ease-out);
+  background: var(--spun);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(30 34 32 / 0.6), 0 -1px 2px 1px rgb(0 0 0 / 0.28), 0 2px 1px 1px rgb(255 255 255 / 0.5), 0 12px 12px -4px rgb(0 0 0 / 0.4), 0 28px 26px -14px rgb(0 0 0 / 0.42);
 }
 .push span {
-  display: grid; place-items: center; width: 84%; height: 84%; border-radius: inherit;
-  background: linear-gradient(#B5E8D8, var(--color-push) 55%, #7CC3AD);
-  box-shadow: inset 0 2px 2px #E6FAF3, inset 0 -2px 3px rgb(6 48 38 / 0.35), 0 0 2px rgb(6 48 38 / 0.6), 0 8px 9px rgb(6 48 38 / 0.5);
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  position: relative; display: grid; place-items: center; width: calc(100% - 2 * var(--collar)); height: calc(100% - 2 * var(--collar)); border-radius: inherit;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+  background: var(--grain), radial-gradient(60% 34% at 46% 13%, rgb(255 255 255 / 0.85), transparent), radial-gradient(70% 26% at 50% 99%, rgb(215 255 242 / 0.5), transparent),
+    radial-gradient(circle at 46% 34%, #C3EEE0, var(--color-push) 52%, #62A892 88%, #4C8E79);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.85), inset 0 -2px 4px rgb(6 48 38 / 0.4), 0 0 0 2px #14201B, 0 0 0 3px rgb(255 255 255 / 0.4);
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.push:active:not(:disabled), .push.is-down { box-shadow: inset 0 4px 8px rgb(6 48 38 / 0.7), 0 8px 12px -8px rgb(0 0 0 / 0.4); }
-.push:active:not(:disabled) span, .push.is-down span { transform: scale(0.985); box-shadow: inset 0 1px 2px #CDF1E5, inset 0 -1px 2px rgb(6 48 38 / 0.3), 0 0 2px rgb(6 48 38 / 0.6), 0 2px 3px rgb(6 48 38 / 0.5); }
+.push:active:not(:disabled) span, .push.is-down span { filter: brightness(0.92); box-shadow: inset 0 5px 8px rgb(6 48 38 / 0.5), inset 0 -1px 1px rgb(255 255 255 / 0.4), 0 0 0 2px #14201B, 0 0 0 3px rgb(255 255 255 / 0.4); }
 
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }
 .slide::before { content: "0"; } .slide::after { content: "1"; }
-.slide i { position: relative; width: 84px; height: 20px; border-width: calc(var(--rim-w) - 1px); border-radius: calc(7px * var(--fillet)); }
+.slide i { --hw: 34px; position: relative; width: 96px; height: 22px; box-shadow: inset 0 3px 4px #000; border-width: calc(var(--rim-w) - 1px); border-radius: calc(7px * var(--fillet)); }
 .slide i::after {
-  content: ""; position: absolute; top: calc(50% - 18px); left: -1px; width: 26px; height: 36px; border-radius: calc(5px * var(--fillet));
-  background: linear-gradient(to right, transparent 46%, rgb(80 60 20 / 0.35) 46% 54%, transparent 54%), linear-gradient(#FFFDF6, #EFE9DB 30%, #CFC6B0);
-  box-shadow: inset 0 0 1px 1px rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.45), 0 12px 12px -4px rgb(0 0 0 / 0.4);
+  content: ""; position: absolute; top: calc(50% - 20px); left: -1px; width: var(--hw); height: 40px; border-radius: calc(5px * var(--fillet));
+  /* 미끄럼 방지 홈 다섯 줄 */
+  background: repeating-linear-gradient(to right, rgb(70 52 20 / 0.5) 0 1px, rgb(255 255 255 / 0.95) 1px 2px, transparent 2px 4px) center / 19px 22px no-repeat, var(--grain), linear-gradient(#FFFDF6, #EDE6D6 35%, #CBC1A9);
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 rgb(80 60 20 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.35), 0 2px 0 #8F8468, 0 4px 4px rgb(0 0 0 / 0.45), 0 12px 12px -4px rgb(0 0 0 / 0.4);
   transition: transform var(--dur-base) var(--ease-out);
 }
-.slide[aria-checked="true"] i::after { transform: translateX(52px); }
+.slide[aria-checked="true"] i::after { transform: translateX(56px); }
+/* 켜면 손잡이가 지나간 자리에 칠해 둔 곧 도착 색이 드러남 */
+.slide[aria-checked="true"] i { background: linear-gradient(var(--color-glow), var(--color-glow)) padding-box, var(--rim) border-box; box-shadow: inset 0 3px 4px rgb(120 60 0 / 0.5); }
 
 /* ---------- 전원: 은색 토글. 위로 올리면 켜짐. 턱과 명암은 누름 버튼과 같은 방식 ---------- */
 .toggle {
-  position: relative; flex: none; display: block; width: 96px; height: 96px; border: var(--rim-w) solid transparent; border-radius: var(--radius-round);
-  background: linear-gradient(#B9BEBC, #979D9B 55%, #767D7B) padding-box, var(--rim) border-box;
-  box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.6), inset 0 -2px 3px rgb(0 0 0 / 0.28), 0 0 2px rgb(0 0 0 / 0.35), 0 18px 18px -12px rgb(0 0 0 / 0.42);
+  position: relative; flex: none; display: block; width: 96px; height: 96px; border: 0; border-radius: var(--radius-round);
+  background: radial-gradient(circle, rgb(90 96 94 / 0.45) 34%, transparent 66%), repeating-conic-gradient(rgb(255 255 255 / 0.1) 0 0.7deg, rgb(0 0 0 / 0.05) 0.7deg 1.6deg), conic-gradient(from 20deg, #E9ECEA, #959C99 12%, #BFC5C2 22%, #7A817E 36%, #A2A9A6 47%, #E3E6E4 54%, #9BA29F 64%, #BCC2BF 74%, #777E7B 87%, #E9ECEA);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(30 34 32 / 0.6), 0 -1px 2px 1px rgb(0 0 0 / 0.28), 0 2px 1px 1px rgb(255 255 255 / 0.5), 0 10px 10px -4px rgb(0 0 0 / 0.38), 0 22px 20px -12px rgb(0 0 0 / 0.42);
 }
 /* 손잡이가 꽂힌 구멍 */
 .toggle::before {
@@ -99,7 +131,7 @@
 }
 /* 손잡이: 막대와 둥근 끝. 막대는 눕고 끝은 곧게 움직여서 실제로 젖히는 것처럼 보임 */
 /* 사파리가 그림자를 자르지 않게 사방 36px 넓게 잡음 */
-.toggle i { position: absolute; inset: calc(-36px - var(--rim-w)); z-index: 1; pointer-events: none; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5)) drop-shadow(0 5px 4px rgb(0 0 0 / 0.38)); }
+.toggle i { position: absolute; inset: -36px; z-index: 1; pointer-events: none; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5)) drop-shadow(0 5px 4px rgb(0 0 0 / 0.38)); }
 .toggle i::before {
   content: ""; position: absolute; left: 73px; top: 27px; width: 22px; height: 57px; transform-origin: 50% 100%;
   clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
@@ -114,12 +146,13 @@
 .toggle[aria-checked="false"] i::after { transform: translateY(114px); }
 
 /* ---------- 표시등: 판에 박힌 작은 점 ---------- */
-.pilot { flex: none; width: 12px; height: 12px; border-radius: var(--radius-round); background: #7B5A48; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.45), 0 1px 1px rgb(255 255 255 / 0.6); transition: background var(--dur-slow), box-shadow var(--dur-slow); }
-[data-on="true"] > .pilot, .pilot.is-on { background: #F0691E; box-shadow: inset 0 -1px 2px #FFB070, 0 0 10px 2px rgb(255 140 50 / 0.6); }
+.pilot { flex: none; margin-left: 3px; width: 14px; height: 14px; border-radius: var(--radius-round); background: radial-gradient(circle at 38% 28%, #C9A28D, transparent 34%), #6B4B3B; box-shadow: inset 0 -1px 2px rgb(0 0 0 / 0.5), 0 0 0 1px #2B302E, 0 0 0 3px #C5CBC8, 0 1px 0 3px #7D8481, 0 2px 3px 3px rgb(0 0 0 / 0.3); transition: background var(--dur-slow), box-shadow var(--dur-slow); }
+[data-on="true"] > .pilot, .pilot.is-on { background: radial-gradient(circle at 38% 28%, #FFF0DC, transparent 36%), #F0691E; box-shadow: inset 0 -1px 2px #FFB070, 0 0 0 1px #2B302E, 0 0 0 3px #C5CBC8, 0 1px 0 3px #7D8481, 0 0 14px 5px rgb(255 140 50 / 0.55); }
 
 /* ---------- 표시창: 판 안쪽에 파인 방 ---------- */
-.room { position: relative; overflow: hidden; border-radius: calc(var(--radius-lg) - 5px); background: linear-gradient(#1A332B, #28483D 70%); color: var(--color-text-inverse); }
-.room::before, .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 10px 26px rgb(0 0 0 / 0.5), inset 0 0 8px rgb(0 0 0 / 0.4); pointer-events: none; z-index: 2; }
+.room { position: relative; overflow: hidden; border-radius: calc(var(--radius-lg) - 5px); background: var(--grain), radial-gradient(90% 60% at 50% 72%, #30564A, transparent), linear-gradient(#152B24, #24433A 70%); color: var(--color-text-inverse); }
+/* 창을 덮은 유리: 위에서 비스듬히 빛이 스침 */
+.room::before, .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(156deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 26%, transparent 42%); box-shadow: inset 0 1px 0 #000, inset 0 12px 26px rgb(0 0 0 / 0.55), inset 0 0 8px rgb(0 0 0 / 0.45); pointer-events: none; z-index: 2; }
 
 /* ---------- 눈금창: 라디오 주파수판처럼 하루를 읽는다 ---------- */
 .glass { position: relative; padding: var(--space-8) var(--space-8) var(--space-6); background: linear-gradient(#171511, #26231D); border-radius: calc(var(--radius-lg) - 5px); color: var(--color-text-inverse); }
@@ -140,8 +173,8 @@
 
 @media (max-width: 599px) {
   .key { min-height: 80px; padding-bottom: var(--space-2); }
-  .push span { width: 90%; height: 90%; }
-  .slide i { width: 80px; height: 18px; }
+  .push { --collar: 8px; }
+  .slide { gap: var(--space-3); } .slide i { --hw: 30px; width: 84px; height: 20px; } .slide[aria-checked="true"] i::after { transform: translateX(52px); }
   .nums .odd { display: none; } .glass { padding: var(--space-6) var(--space-4) var(--space-5); }
 }
 

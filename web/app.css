@@ -96,7 +96,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 
 /* ---------- 폰 ---------- */
 @media (max-width: 599px) {
-  .panel { gap: var(--space-8); padding: var(--space-4) var(--space-4) var(--space-5); }
+  .panel { gap: var(--space-8); padding: var(--space-6) var(--space-4); }
   .who { padding-top: var(--space-6); padding-bottom: var(--space-6); }
   .room > header { padding-top: var(--space-4); }
 }
