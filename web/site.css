@@ -47,9 +47,16 @@
 .scenes p { color: var(--color-text-muted); }
 .scenes .photo { margin-top: var(--space-6); }
 
-/* 모티브, 달라진 점, 사양: 사진 아래에 판 없이 같은 글자로 */
-.facts { display: grid; gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-14); }
-.facts .sub-title { margin: 0 0 var(--space-5); }
+/* 발전 과정과 사양: 왼쪽에 글, 오른쪽에 사진 */
+.making, .facts { margin-top: var(--space-20); }
+.making .sub-title, .facts .sub-title { margin: 0 0 var(--space-8); }
+.making ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-14); }
+.making li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
+.step-text { grid-column: 1 / -1; font-size: var(--fs-label); line-height: var(--lh-body); }
+.step-text h4 { margin: 0 0 var(--space-3); font-size: var(--fs-body); font-weight: var(--fw-bold); }
+.step-text p { margin: 0; } .step-text p + p { margin-top: var(--space-2); }
+.making .photo { aspect-ratio: 1; }
+.making .photo-tag { top: auto; left: var(--space-4); bottom: var(--space-4); color: var(--color-text-inverse); }
 .spec { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3) var(--space-5); margin: 0; font-size: var(--fs-label); line-height: var(--lh-body); }
 .spec dt { font-weight: var(--fw-bold); }
 .spec dd { margin: 0; }
@@ -121,7 +128,8 @@
 
 /* 패드 */
 @media (min-width: 600px) {
-  .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gutter); }
+  .photos [data-photo="detail2"] { grid-column: 1 / -1; aspect-ratio: 16 / 9; } .photos [data-photo="detail2"] img { object-position: 50% 60%; }
   .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .scenes li { grid-template-rows: subgrid; grid-row: span 3; gap: var(--space-4); }  /* 글 줄 수가 달라도 사진 윗선을 맞춤 */
   .swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -133,8 +141,10 @@
   .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0; }
   .block { padding-top: var(--space-30); padding-bottom: var(--space-30); }
   .block--joined { padding-top: 0; }
-  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-20); }
-  .facts .spec { padding-right: var(--space-5); }
+  .making li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step-text { grid-column: 1; padding-right: var(--space-5); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+  .facts .spec { grid-column: 2 / -1; }
   .hero-name { font-size: var(--fs-hero-lg); }
   .hero-text { grid-column: 1 / 7; }
   .hero .photo { grid-column: 8 / 13; margin: var(--space-6); }
