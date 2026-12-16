@@ -1,0 +1,111 @@
+/* 소개 페이지의 색면. 화면 끝까지 채운 색, 얇은 격자선, 큰 글자로 섹션을 나눈다. tokens.css 변수만 쓴다 */
+
+.site { --hair: rgb(21 19 15 / 0.28); overflow-x: clip; }
+.on-mint { background: var(--color-point); }
+.on-accent { background: var(--color-accent); }
+.on-deep { --hair: rgb(248 243 230 / 0.24); background: var(--color-deep); color: var(--color-text-inverse); }
+
+/* 섹션은 색으로 나누므로 홈을 긋지 않음 */
+.site .sec::before, .site .block::before { content: none !important; }
+.site .block-title { font-size: var(--fs-display); line-height: var(--lh-display); }
+
+/* 얇은 격자선: 12컬럼의 네 등분, 거터 한가운데를 지남 */
+.band::before, .facts::before {
+  content: ""; position: absolute; z-index: 0; inset: 0 var(--grid-margin); pointer-events: none;
+  background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) calc(var(--grid-gutter) / -2) 0 / calc((100% + var(--grid-gutter)) / 4) 100%;
+}
+
+/* 사진: 이 페이지에서는 턱 없이 칸을 꽉 채움 */
+.site .photo { border: 0; box-shadow: none; background: none; border-radius: 0; }
+.site .photo::before, .site .photo::after { content: none; }
+.site .photo img { border-radius: 0; }
+
+/* ---------- 첫 화면: 제품명이 주황 면과 사진에 걸쳐 있음 ---------- */
+.site main > .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; background: var(--color-accent); }
+.hero > * { position: relative; }
+.site .hero .photo { margin: 0; aspect-ratio: auto; height: 108vw; order: 1; }
+.hero-title { order: 2; z-index: 2; display: block; padding: 0 var(--grid-margin); margin: calc(var(--fs-poster) * -0.5) 0 0; }
+.hero-name { display: block; font-size: var(--fs-poster); line-height: var(--lh-poster); color: var(--color-surface-light); margin-left: -0.04em; white-space: nowrap; }
+.hero-concept { display: block; font-size: var(--fs-headline); }
+.hero-text { order: 3; z-index: 1; padding: var(--space-8) var(--grid-margin) var(--space-14); }
+.hero-body { margin: 0; }
+/* 폰: 사진 위에 이름, 그 아래에 문장 */
+@media (max-width: 1023px) {
+  .hero-title { display: flex; flex-direction: column-reverse; gap: var(--space-8); }
+}
+@media (min-width: 1024px) {
+  .site main > .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; align-items: stretch; min-height: min(900px, calc(100svh - 84px)); }
+  .site .hero .photo { grid-column: 2; grid-row: 1 / 4; height: auto; min-height: 560px; }
+  .hero-title { display: contents; }
+  .hero-concept { grid-column: 1; grid-row: 1; z-index: 2; position: relative; padding: var(--space-14) 0 0 var(--grid-margin); font-size: var(--fs-section); line-height: var(--lh-section); max-width: 12em; }
+  .hero-text { grid-column: 1; grid-row: 2; padding: var(--space-8) var(--space-14) var(--space-10) var(--grid-margin); }
+  .hero-body { max-width: 25em; }
+  .hero-name { grid-column: 1 / 3; grid-row: 3; z-index: 3; position: relative; padding: 0 0 var(--space-10) var(--grid-margin); }
+}
+
+/* ---------- 키워드: 섹션마다 다른 색, 아주 큰 숫자 ---------- */
+.site .sec.k1, .site .sec.k2, .site .sec.k3, .site .sec.state { padding-top: var(--space-20); padding-bottom: var(--space-20); }
+.kw-head { align-items: flex-end; margin-bottom: var(--space-10); }
+.kw-num { font-size: clamp(150px, 22vw, 320px); line-height: 0.74; letter-spacing: -0.05em; }
+.sec .kw-icon svg { height: clamp(64px, 8vw, 112px); }
+.sec h3.title { font-size: clamp(28px, 4.4vw, 64px); line-height: 1.15; }
+.k2 .kw-num { color: var(--color-accent); }
+.k3 .kw-num { color: var(--color-point); }
+.on-deep .kw-icon svg { fill: var(--color-text-inverse); }
+.levels p, .on-deep .lead { color: var(--color-text-inverse); }
+
+/* ---------- 사용 장면: 세 칸이 맞붙음 ---------- */
+.site main > .bleed { padding: 0; }
+.bleed .scenes { gap: 0; }
+.bleed .scenes li { gap: var(--space-4) 0; }
+.bleed .scenes h3 { padding: var(--space-10) var(--grid-margin) 0; font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-headline); letter-spacing: var(--ls-heading); }
+.bleed .scenes p { padding: 0 var(--grid-margin); color: inherit; }
+.bleed .scenes .photo { margin-top: var(--space-6); aspect-ratio: 1; }
+.scenes li:nth-child(1) { background: var(--color-mode-focus); }
+.scenes li:nth-child(2) { background: var(--color-ink); color: var(--color-text-inverse); }
+.scenes li:nth-child(3) { background: var(--color-glow); }
+@media (min-width: 600px) {
+  .bleed .scenes h3, .bleed .scenes p { padding-left: var(--space-8); padding-right: var(--space-8); }
+}
+@media (min-width: 1024px) {
+  .bleed .scenes li:first-child > :not(.photo) { padding-left: var(--grid-margin); }
+  .bleed .scenes h3 { padding-top: var(--space-14); }
+}
+
+/* ---------- 하드웨어: 제목 색면 아래 렌더가 화면 끝까지 ---------- */
+.band { position: relative; padding: var(--space-20) var(--grid-margin) var(--space-10); }
+.band .block-title { position: relative; margin: 0; }
+.site .photos { gap: 0; }
+.photos .photo { aspect-ratio: 4 / 3; }
+@media (min-width: 600px) { .photos [data-photo="detail2"] { aspect-ratio: 16 / 9; } .photos [data-photo="detail2"] img { object-position: 50% 58%; } }
+
+/* 발전 과정: 글 한 칸, 사진 두 칸이 선으로만 나뉨 */
+.making { margin: 0; }
+.making .making-title { margin: 0; padding: var(--space-20) var(--grid-margin) var(--space-8); font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: clamp(36px, 6vw, 88px); line-height: var(--lh-display); letter-spacing: var(--ls-heading); }
+.making ol { gap: 0; counter-reset: step; }
+.making li { gap: 0; counter-increment: step; border-top: 1px solid var(--color-ink); }
+.making .step-text { padding: var(--space-6) var(--grid-margin) var(--space-8); font-size: var(--fs-body); }
+.making .step-text::before { content: counter(step); display: block; margin-bottom: var(--space-8); font-weight: var(--fw-bold); font-size: clamp(88px, 11vw, 168px); line-height: 0.76; letter-spacing: -0.05em; color: var(--color-accent); }
+.making .step-text h4 { font-size: var(--fs-title); line-height: var(--lh-title); }
+@media (min-width: 1024px) {
+  .making .step-text { padding: var(--space-8) var(--space-8) var(--space-8) var(--grid-margin); display: flex; flex-direction: column; }
+  .making .step-text::before { margin-bottom: auto; }
+}
+
+/* 사양 */
+.site .facts { position: relative; display: block; margin: 0; padding: var(--space-14) var(--grid-margin) var(--space-20); }
+.facts > * { position: relative; }
+@media (max-width: 1023px) { .facts::before { content: none; } }
+.facts .spec { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: var(--fs-body); }
+.facts .spec dt { font-size: var(--fs-label); font-weight: var(--fw-medium); color: var(--color-point); }
+.facts .spec dd { margin-bottom: var(--space-8); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); }
+.facts .spec dd:first-of-type { font-size: clamp(26px, 5vw, 72px); line-height: 1.1; letter-spacing: var(--ls-num-xl); margin-bottom: var(--space-14); justify-self: start; background: var(--color-deep); }
+@media (min-width: 1024px) {
+  .facts .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; grid-auto-flow: column; column-gap: var(--grid-gutter); }
+  .facts .spec dt:first-of-type { grid-area: 1 / 1 / 2 / -1; } .facts .spec dd:first-of-type { grid-area: 2 / 1 / 3 / -1; }
+  .facts .spec dt:not(:first-of-type) { grid-row: 3; } .facts .spec dd:not(:first-of-type) { grid-row: 4; margin: var(--space-1) 0 0; }
+}
+
+/* ---------- 소프트웨어, 디자인 시스템 ---------- */
+.site main > #software, .site main > #system { padding-top: var(--space-20); padding-bottom: var(--space-20); }
+#system .sub-title { padding-top: var(--space-5); border-top: 1px solid var(--color-ink); font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-heading); }

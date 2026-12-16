@@ -52,7 +52,8 @@
   --color-text-inverse:  var(--cream-50);
   --color-ink:           var(--black-900);  /* 검은 홈, 눈금창 */
   --color-ink-light:     var(--black-700);
-  --color-deep:          var(--mint-900);   /* 조명 뒤의 벽 */
+  --color-deep:          var(--mint-900);   /* 조명 뒤의 벽, 소개 페이지의 진한 색면 */
+  --color-accent:        var(--orange-500); /* 소개 페이지의 강한 색면과 큰 숫자. 평상시 빛과 같은 색 */
   --color-push:          var(--lime-400);   /* 기별 보내기. 기별 불빛과 같은 색 */
   --color-push-side:     var(--lime-600);   /* 기별 보내기의 그늘진 가장자리 */
   --color-needle:        var(--red-500);    /* 눈금 바늘, 지금 페이지 표시 */
@@ -77,6 +78,8 @@
   /* 크기 / 행간 / 자간 — Figma 텍스트 스타일과 같은 이름 */
   --fs-hero:    88px;  --fs-hero-lg: 136px; --lh-hero: 1;   --ls-heading: -0.02em;       /* 소개 페이지 제품명 (네모반듯체) */
   --fs-section: 40px;  --fs-section-lg: 48px; --lh-section: 1.15;                  /* 소개 페이지 섹션 제목 (네모반듯체) */
+  --fs-poster: clamp(120px, 24vw, 420px); --lh-poster: 0.86;                       /* 첫 화면 제품명 (네모반듯체) */
+  --fs-display: clamp(46px, 10vw, 152px);  --lh-display: 1.02;                     /* 색면 위 섹션 제목 (네모반듯체) */
   --fs-keyword: 36px;  --fs-keyword-no: 104px;  --fs-keyword-no-s: 82px;         /* 키워드 제목, 키워드 숫자 (랩탑, 폰) */
   --fs-num-xl: 72px;  --lh-num-xl: 1;     --ls-num-xl: -0.04em;  /* Num/XL  Pretendard Bold     — 08:00 */
   --fs-num-l:  40px;  --lh-num-l:  1.05;  --ls-num-l:  -0.03em;  /* Num/L   Pretendard SemiBold — 2/3 */
