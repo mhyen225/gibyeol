@@ -22,7 +22,8 @@
 .site .photos .photo + .photo::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--groove-w); background: linear-gradient(var(--groove-stops)); }
 @media (max-width: 599px) { .site .photos .photo + .photo::after { content: none; } }
 @media (min-width: 600px) {
-  .site .photos .photo:nth-child(2)::after { content: none; }
+  .site .photos .photo[data-photo="detail1"]::after { content: none; }
+  .site .photos .photo[data-photo="detail2"]::before { content: none; }
   .scenes li + li::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: var(--groove-w); background: linear-gradient(90deg, var(--groove-stops)); }
 }
 @media (max-width: 1023px) {
@@ -89,7 +90,15 @@
 .band .block-title { position: relative; margin: 0; }
 .site .photos { gap: 0; }
 .photos .photo { aspect-ratio: 4 / 3; }
-@media (min-width: 600px) { .photos [data-photo="detail2"] { aspect-ratio: 16 / 9; } .photos [data-photo="detail2"] img { object-position: 50% 58%; } }
+.photos [data-photo="room"] { aspect-ratio: 4 / 5; }
+.photos [data-photo="room"] img { object-position: 50% 62%; }
+/* 첫 줄은 적용 예시 1 : 정면 2, 둘째 줄은 확대 두 장 */
+@media (min-width: 600px) {
+  .site .photos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .photos [data-photo="room"] { grid-column: span 2; aspect-ratio: 2 / 3; }
+  .photos [data-photo="detail2"] { grid-column: span 4; aspect-ratio: auto; }
+  .photos [data-photo="detail1"], .photos [data-photo="detail3"] { grid-column: span 3; }
+}
 
 /* 발전 과정: 글 한 칸, 사진 두 칸 */
 .making { margin: 0; }
