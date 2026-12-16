@@ -112,7 +112,7 @@
   --grid-cols: 4;
 
   /* ---------- Radius ---------- */
-  /* 라이노 Offset과 같은 규칙: 바깥 R = 안쪽 R + 여백. 지금은 필렛 없음(0). 주소 뒤 ?fillet 로 둥근 버전과 비교 */
+  /* 필렛 없음. 누름 버튼, 전원, 표시등처럼 원래 둥근 부품만 원 */
   --fillet: 0;
   --radius-round: 50%;    /* 원래 둥근 부품만: 누름 버튼, 표시등 */
 
@@ -139,13 +139,11 @@ body {
   overflow-wrap: break-word;  /* 아주 긴 단어만 예외로 끊음 */
 }
 
-:root, .fillet, .no-fillet {
+:root {
   --radius-sm: calc(var(--fillet) * 8px);                          /* 키 */
   --radius-md: calc(var(--radius-sm) + var(--fillet) * 3px);       /* 키가 앉은 홈, 여백 3 */
   --radius-lg: calc(var(--radius-md) + var(--fillet) * 5px);       /* 홈 바깥 턱, 폭 5 */
 }
-.fillet { --fillet: 1; }
-.no-fillet { --fillet: 0; }
 
 @media (min-width: 600px) { :root { --grid-cols: 12; } }
 @media (min-width: 1024px) { :root { --grid-margin: var(--space-20); } }
