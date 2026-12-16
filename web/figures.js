@@ -1,5 +1,5 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1218j";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1218k";
 
 const $ = (s) => document.querySelector(s);
 
@@ -20,13 +20,12 @@ $("#key").innerHTML = [
   ["SLEEP", 1, "자고 있습니다", "진한 주황, 취침"], ["NORMAL", 0, "외출 중입니다", "꺼짐"], ["KNOCK", 1, "기별을 보냈습니다", "연두, 두 번 깜빡임"],
 ].map(([m, lv, t, c]) => `<li>${grid(3, 3, COLOR[m], lv, c)}<p><b>${t}</b><span>${c}</span></p></li>`).join("");
 
-const FALL = "M0,0C130,0 150,64 290,64H0Z";
 $("#steps").innerHTML = [
-  [{ lit: 1, item: 1, open: 0 }, "M0,0H300V64H0Z", "물건을 넣고 닫습니다", "칸에 빛이 켜집니다."],
-  [{ lit: "half", item: 1, open: 1 }, FALL, "나갈 때 문을 엽니다", "빛이 꺼지며 남은 물건이 보입니다."],
-  [{ lit: 0, item: 0, open: 1 }, "", "물건을 챙깁니다", "칸이 비어 있습니다."],
-  [{ lit: 0, item: 0, open: 0 }, "", "문을 닫고 나갑니다", "앱에 외출 중으로 표시됩니다."],
-].map(([s, d, t, p]) => `<li>${bay(s, t)}<div class="bright"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg></div><p><b>${t}</b>${p}</p></li>`).join("");
+  [{ lit: 1, item: 1, open: 0 }, "물건을 넣고 닫습니다", "칸에 빛이 켜집니다."],
+  [{ lit: "half", item: 1, open: 1 }, "나갈 때 문을 엽니다", "빛이 꺼지며 남은 물건이 보입니다."],
+  [{ lit: 0, item: 0, open: 1 }, "물건을 챙깁니다", "칸이 비어 있습니다."],
+  [{ lit: 0, item: 0, open: 0 }, "문을 닫고 나갑니다", "앱에 외출 중으로 표시됩니다."],
+].map(([s, t, p]) => `<li>${bay(s, t)}<p><b>${t}</b>${p}</p></li>`).join("");
 
 // 펌웨어 MODE_LEVEL, REMOTE_LEVEL 값
 $("#levels").innerHTML = [

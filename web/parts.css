@@ -172,7 +172,7 @@
 .track input:focus-visible + .needle { outline: 2px solid var(--color-point); outline-offset: 3px; }
 
 @media (max-width: 599px) {
-  .key { min-height: 80px; padding-bottom: var(--space-2); }
+  .key { min-height: 80px; }
   .push { --collar: 8px; }
   .slide { gap: var(--space-3); } .slide i { --hw: 30px; width: 84px; height: 20px; } .slide[aria-checked="true"] i::after { transform: translateX(52px); }
   .nums .odd { display: none; } .glass { padding: var(--space-6) var(--space-4) var(--space-5); }

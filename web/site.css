@@ -28,7 +28,7 @@
 /* 첫 사진은 민트 판에 끼워 둠 */
 .hero { isolation: isolate; }
 .photo--hero::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--rim-w) * -1 - var(--space-3)); background: linear-gradient(var(--color-point-light), var(--color-point)); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 3px rgb(10 60 40 / 0.14), 0 1px 2px rgb(0 0 0 / 0.16), 0 18px 28px -10px rgb(0 0 0 / 0.28); }
-.photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-14); }
+.photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 
 /* 섹션: 카드 없이 여백과 제목 크기로 나눔 */
 .block { padding: var(--space-20) 0; }
@@ -47,11 +47,10 @@
 .scenes p { color: var(--color-text-muted); }
 .scenes .photo { margin-top: var(--space-6); }
 
-.list { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-5); }
-/* 달라진 점은 민트 판에, 사양은 판 없이 작은 글자로 */
-.changes { padding: var(--space-8) var(--space-6); }
-.rating .sub-title { font-size: var(--fs-body); margin-bottom: var(--space-5); }
-.spec { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-3) var(--space-5); margin: 0; font-size: var(--fs-label); line-height: var(--lh-body); }
+/* 모티브, 달라진 점, 사양: 사진 아래에 판 없이 같은 글자로 */
+.facts { display: grid; gap: var(--space-14) var(--grid-gutter); margin-top: var(--space-14); }
+.facts .sub-title { margin: 0 0 var(--space-5); }
+.spec { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3) var(--space-5); margin: 0; font-size: var(--fs-label); line-height: var(--lh-body); }
 .spec dt { font-weight: var(--fw-bold); }
 .spec dd { margin: 0; }
 .split { display: grid; gap: var(--space-14); }
@@ -134,7 +133,8 @@
   .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: var(--grid-gutter); padding: var(--space-20) 0; }
   .block { padding-top: var(--space-30); padding-bottom: var(--space-30); }
   .block--joined { padding-top: 0; }
-  .changes, .rating { padding: var(--space-10); }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-20); }
+  .facts .spec { padding-right: var(--space-5); }
   .hero-name { font-size: var(--fs-hero-lg); }
   .hero-text { grid-column: 1 / 7; }
   .hero .photo { grid-column: 8 / 13; margin: var(--space-6); }
