@@ -12,7 +12,7 @@ h1, h2, h3, p, ol { margin: 0; }
 html { overscroll-behavior-y: none; }
 html.at-end { background: var(--color-deep); }
 body { min-height: 100dvh; background: none; position: relative; isolation: isolate; }
-body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("img/ink-fine.webp?v=3") 0 0 / 800px 800px var(--color-bg); }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("img/noise.webp?v=2") 0 0 / 200px 200px var(--color-bg); }
 .foot { padding: var(--space-10) var(--grid-margin); background: var(--color-deep); color: var(--color-text-inverse); font-size: var(--fs-label); line-height: var(--lh-label); }
 
 /* ---------- 상단 ---------- */
@@ -50,15 +50,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 #lamp > svg, #try > svg { filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.42)); }
 
 .panel { display: grid; gap: var(--space-14); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
-/* 판에 까맣게 찍은 이름표 */
-.control h3 { width: max-content; padding: 3px var(--space-2); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-bold); background: var(--color-ink); color: var(--color-surface-light); -webkit-mask: url("img/worn.webp?v=3") 40px 90px / 420px 420px; mask: url("img/worn.webp?v=3") 40px 90px / 420px 420px; }
-/* 라디오 스피커처럼 뚫은 구멍. 기별을 보내는 버튼 옆에만 */
-.control { position: relative; }
-.control:has(.push)::after {
-  content: ""; position: absolute; top: 0; right: 0; width: calc(100% - 132px - var(--space-6)); height: 132px; pointer-events: none;
-  background: radial-gradient(circle at 50% 46%, #0D0A06 0 3px, rgb(20 40 30 / 0.55) 3.4px, transparent 4px), radial-gradient(circle at 50% 58%, rgb(255 255 255 / 0.6) 0 3.6px, transparent 4.2px);
-  background-size: 13px 13.2px; background-repeat: round;
-}
+.control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }
 /* 묶음은 모두 제목, 부품, 문구 순서로 왼쪽에 맞춰 쌓음. 보이는 간격 12px */
 .control .keys { margin: var(--space-3) 0; }
 .control .slide { display: flex; margin: var(--space-2) 0; }
@@ -109,14 +101,12 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
   .room > header { padding-top: var(--space-4); }
 }
 
-@media (min-width: 600px) { .panel { padding: var(--space-10) var(--space-8); } }
-
 /* ---------- 랩탑: 표시창 1~7컬럼, 조작판 8~12컬럼, 아래에 눈금창 ---------- */
 @media (min-width: 1024px) {
   .home { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); padding-bottom: var(--space-30); }
   .window { grid-column: 1 / 8; display: grid; }
   .room > * { margin-left: var(--space-8); margin-right: var(--space-8); }
-  .panel { grid-column: 8 / 13; }
+  .panel { grid-column: 8 / 13; padding: var(--space-8); }
   .log { grid-column: 1 / -1; padding-top: var(--space-20); }
   .readout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); align-items: start; }
   .readout > :nth-child(1) { grid-column: 1 / 4; } .readout > :nth-child(2) { grid-column: 4 / 8; } .readout > :nth-child(3) { grid-column: 8 / 13; }

@@ -129,27 +129,8 @@
 .site .step-text .credit { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
 @media (max-width: 1439px) { .site .making .motif .photo-tag { display: none; } }
 
-/* ---------- 인쇄 질감: 잉크가 덜 묻어 종이가 비치는 얼룩과 검은 티 ---------- */
-.site { --ink-worn: url("img/ink.webp?v=3"); --ink-fine: url("img/ink-fine.webp?v=3"); }
-.site main, .site .on-mint, .site .on-accent { background-image: var(--ink-worn); background-size: 800px 800px; }
-/* 밝은 글자가 놓인 면은 잔 티만 깔고, 얼룩은 글자가 없는 쪽에만 */
-.site .on-deep, .site main > .hero, .site .scenes li { background-image: var(--ink-fine); background-size: 800px 800px; }
-.site .on-deep::before, .site main > .hero::before, .site .scenes li::before {
-  content: "" !important; position: absolute; inset: 0; z-index: 0; height: auto; pointer-events: none;
-  background: var(--ink-worn) 300px 420px / 800px 800px;
-  -webkit-mask-image: var(--worn-area); mask-image: var(--worn-area);
-}
-.site .sec.on-deep { --worn-area: linear-gradient(100deg, transparent 48%, #000 82%); }
-.site .scenes li { --worn-area: linear-gradient(205deg, #000 6%, transparent 26%); }
-.site .scenes li:nth-child(2)::before { background-position: 560px 130px; }
-.site .scenes li:nth-child(3)::before { background-position: 90px 660px; }
-.site .facts { --worn-area: linear-gradient(20deg, #000 12%, transparent 34%); }
-.site main > .hero { --worn-area: linear-gradient(transparent 44%, #000 62%); }
-@media (max-width: 1023px) { .site main > .hero { --worn-area: linear-gradient(transparent 88%, #000); } .site .sec.on-deep { --worn-area: linear-gradient(160deg, transparent 80%, #000); } .site .facts { --worn-area: linear-gradient(90deg, transparent 60%, #000) top / 100% 200px no-repeat; } }
-.site .on-deep > *, .site main > .hero > *, .site .scenes li > * { position: relative; z-index: 1; }
-/* 섹션마다 얼룩 자리를 옮겨 반복이 보이지 않게 */
-.site .band.on-accent { background-position: 420px 250px; }
-.site #software { background-position: 560px 610px; }
+/* ---------- 인쇄 질감: 색면 위에 고운 입자만 고르게 깖 ---------- */
+.site .top, .site main, .site .on-mint, .site .on-accent, .site .on-deep, .site main > .hero, .site .scenes li { background-image: url("img/noise.webp?v=2"); background-size: 200px 200px; }
 /* 큰 제목은 글자의 잉크도 함께 빠짐 */
 .site .block-title, .hero-name, .hero-concept, .kw-num, .sec h3.title, .scenes h3, .making-title, .facts .sub-title, #system .sub-title {
   -webkit-mask: url("img/worn.webp?v=3") 0 0 / 640px 640px; mask: url("img/worn.webp?v=3") 0 0 / 640px 640px;

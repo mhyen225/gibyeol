@@ -23,8 +23,6 @@
   --mint-400:  #93D6BF;   /* Victor 계산기 몸체 */
   --mint-500:  #78BBA5;
   --mint-900:  #1D3A32;   /* Victor 계산기 숫자 키 */
-  --brown-700: #3A221A;   /* Zenith 라디오의 손잡이 */
-  --gold-400:  #D8B25C;   /* Zenith 라디오의 눈금 */
   --cream-50:  #F8F3E6;
   --cream-100: #EFE8D6;   /* Olivetti 계산기 숫자 키 */
   --cream-300: #D3C9B1;
@@ -54,8 +52,6 @@
   --color-text-inverse:  var(--cream-50);
   --color-ink:           var(--black-900);  /* 검은 홈, 눈금창 */
   --color-ink-light:     var(--black-700);
-  --color-bakelite:      var(--brown-700);  /* 창과 버튼의 테 */
-  --color-gold:          var(--gold-400);   /* 유리 눈금판의 글자와 눈금 */
   --color-deep:          var(--mint-900);   /* 조명 뒤의 벽, 소개 페이지의 진한 색면 */
   --color-accent:        var(--orange-500); /* 소개 페이지의 강한 색면과 큰 숫자. 평상시 빛과 같은 색 */
   --color-push:          var(--lime-400);   /* 기별 보내기. 기별 불빛과 같은 색 */
