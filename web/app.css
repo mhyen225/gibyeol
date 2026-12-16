@@ -60,7 +60,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 .conn { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 .link { justify-self: start; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 3px; padding: var(--space-2) 0; }
 
-@media (max-width: 359px) { .who { padding-left: 0; padding-right: 0; } .who-time { font-size: var(--fs-title); line-height: var(--lh-title); } }
+@media (max-width: 359px) { .panel.metal { grid-template-columns: 112px minmax(0, 1fr); } .push { --d: 112px !important; } .who { padding-left: 0; padding-right: 0; } .who-time { font-size: var(--fs-title); line-height: var(--lh-title); } }
 
 /* 그림 부품 */
 .f-wood { fill: var(--cream-100); } .f-panel { fill: #FBF7EC; } .f-face { fill: #F0E9D9; } .f-edge { fill: #DCD3BD; } .f-cut { fill: #BDB298; }
@@ -96,7 +96,15 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 
 /* ---------- 폰 ---------- */
 @media (max-width: 599px) {
-  .panel { gap: calc(var(--space-6) * 2); padding: var(--space-6) var(--space-4); }
+  /* 폰: 기별 보내기(왼쪽)와 조명 전원(오른쪽)을 한 줄에. 두 부품의 아랫선과 설명 첫 줄을 맞춤 */
+  .panel { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: calc(var(--space-6) * 2) var(--space-5); padding: var(--space-6) var(--space-4); }
+  .panel > * { grid-column: 1 / -1; }
+  .panel > .control:has(.push) { grid-column: 1; align-self: stretch; }
+  .panel > .control:has(.toggle) { grid-column: 2; }
+  .panel > .control:has(.push), .panel > .control:has(.toggle) { display: grid; grid-template-rows: 1fr auto minmax(calc(var(--fs-label) * var(--lh-label) * 2), auto); justify-items: start; align-items: start; }
+  .panel > .control .push { grid-row: 2; margin: 0 0 var(--space-5); }
+  .panel > .control .push + .hint { grid-row: 3; }
+  .panel > .control .toggle { margin: var(--space-8) 0 var(--space-5); }
   .who { padding-top: var(--space-6); padding-bottom: var(--space-6); }
   .room > header { padding-top: var(--space-4); }
 }
