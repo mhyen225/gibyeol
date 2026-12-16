@@ -122,3 +122,5 @@
 /* 디자인 시스템의 구분선도 같은 홈 */
 #system .type-row, #system .part { border: 0; background: linear-gradient(var(--groove-stops)) top / 100% var(--groove-w) no-repeat; }
 #system .type-row:first-child, #system .sub-title + .part { background: none; }
+/* 위쪽이 격자인 사진은 주석을 바닥 쪽에 둠 */
+.site [data-photo="use1"] .photo-tag, .site [data-photo="detail1"] .photo-tag { top: auto; bottom: var(--space-4); color: var(--color-text); }
