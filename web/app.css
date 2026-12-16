@@ -48,7 +48,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 .who-since { font-size: var(--fs-label); line-height: var(--lh-label); }
 #lamp { align-self: end; position: relative; z-index: 1; }
 #lamp svg { display: block; width: 100%; height: auto; }
-#lamp > svg, .k1-fig #front > svg, #try > svg { filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.42)); }
+#lamp > svg, #try > svg { filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.42)); }
 
 .panel { display: grid; gap: var(--space-10); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
 .control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }

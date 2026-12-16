@@ -1,9 +1,8 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1218e";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1218f";
 
 const $ = (s) => document.querySelector(s);
 
-$("#front").innerHTML = front({ lit: 1, item: 1, mode: "FOCUS" }, { lit: 1, item: 1, mode: "NORMAL" }, "칸 A는 파란 집중 빛, 칸 B는 주황 평상시 빛이 켜진 기별 정면");
 // 키워드 아이콘: 조명의 X자 격자 한 칸을 단위로 씀. 살 굵기는 대각선과 칸 사이 모두 4.5 (21 간격 25.5)
 const cell = (x, y, s, f) => { const m = s / 2, a = 3.18, k = a; return `<path fill="${f}" d="M${x + a},${y}H${x + s - a}L${x + m},${y + m - k}ZM${x + a},${y + s}H${x + s - a}L${x + m},${y + m + k}ZM${x},${y + a}V${y + s - a}L${x + m - k},${y + m}ZM${x + s},${y + a}V${y + s - a}L${x + m + k},${y + m}Z"/>`; };
 const ray = (r) => `<rect x="34" y="0" width="8" height="10" transform="rotate(${r} 38 38)"/>`;
@@ -19,7 +18,7 @@ document.querySelectorAll("[data-icon]").forEach((e) => { const [vb, d] = ICON[e
 $("#key").innerHTML = [
   ["NORMAL", 1, "집에 있습니다", "주황, 평상시"], ["FOCUS", 1, "집중하고 있습니다", "파랑, 집중"],
   ["SLEEP", 1, "자고 있습니다", "진한 주황, 취침"], ["NORMAL", 0, "외출 중입니다", "꺼짐"], ["KNOCK", 1, "기별을 보냈습니다", "연두, 두 번 깜빡임"],
-].map(([m, lv, t, c]) => `<li>${grid(2, 2, COLOR[m], lv, c)}<p><b>${t}</b><span>${c}</span></p></li>`).join("");
+].map(([m, lv, t, c]) => `<li>${grid(3, 3, COLOR[m], lv, c)}<p><b>${t}</b><span>${c}</span></p></li>`).join("");
 
 const FALL = "M0,0C130,0 150,64 290,64H0Z";
 $("#steps").innerHTML = [
