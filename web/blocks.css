@@ -133,3 +133,10 @@
 #system .type-row:first-child, #system .sub-title + .part { background: none; }
 /* 위쪽이 격자인 사진은 주석을 바닥 쪽에 둠 */
 .site [data-photo="use1"] .photo-tag, .site [data-photo="detail1"] .photo-tag { top: auto; bottom: var(--space-4); color: var(--color-text); }
+/* 사진 출처 */
+.site .step-text .credit { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+@media (min-width: 1024px) {
+  .site .making .step-text h4 { padding-top: var(--space-6); }
+  .site .making .motif .photo { aspect-ratio: auto; min-height: 25vw; }
+}
+@media (max-width: 1439px) { .site .making .motif .photo-tag { display: none; } }
