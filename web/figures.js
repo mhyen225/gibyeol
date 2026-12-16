@@ -1,5 +1,5 @@
 // 소개 페이지 그림: 키워드 1, 2, 3과 켜짐/꺼짐 설명
-import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1219k";
+import { COLOR, front, bay, grid, setBay } from "./housing.js?v=1219m";
 
 const $ = (s) => document.querySelector(s);
 

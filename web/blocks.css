@@ -130,7 +130,7 @@
 @media (max-width: 1439px) { .site .making .motif .photo-tag { display: none; } }
 
 /* ---------- 인쇄 질감: 잉크가 덜 묻어 종이가 비치는 얼룩과 검은 티 ---------- */
-.site { --ink-worn: url("img/ink.webp?v=2"); --ink-fine: url("img/ink-fine.webp?v=2"); }
+.site { --ink-worn: url("img/ink.webp?v=3"); --ink-fine: url("img/ink-fine.webp?v=3"); }
 .site main, .site .on-mint, .site .on-accent { background-image: var(--ink-worn); background-size: 800px 800px; }
 /* 밝은 글자가 놓인 면은 잔 티만 깔고, 얼룩은 글자가 없는 쪽에만 */
 .site .on-deep, .site main > .hero, .site .scenes li { background-image: var(--ink-fine); background-size: 800px 800px; }
@@ -152,5 +152,5 @@
 .site #software { background-position: 560px 610px; }
 /* 큰 제목은 글자의 잉크도 함께 빠짐 */
 .site .block-title, .hero-name, .hero-concept, .kw-num, .sec h3.title, .scenes h3, .making-title, .facts .sub-title, #system .sub-title {
-  -webkit-mask: url("img/worn.webp?v=2") 0 0 / 640px 640px; mask: url("img/worn.webp?v=2") 0 0 / 640px 640px;
+  -webkit-mask: url("img/worn.webp?v=3") 0 0 / 640px 640px; mask: url("img/worn.webp?v=3") 0 0 / 640px 640px;
 }

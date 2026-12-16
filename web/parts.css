@@ -6,9 +6,9 @@
   /* 도장면과 플라스틱의 고운 입자. 반투명이라 어떤 색 위에도 얹음 */
   --grain: url("img/grain.png") 0 0 / 128px 128px;
   /* 오래 쓴 흔적: 누렇게 뜨고 티가 앉은 도장, 벗겨진 모서리, 잔 긁힘 */
-  --enamel: url("img/enamel.webp?v=4") 0 0 / 400px 400px;
-  --chip: url("img/chip.webp?v=3") 80 / 34px round;
-  --scratch: url("img/scratch.webp?v=3") 0 0 / 560px 560px;
+  --enamel: url("img/enamel.webp?v=5") 0 0 / 300px 300px;
+  --chip: url("img/chip.webp?v=5") 80 / 24px round;
+  --scratch: url("img/scratch.webp?v=5") 0 0 / 560px 560px;
   --bakelite: linear-gradient(150deg, #6A4636, var(--color-bakelite) 38%, #24130E 70%, #3F271E);
   /* 판을 고정한 일자 나사 (지름 --screw, 판 모서리에서 --screw-in) */
   --screw: 16px; --screw-in: 10px;
@@ -45,7 +45,7 @@
 
 /* 도장이 벗겨져 쇠가 드러난 모서리 */
 .metal, .faceplate { position: relative; }
-.metal::before, .faceplate::before { content: ""; position: absolute; inset: 0; border: 34px solid transparent; border-image: var(--chip); pointer-events: none; }
+.metal::before, .faceplate::before { content: ""; position: absolute; inset: 0; border: 24px solid transparent; border-image: var(--chip); pointer-events: none; }
 
 /* 판에 파인 자리: 위쪽 턱은 그늘, 아래쪽 턱은 밝음 */
 .well, .window, .push, .slide i, .photo {
@@ -125,7 +125,7 @@
 .slide i::before {
   --tick: repeating-linear-gradient(to right, var(--color-ink) 0 2px, transparent 2px 10px);
   content: ""; position: absolute; inset: -19px 0; background: var(--tick) top / 92px 9px no-repeat, var(--tick) bottom / 92px 9px no-repeat;
-  -webkit-mask: url("img/worn.webp?v=2") 0 0 / 300px 300px; mask: url("img/worn.webp?v=2") 0 0 / 300px 300px;
+  -webkit-mask: url("img/worn.webp?v=3") 0 0 / 300px 300px; mask: url("img/worn.webp?v=3") 0 0 / 300px 300px;
 }
 .slide i::after {
   content: ""; position: absolute; top: calc(50% - 23px); left: -1px; width: var(--hw); height: 46px; border-radius: calc(5px * var(--fillet));
