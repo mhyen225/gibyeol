@@ -32,7 +32,6 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 .pick-row { grid-template-columns: 1fr 1fr; margin-top: var(--space-6); }
 .pick-row .key { min-height: 160px; align-content: center; gap: var(--space-1); }
 .pick-row b { font-size: var(--fs-title); line-height: var(--lh-title); }
-.pick-row span { font-weight: var(--fw-regular); }
 
 /* ---------- 홈: 표시창 / 조작판 / 눈금창 ---------- */
 .home { display: grid; gap: var(--space-5); padding: 0 var(--grid-margin) var(--space-14); }

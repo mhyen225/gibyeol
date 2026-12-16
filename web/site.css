@@ -57,7 +57,7 @@
 .step-text p { margin: 0; }
 .making .photo { aspect-ratio: 1; }
 .making .photo-tag { top: auto; left: var(--space-4); bottom: var(--space-4); color: var(--color-text-inverse); }
-.making .motif .photo { aspect-ratio: 4 / 3; } .making .motif .photo-tag { color: var(--color-text); }
+.making .motif .photo { aspect-ratio: 4 / 3; } .making .motif .photo-tag, .making .photo-tag--ink { color: var(--color-text); }
 @media (max-width: 599px) { .making .photo-tag { display: none; } }
 .spec { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3) var(--space-5); margin: 0; font-size: var(--fs-label); line-height: var(--lh-body); }
 .spec dt { font-weight: var(--fw-bold); }

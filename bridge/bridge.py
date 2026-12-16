@@ -83,7 +83,7 @@ def handle_line(line):
             "mode": m["mode"], "ovr": m["ovr"], "updated_at": now()})
         if changed_q:
             db("POST", "events", "", {"slot": s, "q": m["q"], "mode": m["mode"]})
-        log(f"칸 {s}  q={m['q']} 물건={m['item']} 문={m['door']} {m['mode']} ovr={m['ovr']}")
+        log(f"{'왼쪽' if s == 'A' else '오른쪽'} 칸  q={m['q']} 물건={m['item']} 문={m['door']} {m['mode']} ovr={m['ovr']}")
 
     elif "power" in m:
         db("PATCH", "device", "?id=eq.1", {"power": bool(m["power"])})
