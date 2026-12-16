@@ -86,7 +86,7 @@
 .key--dark { --face: #2F5647; --hi: #5E8B78; --lo: #15291F; color: var(--color-text-inverse); }
 
 /* ---------- 누름 버튼: 화면에 하나, 기별 보내기 ---------- */
-/* 깎은 알루미늄 테 안에 볼록한 민트 캡. 테와 캡 사이 틈은 2px */
+/* 깎은 알루미늄 테 안에 볼록한 연두 캡. 테와 캡 사이 틈은 2px */
 .push {
   --d: 132px; --collar: 9px; position: relative; width: var(--d); height: var(--d); flex: none; padding: 0; border: 0; border-radius: var(--radius-round);
   display: grid; place-items: center; color: var(--color-text); font-size: var(--fs-body); line-height: var(--lh-title); font-weight: var(--fw-bold);
@@ -96,12 +96,12 @@
 .push span {
   position: relative; display: grid; place-items: center; width: calc(100% - 2 * var(--collar)); height: calc(100% - 2 * var(--collar)); border-radius: inherit;
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
-  background: var(--grain), radial-gradient(60% 34% at 46% 13%, rgb(255 255 255 / 0.85), transparent), radial-gradient(70% 26% at 50% 99%, rgb(215 255 242 / 0.5), transparent),
-    radial-gradient(circle at 46% 34%, #C3EEE0, var(--color-push) 52%, #62A892 88%, #4C8E79);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.85), inset 0 -2px 4px rgb(6 48 38 / 0.4), 0 0 0 2px #14201B, 0 0 0 3px rgb(255 255 255 / 0.4);
+  background: var(--grain), radial-gradient(60% 34% at 46% 13%, rgb(255 255 255 / 0.85), transparent), radial-gradient(70% 26% at 50% 99%, rgb(241 255 210 / 0.5), transparent),
+    radial-gradient(circle at 46% 34%, #DDF3B4, var(--color-push) 52%, var(--color-push-side) 88%, #557F1E);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.85), inset 0 -2px 4px rgb(31 51 6 / 0.4), 0 0 0 2px #17200E, 0 0 0 3px rgb(255 255 255 / 0.4);
   transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.push:active:not(:disabled) span, .push.is-down span { filter: brightness(0.92); box-shadow: inset 0 5px 8px rgb(6 48 38 / 0.5), inset 0 -1px 1px rgb(255 255 255 / 0.4), 0 0 0 2px #14201B, 0 0 0 3px rgb(255 255 255 / 0.4); }
+.push:active:not(:disabled) span, .push.is-down span { filter: brightness(0.92); box-shadow: inset 0 5px 8px rgb(31 51 6 / 0.5), inset 0 -1px 1px rgb(255 255 255 / 0.4), 0 0 0 2px #17200E, 0 0 0 3px rgb(255 255 255 / 0.4); }
 
 /* ---------- 슬라이드 스위치: 가는 홈 위를 손잡이가 지나감 ---------- */
 .slide { display: inline-flex; align-items: center; gap: var(--space-4); flex: none; height: 48px; font-family: var(--font-display); font-weight: var(--fw-medium); font-size: var(--fs-label); }

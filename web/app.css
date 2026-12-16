@@ -50,7 +50,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 #lamp svg { display: block; width: 100%; height: auto; }
 #lamp > svg, #try > svg { filter: drop-shadow(0 8px 9px rgb(0 0 0 / 0.42)); }
 
-.panel { display: grid; gap: var(--space-10); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
+.panel { display: grid; gap: var(--space-14); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
 .control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }
 /* 묶음은 모두 제목, 부품, 문구 순서로 왼쪽에 맞춰 쌓음. 보이는 간격 12px */
 .control .keys { margin: var(--space-3) 0; }
@@ -97,7 +97,7 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 
 /* ---------- 폰 ---------- */
 @media (max-width: 599px) {
-  .panel { gap: var(--space-8); padding: var(--space-6) var(--space-4); }
+  .panel { gap: calc(var(--space-6) * 2); padding: var(--space-6) var(--space-4); }
   .who { padding-top: var(--space-6); padding-bottom: var(--space-6); }
   .room > header { padding-top: var(--space-4); }
 }
