@@ -1,6 +1,6 @@
 // 기별 제어 앱: Supabase 실시간 구독 + 명령 보내기
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { COLOR, front, setBay } from "./housing.js?v=1218l";
+import { COLOR, front, setBay } from "./housing.js?v=1218m";
 
 const SUPABASE_URL = "https://zlmpprnnggwvwbgxskbh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_v5ULWZvW6TFYFSeL6nrBYA_bzCTcBKT"; // 공개용 키
