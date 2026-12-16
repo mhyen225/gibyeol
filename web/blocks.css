@@ -123,3 +123,4 @@
 .making li + li .step-text::after { content: ""; position: absolute; top: 0; left: var(--grid-margin); right: var(--grid-margin); height: var(--groove-w); background: linear-gradient(var(--groove-stops)); }
 @media (max-width: 1023px) { .making li + li .step-text::after { content: none; } }
 @media (min-width: 1024px) { .making .step-text { position: relative; } .making li + li .step-text::after { right: var(--space-8); } }
+.site .kw-no { font-family: var(--font-heading); font-weight: var(--fw-heading); }
