@@ -7,9 +7,9 @@
   <title>기별 제어</title>
   <link rel="preload" href="fonts/NemoBandeut-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=1218g">
-  <link rel="stylesheet" href="parts.css?v=1218g">
-  <link rel="stylesheet" href="app.css?v=1218g">
+  <link rel="stylesheet" href="tokens.css?v=1218h">
+  <link rel="stylesheet" href="parts.css?v=1218h">
+  <link rel="stylesheet" href="app.css?v=1218h">
 </head>
 <body>
   <header class="top">
@@ -57,20 +57,19 @@
         </div>
         <p class="hint" id="mode-hint"></p>
       </div>
-      <div class="control control--row">
-        <div><h3 id="arrive-label">곧 도착</h3><p class="hint" id="arrive-hint"></p></div>
+      <div class="control">
+        <h3 id="arrive-label">곧 도착</h3>
         <button type="button" class="slide" id="arrive" role="switch" aria-checked="false" aria-labelledby="arrive-label"><i></i></button>
+        <p class="hint" id="arrive-hint"></p>
       </div>
-      <div class="send">
+      <div class="control">
         <button type="button" class="push" id="knock"><span>기별<br> 보내기</span></button>
         <p class="hint">룸메이트 칸이 연두색으로 두 번 깜빡입니다</p>
       </div>
-      <div class="control control--row">
-        <div>
-          <h3 id="power-label">조명 전원</h3>
-          <p class="conn" id="conn" data-on="false"><i class="pilot"></i><span>연결 확인 중</span></p>
-        </div>
+      <div class="control">
+        <h3 id="power-label">조명 전원</h3>
         <button type="button" class="toggle" id="power" role="switch" aria-checked="true" aria-labelledby="power-label"><i></i></button>
+        <p class="conn" id="conn" data-on="false"><i class="pilot"></i><span>연결 확인 중</span></p>
       </div>
       <button type="button" class="link" id="switch-slot">내 칸 바꾸기</button>
     </section>
@@ -89,7 +88,7 @@
 
   <p class="toast plate" id="toast" role="status" aria-live="polite"></p>
 
-  <script type="module" src="app.js?v=1218g"></script>
-  <script type="module" src="page-end.js?v=1218g"></script>
+  <script type="module" src="app.js?v=1218h"></script>
+  <script type="module" src="page-end.js?v=1218h"></script>
 </body>
 </html>

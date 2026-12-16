@@ -52,12 +52,13 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
 
 .panel { display: grid; gap: var(--space-10); padding: var(--space-5); border-radius: var(--radius-lg); align-content: space-between; }
 .control h3 { font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold); }
-.control .keys { margin: var(--space-3) 0 var(--space-3); }
-.control--row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+/* 묶음은 모두 제목, 부품, 문구 순서로 왼쪽에 맞춰 쌓음. 보이는 간격 12px */
+.control .keys { margin: var(--space-3) 0; }
+.control .slide { display: flex; margin: var(--space-2) 0; }
+.control .push { margin-bottom: var(--space-5); }
+.control .toggle { margin: var(--space-8) 0; }   /* 손잡이가 판 위아래로 20px 나옴 */
 .hint { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
-.control--row .hint { margin-top: var(--space-1); }
-.conn { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
-.send { display: flex; align-items: center; gap: var(--space-6); }
+.conn { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 .link { justify-self: start; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 3px; padding: var(--space-2) 0; }
 
 @media (max-width: 359px) { .who { padding-left: 0; padding-right: 0; } .who-time { font-size: var(--fs-title); line-height: var(--lh-title); } }
