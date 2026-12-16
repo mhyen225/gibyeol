@@ -7,12 +7,12 @@
   <title>기별, 빛으로 서로의 지금을 전하는 룸메이트 조명</title>
   <link rel="preload" href="fonts/NemoBandeut-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=1219g">
-  <link rel="stylesheet" href="parts.css?v=1219g">
-  <link rel="stylesheet" href="app.css?v=1219g">
-  <link rel="stylesheet" href="site.css?v=1219g">
-  <link rel="stylesheet" href="figures.css?v=1219g">
-  <link rel="stylesheet" href="blocks.css?v=1219g">
+  <link rel="stylesheet" href="tokens.css?v=1219h">
+  <link rel="stylesheet" href="parts.css?v=1219h">
+  <link rel="stylesheet" href="app.css?v=1219h">
+  <link rel="stylesheet" href="site.css?v=1219h">
+  <link rel="stylesheet" href="figures.css?v=1219h">
+  <link rel="stylesheet" href="blocks.css?v=1219h">
 </head>
 <body class="site">
   <header class="top">
@@ -115,7 +115,7 @@
       </div>
       <div class="making">
         <h3 class="sub-title making-title">발전 과정</h3>
-        <ol>
+        <ol class="rows">
           <li>
             <div class="step-text"><h4>중간고사 조명 프레임</h4><p>물건을 조명 아래에 두면 켜지는 컨셉을 설정했습니다. 프로파일을 겹쳐 쌓은 옆면으로부터 우리나라 고유 창호의 느낌을 받아 기말고사 모티브로 삼았습니다.</p></div>
             <figure class="photo photo--img"><img src="img/mid1.jpg" alt="프로파일 단면을 겹쳐 쌓은 판이 달린 중간고사 조명" loading="lazy"></figure>
@@ -153,35 +153,23 @@
     <!-- 소프트웨어 -->
     <section class="block on-mint" id="software">
       <h2 class="block-title">소프트웨어</h2>
-      <div class="split split--app">
-        <div class="mock">
-          <div class="device window"><iframe src="app.html?embed&amp;v=1219g" title="기별 제어 앱 미리보기" loading="lazy"></iframe></div>
-          <p class="mock-hint">화면을 스크롤하면 실제 앱을 체험해 볼 수 있습니다. 지금 조명과 연결된 화면입니다.</p>
-        </div>
-        <ol class="kw-features">
-          <li>
-            <h3><span class="kw-no">1</span>나의 상태를 상대에게 ‘기별’</h3>
-            <dl>
-              <dt>룸메이트의 지금</dt><dd>룸메이트 칸이 바뀌면 1초 안에 앱 속 조명의 문과 빛, 문장이 같이 바뀝니다.</dd>
-              <dt>기별 보내기</dt><dd>상대 칸의 빛이 바로 연두색으로 두 번 깜빡입니다. 물건이나 문 상태와 관계없이 전해집니다.</dd>
-            </dl>
-          </li>
-          <li>
-            <h3><span class="kw-no">2</span>꼭 챙길 물건을 나에게 ‘기별’</h3>
-            <dl>
-              <dt>나갈 준비 중</dt><dd>물건이 칸에 있는데 문이 열리면 앱이 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</dd>
-              <dt>외출 중</dt><dd>물건을 들고 나가면 몇 시에 나갔는지 앱에 남습니다.</dd>
-            </dl>
-          </li>
-          <li>
-            <h3><span class="kw-no">3</span>지금 우리에게 필요한 빛을 ‘기별’</h3>
-            <dl>
-              <dt>내 빛 바꾸기</dt><dd>평상시, 집중, 취침을 고르면 조명 색이 바로 바뀝니다. 집중과 취침은 한 번 더 누르면 해제됩니다.</dd>
-              <dt>곧 도착</dt><dd>외출 중일 때 내 칸 빛을 미리 켜 둡니다. 돌아와 문을 열면 꺼집니다.</dd>
-            </dl>
-          </li>
-        </ol>
-      </div>
+      <ol class="rows apps">
+        <li>
+          <h3 class="step-text">나의 상태를 상대에게 ‘기별’</h3>
+          <figure class="shot"><img src="img/app_mate.jpg?v=1" alt="룸메이트가 집중하고 있다고 알리는 앱 화면" width="750" height="1000" loading="lazy"><figcaption><b>룸메이트의 지금</b><p>룸메이트 칸이 바뀌면 1초 안에 앱 속 조명의 문과 빛, 문장이 같이 바뀝니다.</p></figcaption></figure>
+          <figure class="shot"><img src="img/app_knock.jpg?v=1" alt="연두색 기별 보내기 버튼" width="750" height="1000" loading="lazy"><figcaption><b>기별 보내기</b><p>상대 칸의 빛이 바로 연두색으로 두 번 깜빡입니다. 물건이나 문 상태와 관계없이 전해집니다.</p></figcaption></figure>
+        </li>
+        <li>
+          <h3 class="step-text">꼭 챙길 물건을 나에게 ‘기별’</h3>
+          <figure class="shot"><img src="img/app_leave.jpg?v=1" alt="오른쪽 문이 열리고 룸메이트가 나갈 준비 중이라고 알리는 앱 화면" width="750" height="1000" loading="lazy"><figcaption><b>나갈 준비 중</b><p>물건이 칸에 있는데 문이 열리면 앱이 나갈 준비 중으로 바뀌고, 칸 빛은 서서히 꺼집니다.</p></figcaption></figure>
+          <figure class="shot"><img src="img/app_away.jpg?v=1" alt="룸메이트가 외출 중이고 8시 10분에 나갔다고 알리는 앱 화면" width="750" height="1000" loading="lazy"><figcaption><b>외출 중</b><p>물건을 들고 나가면 몇 시에 나갔는지 앱에 남습니다.</p></figcaption></figure>
+        </li>
+        <li>
+          <h3 class="step-text">지금 우리에게 필요한 빛을 ‘기별’</h3>
+          <figure class="shot"><img src="img/app_light.jpg?v=1" alt="집중 키가 파랗게 켜진 내 빛 조작판" width="750" height="1000" loading="lazy"><figcaption><b>내 빛 바꾸기</b><p>평상시, 집중, 취침을 고르면 조명 색이 바로 바뀝니다. 집중과 취침은 한 번 더 누르면 해제됩니다.</p></figcaption></figure>
+          <figure class="shot"><img src="img/app_arrive.jpg?v=1" alt="켜짐으로 밀어 둔 곧 도착 스위치" width="750" height="1000" loading="lazy"><figcaption><b>곧 도착</b><p>외출 중일 때 내 칸 빛을 미리 켜 둡니다. 돌아와 문을 열면 꺼집니다.</p></figcaption></figure>
+        </li>
+      </ol>
       <div class="qr-row">
         <div class="qr plate" id="qr" aria-label="제어 앱 QR 코드"></div>
         <p>폰 카메라로 찍으면 제어 앱이 열립니다.<br><span id="app-url"></span></p>
@@ -277,8 +265,8 @@
     <p>기별, Designprototyping 기말 프로젝트 Track B</p>
   </footer>
 
-  <script type="module" src="figures.js?v=1219g"></script>
-  <script type="module" src="site.js?v=1219g"></script>
-  <script type="module" src="page-end.js?v=1219g"></script>
+  <script type="module" src="figures.js?v=1219h"></script>
+  <script type="module" src="site.js?v=1219h"></script>
+  <script type="module" src="page-end.js?v=1219h"></script>
 </body>
 </html>

@@ -65,18 +65,8 @@
 .split { display: grid; gap: var(--space-14); }
 
 /* 소프트웨어: 키워드 아래 기능 */
-.kw-features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-20); align-content: start; }
-.kw-features h3 { text-wrap: balance; font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); margin-bottom: var(--space-8); }
-.kw-features dl { margin: 0; display: grid; gap: var(--space-2); }
-.kw-features dt { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); }
-.kw-features dt:not(:first-child) { margin-top: var(--space-8); }
-.kw-features dd { margin: 0; color: var(--color-text-muted); }
 
 /* 폰 목업 */
-.mock { display: grid; justify-items: center; gap: var(--space-5); align-content: start; }
-.device { grid-column: auto; width: 320px; max-width: 100%; height: 660px; }  /* 앱의 랩탑 컬럼 규칙(.window)이 걸리지 않게 */
-.device iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: calc(var(--radius-lg) - 5px); }
-.mock-hint { width: 320px; max-width: 100%; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--color-text-muted); }
 
 .qr-row { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-20) 0 var(--space-10); }
 .qr { width: 148px; height: 148px; flex: none; padding: var(--space-4); }
@@ -154,9 +144,6 @@
   .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .split > :first-child { grid-column: 1 / 7; }
   .split > :last-child { grid-column: 7 / 13; }
-  .split--app > :first-child { grid-column: 8 / 13; grid-row: 1; justify-items: end; }  /* 앱 체험은 오른쪽 끝, 글은 제목과 같은 왼쪽 선 */
-  .split--app > :last-child { grid-column: 1 / 8; grid-row: 1; }
-  .device { height: 768px; }  /* 옆 글과 아랫선을 맞춤 */
   .type-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
   .type-row > .ds-name, .type-row > .ds-label { grid-column: 1 / 4; }
   .type-row > :last-child { grid-column: 4 / 13; grid-row: 1 / 3; align-self: center; }
@@ -168,7 +155,6 @@
 /* 북마크로 이동할 때 고정 헤더에 제목이 가리지 않게 */
 @media (min-width: 600px) { html { scroll-padding-top: var(--top-h, 104px); } }
 .note a { text-decoration: underline; text-underline-offset: 2px; }
-.kw-no { margin-right: 0.4em; font-family: var(--font-display); font-weight: var(--fw-bold); }
 
 /* 랩탑: 부품 견본은 네 열. 키는 열 폭을 채움 */
 @media (min-width: 1024px) {
@@ -179,8 +165,6 @@
 
 /* 폰: 화면의 절반을 넘는 그림과 부품은 양옆 마진까지 채움 */
 @media (max-width: 599px) {
-  .mock { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
-  .device { width: 100%; }
   .grids svg[data-cols="4"] { height: 200px; }
   /* 부품 견본은 색 견본과 같은 두 열. 가로 20, 세로 32, 이름표까지 12 */
   .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gutter); }
@@ -189,5 +173,4 @@
   .states .toggle { margin: var(--space-6) 0; }
   .swatches > :last-child:nth-child(odd), .states figure:only-child, .states--mats figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .part { gap: var(--space-8); }
-  .mock-hint { width: 100%; }
 }

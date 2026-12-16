@@ -82,15 +82,28 @@
 /* 발전 과정: 글 한 칸, 사진 두 칸 */
 .making { margin: 0; }
 .making .making-title { margin: 0; padding: var(--space-20) var(--grid-margin) var(--space-8); font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: clamp(36px, 6vw, 88px); line-height: var(--lh-display); letter-spacing: var(--ls-heading); }
-.making ol { gap: 0; counter-reset: step; }
-.making li { gap: 0; counter-increment: step; }
-.making .step-text { padding: var(--space-6) var(--grid-margin) var(--space-8); font-size: var(--fs-body); }
-.making .step-text::before { content: counter(step); display: block; margin-bottom: var(--space-8); font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: clamp(56px, 6vw, 88px); line-height: 0.86; letter-spacing: 0; color: var(--color-accent); }
-.making .step-text h4 { font-size: var(--fs-title); line-height: var(--lh-title); }
+/* 단계 줄: 왼쪽 마진에서 오른쪽 마진까지 홈, 글 4칸과 사진 4칸 두 개 */
+.site .rows { list-style: none; margin: 0 var(--grid-margin); padding: 0; display: grid; gap: 0; counter-reset: step; }
+.site .rows li { position: relative; counter-increment: step; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gutter); padding: var(--space-10) 0; background: linear-gradient(var(--groove-stops)) top / 100% var(--groove-w) no-repeat; }
+.rows .step-text { grid-column: 1 / -1; padding: 0; font-size: var(--fs-body); }
+.rows .step-text::before { content: counter(step); display: block; margin-bottom: var(--space-6); font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: clamp(56px, 6vw, 88px); line-height: 0.86; letter-spacing: 0; color: var(--color-accent); }
+.rows .step-text h4 { font-size: var(--fs-title); line-height: var(--lh-title); }
+.site .rows .photo { aspect-ratio: 4 / 3; min-height: 0; }
 @media (min-width: 1024px) {
-  .making .step-text { padding: var(--space-8) var(--space-8) var(--space-8) var(--grid-margin); display: flex; flex-direction: column; }
-  .making .step-text::before { margin-bottom: auto; }
+  .site .rows li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rows .step-text { grid-column: 1; padding-right: var(--space-10); }
 }
+.site .making { padding-bottom: var(--space-10); }
+
+/* 소프트웨어: 기능마다 앱 화면 한 장 */
+.site #software .rows { margin: 0; }
+.apps h3.step-text { margin: 0; font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); text-wrap: balance; }
+.apps .step-text::before { color: var(--color-ink); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: var(--space-4); }
+.shot b { display: block; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-bold); }
+.shot p { margin: var(--space-2) 0 0; color: var(--color-text-muted); }
 
 /* 사양: 모든 항목이 같은 크기, 줄 사이에 홈 */
 .site .facts { display: block; margin: 0; padding: var(--space-20) var(--grid-margin); }
@@ -100,8 +113,8 @@
 .facts .spec dt { font-weight: var(--fw-medium); color: var(--color-point); }
 .facts .spec dd { font-weight: var(--fw-bold); }
 @media (min-width: 1024px) {
-  .site .facts { display: grid; grid-template-columns: calc(100vw / 3 - var(--grid-margin)) minmax(0, 1fr); column-gap: 0; }
-  .facts .spec { grid-column: 2; grid-template-columns: 120px minmax(0, 1fr); }
+  .site .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--grid-gutter); }
+  .facts .spec { grid-column: 2 / -1; grid-template-columns: 120px minmax(0, 1fr); }
 }
 
 /* ---------- 소프트웨어, 디자인 시스템 ---------- */
@@ -114,13 +127,4 @@
 .site [data-photo="use1"] .photo-tag, .site [data-photo="detail1"] .photo-tag { top: auto; bottom: var(--space-4); color: var(--color-text); }
 /* 사진 출처 */
 .site .step-text .credit { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
-@media (min-width: 1024px) {
-  .site .making .step-text h4 { padding-top: var(--space-6); }
-  .site .making .motif .photo { aspect-ratio: auto; min-height: 25vw; }
-}
 @media (max-width: 1439px) { .site .making .motif .photo-tag { display: none; } }
-/* 발전 과정의 단계 사이: 글 칸에만 홈 */
-.making li + li .step-text::after { content: ""; position: absolute; top: 0; left: var(--grid-margin); right: var(--grid-margin); height: var(--groove-w); background: linear-gradient(var(--groove-stops)); }
-@media (max-width: 1023px) { .making li + li .step-text::after { content: none; } }
-@media (min-width: 1024px) { .making .step-text { position: relative; } .making li + li .step-text::after { right: var(--space-8); } }
-.site .kw-no { font-family: var(--font-heading); font-weight: var(--fw-heading); }
