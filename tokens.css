@@ -69,6 +69,10 @@
   /* 파인 턱: 위는 그늘, 아래는 빛 받는 면. 어떤 색 판 위에서도 씀 */
   --rim: linear-gradient(rgb(30 25 10 / 0.34), rgb(30 25 10 / 0.1) 50%, rgb(255 255 255 / 0.58));
 
+  /* 홈: 판과 판 사이 이음새. 폭 4px, 위와 왼쪽은 그늘, 아래와 오른쪽 끝은 빛 */
+  --groove-w: 4px;
+  --groove-stops: rgb(20 18 8 / 0.5), rgb(20 18 8 / 0.2) 70%, rgb(255 255 255 / 0.6) 70%;
+
   /* ---------- Typography ---------- */
   --font-body:    "Pretendard", system-ui, sans-serif;      /* 본문, 버튼, 숫자 */
   --font-display: var(--font-body);                         /* 큰 숫자 */
@@ -78,7 +82,7 @@
   /* 크기 / 행간 / 자간 — Figma 텍스트 스타일과 같은 이름 */
   --fs-hero:    88px;  --fs-hero-lg: 136px; --lh-hero: 1;   --ls-heading: -0.02em;       /* 소개 페이지 제품명 (네모반듯체) */
   --fs-section: 40px;  --fs-section-lg: 48px; --lh-section: 1.15;                  /* 소개 페이지 섹션 제목 (네모반듯체) */
-  --fs-poster: clamp(120px, 24vw, 420px); --lh-poster: 0.86;                       /* 첫 화면 제품명 (네모반듯체) */
+  --fs-poster: clamp(104px, calc((100vw - 40px) / 2.8), 240px); --lh-poster: 0.86;                       /* 첫 화면 제품명 (네모반듯체) */
   --fs-display: clamp(46px, 10vw, 152px);  --lh-display: 1.02;                     /* 색면 위 섹션 제목 (네모반듯체) */
   --fs-keyword: 36px;  --fs-keyword-no: 104px;  --fs-keyword-no-s: 82px;         /* 키워드 제목, 키워드 숫자 (랩탑, 폰) */
   --fs-num-xl: 72px;  --lh-num-xl: 1;     --ls-num-xl: -0.04em;  /* Num/XL  Pretendard Bold     — 08:00 */
@@ -149,4 +153,4 @@ body {
 }
 
 @media (min-width: 600px) { :root { --grid-cols: 12; } }
-@media (min-width: 1024px) { :root { --grid-margin: var(--space-20); } }
+@media (min-width: 1024px) { :root { --grid-margin: var(--space-20); --fs-poster: clamp(104px, calc((38vw - 112px) / 2.8), 300px); } }
