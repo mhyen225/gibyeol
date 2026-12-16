@@ -54,7 +54,7 @@
 .making li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
 .step-text { grid-column: 1 / -1; font-size: var(--fs-label); line-height: var(--lh-body); }
 .step-text h4 { margin: 0 0 var(--space-3); font-size: var(--fs-body); font-weight: var(--fw-bold); }
-.step-text p { margin: 0; } .step-text p + p { margin-top: var(--space-2); }
+.step-text p { margin: 0; }
 .making .photo { aspect-ratio: 1; }
 .making .photo-tag { top: auto; left: var(--space-4); bottom: var(--space-4); color: var(--color-text-inverse); }
 @media (max-width: 599px) { .making .photo-tag { display: none; } }
