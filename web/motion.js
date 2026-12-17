@@ -27,16 +27,18 @@ if (on) {
     e.style.setProperty("--d", Math.min(n * 80, 480) + "ms");
   }
 
-  // 화면 아래 10% 선을 넘었거나 이미 지나간 것은 보이게 (메뉴로 건너뛰어도 위쪽이 비지 않음)
+  // 화면 아래 10% 선을 넘으면 보이고, 다시 화면 아래로 내려가면 숨김 → 올라갔다 내려와도 또 나타남
+  // (이미 위로 지나간 것은 보이는 채로 두어서 메뉴로 건너뛰어도 비지 않음)
   let pending = [...items];
   let ready = false;
   reveal = () => {
-    if (!ready || !pending.length) return;
-    const line = innerHeight * 0.9;
-    pending = pending.filter((e) => {
-      if (e.getBoundingClientRect().top < line) { e.classList.add("in"); return false; }
-      return true;
-    });
+    if (!ready) return;
+    const line = innerHeight * 0.9, below = innerHeight + 40;
+    for (const e of pending) {
+      const top = e.getBoundingClientRect().top;
+      if (top < line) e.classList.add("in");
+      else if (top > below) e.classList.remove("in");
+    }
   };
   // 첫 화면은 사진·글꼴이 다 자리 잡은 뒤에 판단 (일찍 재면 키워드 칸이 화면 안으로 잘못 잡힘)
   document.querySelectorAll(".hero .rv").forEach((e) => e.classList.add("in"));   // 첫 화면 글은 바로
