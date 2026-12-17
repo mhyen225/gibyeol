@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="site.css?v=1219o">
   <link rel="stylesheet" href="figures.css?v=1219o">
   <link rel="stylesheet" href="blocks.css?v=1219o">
+  <link rel="stylesheet" href="motion.css?v=m1">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
 <body class="site">
   <header class="top">
@@ -39,7 +41,7 @@
       <div class="hero-text">
         <p class="hero-body">같은 방을 쓰는 두 사람이 각자 칸에 나갈 때 챙길 물건을 둡니다. 물건이 있고 문이 닫혀 있으면 그 칸에 빛이 켜집니다. 빛의 색으로 상대가 쉬는지, 집중하는지, 자는지 말을 걸지 않아도 알 수 있습니다.</p>
       </div>
-      <figure class="photo photo--hero photo--img photo--dark" data-photo="hero"><img src="img/hero.jpg?v=floor2" alt="어두운 방에서 두 칸에 불이 켜지고 주황 빛이 바닥에 퍼지는 기별" loading="lazy"><figcaption class="photo-tag">렌더링</figcaption></figure>
+      <figure class="photo photo--hero photo--img photo--dark" data-photo="hero"><img src="img/hero.jpg?v=floor2" alt="어두운 방에서 두 칸에 불이 켜지고 주황 빛이 바닥에 퍼지는 기별" fetchpriority="high"><figcaption class="photo-tag">렌더링</figcaption></figure>
     </section>
 
     <!-- 키워드 1, 2, 3 -->
@@ -268,5 +270,6 @@
   <script type="module" src="figures.js?v=1219o"></script>
   <script type="module" src="site.js?v=1219o"></script>
   <script type="module" src="page-end.js?v=1219o"></script>
+  <script type="module" src="motion.js?v=m1"></script>
 </body>
 </html>

@@ -1,0 +1,27 @@
+/* 스크롤 인터랙션. html.motion은 head의 짧은 스크립트가 붙임 (동작 줄이기 설정이면 안 붙음) */
+.motion .rv { opacity: 0; transform: translateY(32px); transition: opacity 0.7s var(--ease-out, ease-out), transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.motion .rv.in { opacity: 1; transform: none; }
+
+/* 사진: 아래에서 위로 열리면서 안의 사진은 살짝 줄어들며 자리 잡음 */
+.site .photo:not(.photo--hero), .site .shot { overflow: clip; }
+.motion .rv-img { clip-path: inset(100% 0 0 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1); transition-delay: var(--d, 0ms); }
+.motion .rv-img img { transform: scale(1.14); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.motion .rv-img.in { clip-path: inset(0 0 0 0); }
+.motion .rv-img.in img { transform: none; }
+
+/* 히어로: 스크롤하면 사진이 천천히 따라 움직임 */
+.motion .site .hero .photo { overflow: clip; }
+.motion .site .hero .photo img { transform: translate3d(0, var(--par, 0px), 0) scale(1.08); will-change: transform; }
+
+/* 키워드 아이콘: 들어올 때 한 번 커졌다 자리 잡음 */
+.motion .kw-icon.rv { transform: scale(0.6); transition-duration: 0.6s, 0.7s; transition-timing-function: ease-out, cubic-bezier(.3,1.6,.5,1); }
+.motion .kw-icon.rv.in { transform: none; }
+
+/* 읽은 만큼 표시되는 선 */
+.read-bar { position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 3px; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(var(--read, 0)); pointer-events: none; }
+
+/* 상단 메뉴: 지금 보고 있는 섹션 */
+.jump a { transition: color 0.3s; }
+.jump a.is-on { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) { .read-bar { display: none; } }
