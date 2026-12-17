@@ -65,6 +65,13 @@ addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener("resize", frame);
 frame();
 
+// 첫 화면 스크롤 안내: 조금 내리면 사라짐, 맨 위로 돌아오면 다시
+const cue = document.querySelector(".scroll-cue");
+if (cue) {
+  const t = () => cue.classList.toggle("gone", scrollY > 60);
+  addEventListener("scroll", t, { passive: true }); t();
+}
+
 // 상단 메뉴에 지금 보는 섹션 표시
 const links = [...document.querySelectorAll(".jump a[href^='#']")];
 const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
