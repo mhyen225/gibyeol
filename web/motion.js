@@ -7,7 +7,7 @@ if (on) {
   const TEXT = [
     ".hero-concept", ".hero-name", ".hero-body",
     ".block-title", ".block-lead", ".sec h3.title", ".lead", ".kw-num", ".kw-icon",
-    ".k1-key > li", ".scenes h3", ".scenes p", ".step-text", ".making-title", ".sub-title",
+    ".k1-key > li", ".steps > li", ".levels > *", ".scenes h3", ".scenes p", ".step-text", ".making-title", ".sub-title",
     ".spec dt", ".spec dd", ".try", ".shelf", ".note", ".qr-row",
     ".swatches > div", ".spaces > div", ".ds-group", ".type-row", "#system .ds-name"
   ].join(",");
@@ -29,15 +29,20 @@ if (on) {
 
   // 화면 아래 10% 선을 넘었거나 이미 지나간 것은 보이게 (메뉴로 건너뛰어도 위쪽이 비지 않음)
   let pending = [...items];
+  let ready = false;
   reveal = () => {
-    if (!pending.length) return;
+    if (!ready || !pending.length) return;
     const line = innerHeight * 0.9;
     pending = pending.filter((e) => {
       if (e.getBoundingClientRect().top < line) { e.classList.add("in"); return false; }
       return true;
     });
   };
-  reveal();
+  // 첫 화면은 사진·글꼴이 다 자리 잡은 뒤에 판단 (일찍 재면 키워드 칸이 화면 안으로 잘못 잡힘)
+  document.querySelectorAll(".hero .rv").forEach((e) => e.classList.add("in"));   // 첫 화면 글은 바로
+  pending = pending.filter((e) => !e.closest(".hero"));
+  const first = () => requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; reveal(); }));
+  if (document.readyState === "complete") first(); else addEventListener("load", first, { once: true });
 }
 
 // 히어로 시차 + 읽기 선
