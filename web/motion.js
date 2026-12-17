@@ -12,10 +12,11 @@ if (on) {
     ".swatches > div", ".spaces > div", ".ds-group", ".type-row", "#system .ds-name"
   ].join(",");
   const IMG = ".photo:not(.photo--hero), .shot";
+  const STILL = "#hardware, #software";   // 이 두 섹션 사진은 움직임 없이 바로 보임
 
   const items = new Set();
   document.querySelectorAll(TEXT).forEach((e) => { if (!e.closest(".site footer")) { e.classList.add("rv"); items.add(e); } });
-  document.querySelectorAll(IMG).forEach((e) => { e.classList.add("rv-img"); items.add(e); });
+  document.querySelectorAll(IMG).forEach((e) => { if (!e.closest(STILL)) { e.classList.add("rv-img"); items.add(e); } });
 
   // 같은 부모 안에서 차례로 (최대 0.48초)
   const count = new Map();
