@@ -131,3 +131,31 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; backgroun
   background: repeating-linear-gradient(to right, red 0 var(--col), transparent var(--col) calc(var(--col) + var(--grid-gutter)));
 }
 .hint { text-wrap: balance; }
+
+/* ---------- 움직임 ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes swap-in { from { opacity: 0; transform: translateY(10px); filter: blur(2px); } }
+/* 처음 열 때 위에서부터 차례로 */
+.home > .window { animation: rise 700ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.home .panel .control, .home .panel .link { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; }
+.home .panel > :nth-child(1) { animation-delay: 260ms; }
+.home .panel > :nth-child(2) { animation-delay: 330ms; }
+.home .panel > :nth-child(3) { animation-delay: 400ms; }
+.home .panel > :nth-child(4) { animation-delay: 470ms; }
+.home .panel > :nth-child(5) { animation-delay: 540ms; }
+.home > .log { animation: rise 700ms cubic-bezier(.2,.7,.2,1) 560ms both; }
+.home .room header, .home .who, .home #lamp { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
+.home .room header { animation-delay: 280ms; }
+.home .who { animation-delay: 380ms; }
+.home #lamp { animation-delay: 460ms; }
+.pick > * { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; }
+.pick > :nth-child(2) { animation-delay: 90ms; }
+.pick > :nth-child(3) { animation-delay: 180ms; }
+/* 문장이 바뀔 때 */
+.swap { animation: swap-in 520ms cubic-bezier(.2,.7,.2,1); }
+/* 오늘의 기록: 막대가 왼쪽부터 그려짐 */
+.home .lane svg { animation: draw 1100ms cubic-bezier(.6,0,.2,1) 700ms both; }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .home > *, .home .panel > *, .home .room header, .home .who, .home #lamp, .pick > *, .swap, .home .lane svg { animation: none !important; }
+}

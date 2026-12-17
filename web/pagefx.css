@@ -1,0 +1,18 @@
+/* 소개 ↔ 제어 페이지 전환. 상단 막대는 그대로 두고 내용만 바뀜 */
+@view-transition { navigation: auto; }
+.top { view-transition-name: top; }
+.tabs a[aria-current="page"] { view-transition-name: tab-on; }
+::view-transition-group(tab-on) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.3,.9,.3,1); }
+::view-transition-old(root) { animation: pg-out 240ms cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: pg-in 520ms cubic-bezier(.2,.7,.2,1) 80ms both; }
+@keyframes pg-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes pg-in { from { opacity: 0; transform: translateY(28px); } }
+
+/* 전환을 지원하지 않는 브라우저: 들어올 때 서서히, 나갈 때 잠깐 흐려짐 */
+.pg-fallback main, .pg-fallback .pick { animation: pg-in 520ms cubic-bezier(.2,.7,.2,1) both; }
+.pg-leaving main, .pg-leaving .pick, .pg-leaving .foot { transition: opacity 200ms, transform 200ms; opacity: 0; transform: translateY(-10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .pg-fallback main, .pg-fallback .pick { animation: none; }
+}

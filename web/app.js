@@ -48,12 +48,20 @@ const hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString("ko-KR", { hour: "
 // ---------- 화면 그리기 ----------
 const OFF = { lit: 0, item: 0, open: 0 };
 $("#lamp").innerHTML = front(OFF, OFF, "기별 조명의 지금 모습");
+// 글이 바뀌면 살짝 올라오며 바뀜
+function setText(el, text) {
+  if (el.textContent === text) return;
+  const first = !el.textContent;
+  el.textContent = text;
+  if (first) return;
+  el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+}
 function renderSlot(el, slot) {
   const s = st.slots[slot];
   const d = describe(s);
   el.dataset.slot = slot;
   el.querySelector(".who-time").textContent = hhmm(s?.updated_at);
-  el.querySelector(".who-since").textContent = d.since;
+  setText(el.querySelector(".who-since"), d.since);
   // q 1, 2 = 물건 있음 / q 2, 4 = 문 열림
   setBay($("#lamp"), slot, { item: s?.q === 1 || s?.q === 2 ? 1 : 0, open: s?.q === 2 || s?.q === 4, lit: d.lit ? 1 : 0, mode: d.lit });
 }
@@ -65,12 +73,12 @@ function render() {
   renderSlot($("#who-me"), st.me);
 
   const power = st.device?.power !== false;
-  $("#headline").textContent = power ? `룸메이트는 지금 ${describe(m).say}` : "조명이 꺼져 있습니다";
+  setText($("#headline"), power ? `룸메이트는 지금 ${describe(m).say}` : "조명이 꺼져 있습니다");
 
   const alive = st.device?.bridge_at && Date.now() - new Date(st.device.bridge_at) < ALIVE_MS;
   const conn = $("#conn");
   conn.dataset.on = String(!!alive);
-  conn.querySelector("span").textContent = alive ? "조명 연결됨" : "조명 연결 끊김";
+  setText(conn.querySelector("span"), alive ? "조명 연결됨" : "조명 연결 끊김");
   $("#power").setAttribute("aria-checked", String(power));
   $("#power").disabled = !alive;
 
@@ -79,16 +87,16 @@ function render() {
     b.setAttribute("aria-checked", String(me?.mode === b.dataset.mode));
     b.disabled = !alive;
   });
-  $("#mode-hint").textContent = me?.mode && me.mode !== "NORMAL"
+  setText($("#mode-hint"), me?.mode && me.mode !== "NORMAL"
     ? `해제하기 전까지 ${MODE_WORD[me.mode]} 빛이 유지됩니다. 한 번 더 누르면 평상시로 돌아갑니다`
-    : me?.q === 1 ? "지금 내 칸이 이 빛으로 켜져 있습니다" : "물건을 칸에 두고 문을 닫으면 이 빛으로 켜집니다";
+    : me?.q === 1 ? "지금 내 칸이 이 빛으로 켜져 있습니다" : "물건을 칸에 두고 문을 닫으면 이 빛으로 켜집니다");
 
   // 곧 도착
   const canArrive = alive && me?.q === 3;
   const arrive = $("#arrive");
   arrive.disabled = !canArrive;
   arrive.setAttribute("aria-checked", String(me?.q === 3 && me?.ovr === 1));
-  $("#arrive-hint").textContent = me?.q === 3 ? "돌아와 문을 열면 꺼집니다" : "외출 중에 내 칸을 미리 켜 둡니다";
+  setText($("#arrive-hint"), me?.q === 3 ? "돌아와 문을 열면 꺼집니다" : "외출 중에 내 칸을 미리 켜 둡니다");
 
   // 기별
   $("#knock").disabled = !alive;
